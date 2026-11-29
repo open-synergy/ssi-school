@@ -1,0 +1,32 @@
+scenarios:
+  - name: "School Enrollment OU - Homeroom Teacher implied chain"
+    steps:
+      - step: "Get the operating unit data ownership group"
+        action: "ref"
+        xml_id: "ssi_school_operating_unit.school_enrollment_operating_unit_group"
+        save_as: "operating_unit_group"
+
+      - step: "Operating unit group implies the homeroom teacher group"
+        action: "assert"
+        target: "operating_unit_group"
+        asserts:
+          implied_ids:
+            type: "m2m"
+            check: "contains_xml_ids"
+            expected_xml_ids:
+              - "ssi_school.school_enrollment_homeroom_teacher_group"
+
+      - step: "Get the company data ownership group"
+        action: "ref"
+        xml_id: "ssi_school.school_enrollment_company_group"
+        save_as: "company_group"
+
+      - step: "Company group transitively implies the homeroom teacher group"
+        action: "assert"
+        target: "company_group"
+        asserts:
+          trans_implied_ids:
+            type: "m2m"
+            check: "contains_xml_ids"
+            expected_xml_ids:
+              - "ssi_school.school_enrollment_homeroom_teacher_group"

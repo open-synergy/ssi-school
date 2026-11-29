@@ -187,6 +187,16 @@ To install this module, you need to:
 5.  Search For *School*
 6.  Install the module
 
+Security
+========
+
+The data ownership groups of the enrollment now include
+*Homeroom Teacher*. A user in this group can read, but not change, the
+enrollments whose homeroom is led by the teacher linked to that user
+through the employee record, so that a homeroom teacher can pick those
+enrollments in other documents. The *Company* data ownership group
+implies *Homeroom Teacher*, and keeps its existing access.
+
 Known issues
 ============
 
