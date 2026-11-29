@@ -1,0 +1,281 @@
+scenarios:
+  - name: "Enrollment - Homeroom Teacher Reads Only Own Homeroom Enrollments"
+    steps:
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "Grade Type Homeroom Teacher Access"
+          code: "GTHT1"
+          sequence: 10
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "2024/2025 Homeroom Teacher Access"
+          code: "AYHT1"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+
+      - step: "Setup - create academic term"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Semester 1 Homeroom Teacher Access"
+          code: "TMHT1"
+          date_start: "2024-07-01"
+          date_end: "2024-12-31"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School Homeroom Teacher Access"
+          code: "SCHT1"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade Homeroom Teacher Access"
+          code: "GRHT1"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade class 1"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class_1"
+        values:
+          name: "Class A Homeroom Teacher Access"
+          code: "CAHT1"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create grade class 2"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class_2"
+        values:
+          name: "Class B Homeroom Teacher Access"
+          code: "CBHT1"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create homeroom teacher user"
+        action: "create"
+        model: "res.users"
+        save_as: "teacher_user"
+        values:
+          name: "Homeroom Teacher User Access Test"
+          login: "homeroom_teacher_access_test@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school.school_enrollment_homeroom_teacher_group"
+
+      - step: "Setup - create company data owner user"
+        action: "create"
+        model: "res.users"
+        save_as: "company_user"
+        values:
+          name: "Enrollment Company User Access Test"
+          login: "enrollment_company_access_test@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school.school_enrollment_company_group"
+
+      - step: "Setup - create teacher employee linked to the user"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee"
+        values:
+          name: "Homeroom Teacher Employee Access Test"
+          user_id: "REC: teacher_user.id"
+
+      - step: "Setup - create teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "teacher"
+        values:
+          name: "Homeroom Teacher Access Test"
+          code: "TCHT1"
+          employee_id: "REC: employee.id"
+
+      - step: "Setup - create homeroom 1 led by the teacher"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_1"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class_1.id"
+          capacity: 30
+          teacher_id: "REC: teacher.id"
+
+      - step: "Setup - create homeroom 2 without teacher"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_2"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class_2.id"
+          capacity: 30
+
+      - step: "Setup - create student 1 contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_1"
+        values:
+          name: "Student Contact Homeroom Teacher Access 1"
+
+      - step: "Setup - create student 1"
+        action: "create"
+        model: "school_student"
+        save_as: "student_1"
+        values:
+          name: "Student Homeroom Teacher Access 1"
+          code: "STHT1"
+          contact_id: "REC: contact_1.id"
+          school_id: "REC: school.id"
+
+      - step: "Setup - create student 2 contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_2"
+        values:
+          name: "Student Contact Homeroom Teacher Access 2"
+
+      - step: "Setup - create student 2"
+        action: "create"
+        model: "school_student"
+        save_as: "student_2"
+        values:
+          name: "Student Homeroom Teacher Access 2"
+          code: "STHT2"
+          contact_id: "REC: contact_2.id"
+          school_id: "REC: school.id"
+
+      - step: "Setup - create enrollment 1 in homeroom 1 owned by superuser"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_1"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class_1.id"
+          homeroom_id: "REC: homeroom_1.id"
+          student_id: "REC: student_1.id"
+          currency_id: "REC: company.currency_id.id"
+
+      - step: "Setup - create enrollment 2 in homeroom 2 owned by superuser"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_2"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class_2.id"
+          homeroom_id: "REC: homeroom_2.id"
+          student_id: "REC: student_2.id"
+          currency_id: "REC: company.currency_id.id"
+
+      - step: "Homeroom teacher sees the enrollment of the own homeroom"
+        action: "search"
+        model: "school_enrollment"
+        domain:
+          - ["id", "=", "EVAL: registry['enrollment_1'].id"]
+        save_as: "teacher_found_own"
+        as_user: "teacher_user"
+        expect_count: 1
+
+      - step: "Homeroom teacher does not see the enrollment of the other homeroom"
+        action: "search"
+        model: "school_enrollment"
+        domain:
+          - ["id", "=", "EVAL: registry['enrollment_2'].id"]
+        save_as: "teacher_found_other"
+        as_user: "teacher_user"
+        expect_count: 0
+
+      - step: "Homeroom teacher cannot write the enrollment of the own homeroom"
+        action: "write"
+        target: "enrollment_1"
+        as_user: "teacher_user"
+        values:
+          date: "2024-07-02"
+        expect_error:
+          type: "AccessError"
+
+      - step: "Company data owner still sees the enrollment of homeroom 1"
+        action: "search"
+        model: "school_enrollment"
+        domain:
+          - ["id", "=", "EVAL: registry['enrollment_1'].id"]
+        save_as: "company_found_1"
+        as_user: "company_user"
+        expect_count: 1
+
+      - step: "Company data owner still sees the enrollment of homeroom 2"
+        action: "search"
+        model: "school_enrollment"
+        domain:
+          - ["id", "=", "EVAL: registry['enrollment_2'].id"]
+        save_as: "company_found_2"
+        as_user: "company_user"
+        expect_count: 1
+
+      - step: "Get the company data ownership group"
+        action: "ref"
+        xml_id: "ssi_school.school_enrollment_company_group"
+        save_as: "company_group"
+
+      - step: "Company group implies the homeroom teacher group"
+        action: "assert"
+        target: "company_group"
+        asserts:
+          implied_ids:
+            type: "m2m"
+            check: "contains_xml_ids"
+            expected_xml_ids:
+              - "ssi_school.school_enrollment_homeroom_teacher_group"
+
+      - step: "Get the homeroom teacher group"
+        action: "ref"
+        xml_id: "ssi_school.school_enrollment_homeroom_teacher_group"
+        save_as: "teacher_group"
+
+      - step: "Homeroom teacher group sits in the data ownership category"
+        action: "assert"
+        target: "teacher_group"
+        asserts:
+          category_id:
+            type: "m2o"
+            expected_xml_id: "ssi_school.school_enrollment_data_ownership_module_category"
