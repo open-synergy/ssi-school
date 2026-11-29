@@ -2475,6 +2475,7 @@ msgstr ""
 
 #. module: ssi_school
 #: model:res.groups,name:ssi_school.school_enrollment_homeroom_teacher_group
+#: model:res.groups,name:ssi_school.school_homeroom_homeroom_teacher_group
 msgid "Homeroom Teacher"
 msgstr ""
 
