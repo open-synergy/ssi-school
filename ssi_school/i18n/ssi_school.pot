@@ -2474,6 +2474,11 @@ msgid "Homeroom"
 msgstr ""
 
 #. module: ssi_school
+#: model:res.groups,name:ssi_school.school_enrollment_homeroom_teacher_group
+msgid "Homeroom Teacher"
+msgstr ""
+
+#. module: ssi_school
 #: model:ir.actions.act_window,name:ssi_school.school_homeroom_action
 #: model:ir.ui.menu,name:ssi_school.school_homeroom_menu
 msgid "Homerooms"
