@@ -1,0 +1,227 @@
+scenarios:
+  - name: "Homeroom - Homeroom Teacher Reads Only Own Homerooms"
+    steps:
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "Grade Type Homeroom Teacher Homeroom Access"
+          code: "GTHR1"
+          sequence: 10
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "2024/2025 Homeroom Teacher Homeroom Access"
+          code: "AYHR1"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+
+      - step: "Setup - create academic term"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Semester 1 Homeroom Teacher Homeroom Access"
+          code: "TMHR1"
+          date_start: "2024-07-01"
+          date_end: "2024-12-31"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School Homeroom Teacher Homeroom Access"
+          code: "SCHR1"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade Homeroom Teacher Homeroom Access"
+          code: "GRHR1"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade class 1"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class_1"
+        values:
+          name: "Class A Homeroom Teacher Homeroom Access"
+          code: "CAHR1"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create grade class 2"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class_2"
+        values:
+          name: "Class B Homeroom Teacher Homeroom Access"
+          code: "CBHR1"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create homeroom teacher user"
+        action: "create"
+        model: "res.users"
+        save_as: "teacher_user"
+        values:
+          name: "Homeroom Teacher User Access Test"
+          login: "homeroom_teacher_hr_access_test@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school.school_homeroom_viewer_group"
+                - "REF: ssi_school.school_homeroom_homeroom_teacher_group"
+
+      - step: "Setup - create company data owner user"
+        action: "create"
+        model: "res.users"
+        save_as: "company_user"
+        values:
+          name: "Homeroom Company User Access Test"
+          login: "homeroom_company_hr_access_test@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school.school_homeroom_viewer_group"
+                - "REF: ssi_school.school_homeroom_company_group"
+
+      - step: "Setup - create teacher employee linked to the user"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee"
+        values:
+          name: "Homeroom Teacher Employee Access Test"
+          user_id: "REC: teacher_user.id"
+
+      - step: "Setup - create teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "teacher"
+        values:
+          name: "Homeroom Teacher Homeroom Access Test"
+          code: "TCHR1"
+          employee_id: "REC: employee.id"
+
+      - step: "Setup - create homeroom 1 led by the teacher"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_1"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class_1.id"
+          capacity: 30
+          teacher_id: "REC: teacher.id"
+
+      - step: "Setup - create homeroom 2 without teacher"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_2"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class_2.id"
+          capacity: 30
+
+      - step: "Homeroom teacher sees only the homeroom of the own"
+        action: "search"
+        model: "school_homeroom"
+        domain:
+          - [
+              "id",
+              "in",
+              ["EVAL: registry['homeroom_1'].id", "EVAL: registry['homeroom_2'].id"],
+            ]
+        save_as: "teacher_found"
+        as_user: "teacher_user"
+        expect_count: 1
+
+      - step: "Homeroom teacher sees the homeroom led by the teacher"
+        action: "search"
+        model: "school_homeroom"
+        domain:
+          - ["id", "=", "EVAL: registry['homeroom_1'].id"]
+        save_as: "teacher_found_own"
+        as_user: "teacher_user"
+        expect_count: 1
+
+      - step: "Homeroom teacher does not see the other homeroom"
+        action: "search"
+        model: "school_homeroom"
+        domain:
+          - ["id", "=", "EVAL: registry['homeroom_2'].id"]
+        save_as: "teacher_found_other"
+        as_user: "teacher_user"
+        expect_count: 0
+
+      - step: "Homeroom teacher cannot write the homeroom of the own"
+        action: "write"
+        target: "homeroom_1"
+        as_user: "teacher_user"
+        values:
+          capacity: 31
+        expect_error:
+          type: "AccessError"
+
+      - step: "Company data owner still sees both homerooms"
+        action: "search"
+        model: "school_homeroom"
+        domain:
+          - [
+              "id",
+              "in",
+              ["EVAL: registry['homeroom_1'].id", "EVAL: registry['homeroom_2'].id"],
+            ]
+        save_as: "company_found"
+        as_user: "company_user"
+        expect_count: 2
+
+      - step: "Get the company data ownership group"
+        action: "ref"
+        xml_id: "ssi_school.school_homeroom_company_group"
+        save_as: "company_group"
+
+      - step: "Company group transitively implies the homeroom teacher group"
+        action: "assert"
+        target: "company_group"
+        asserts:
+          trans_implied_ids:
+            type: "m2m"
+            check: "contains_xml_ids"
+            expected_xml_ids:
+              - "ssi_school.school_homeroom_homeroom_teacher_group"
+
+      - step: "Get the homeroom teacher group"
+        action: "ref"
+        xml_id: "ssi_school.school_homeroom_homeroom_teacher_group"
+        save_as: "teacher_group"
+
+      - step: "Homeroom teacher group sits in the data ownership category"
+        action: "assert"
+        target: "teacher_group"
+        asserts:
+          category_id:
+            type: "m2o"
+            expected_xml_id: "ssi_school.school_homeroom_data_ownership_module_category"

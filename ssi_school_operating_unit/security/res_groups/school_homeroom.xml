@@ -10,6 +10,10 @@
             name="category_id"
             ref="ssi_school.school_homeroom_data_ownership_module_category"
         />
+    <field
+            name="implied_ids"
+            eval="[(4, ref('ssi_school.school_homeroom_homeroom_teacher_group'))]"
+        />
 </record>
 
 <record id="ssi_school.school_homeroom_company_group" model="res.groups">
