@@ -16,6 +16,17 @@
     <field name="perm_create" eval="1" />
 </record>
 
+<record id="school_homeroom_homeroom_teacher_rule" model="ir.rule">
+    <field name="name">School Homeroom - Homeroom Teacher</field>
+    <field name="model_id" ref="model_school_homeroom" />
+    <field name="groups" eval="[(4, ref('school_homeroom_homeroom_teacher_group'))]" />
+    <field name="domain_force">[('teacher_id.employee_id.user_id','=',user.id)]</field>
+    <field name="perm_unlink" eval="0" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="0" />
+</record>
+
 <record id="school_homeroom_company_rule" model="ir.rule">
     <field name="name">School Homeroom - Responsible to company data</field>
     <field name="model_id" ref="model_school_homeroom" />
