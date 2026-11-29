@@ -257,11 +257,11 @@ scenarios:
         xml_id: "ssi_school.school_enrollment_company_group"
         save_as: "company_group"
 
-      - step: "Company group implies the homeroom teacher group"
+      - step: "Company group transitively implies the homeroom teacher group"
         action: "assert"
         target: "company_group"
         asserts:
-          implied_ids:
+          trans_implied_ids:
             type: "m2m"
             check: "contains_xml_ids"
             expected_xml_ids:
