@@ -134,7 +134,7 @@ msgstr "Jenis Tingkat Sekolah"
 #. module: ssi_school_operating_unit
 #: model:ir.model,name:ssi_school_operating_unit.model_school_homeroom
 msgid "School Homeroom"
-msgstr "Wali Kelas Sekolah"
+msgstr "Rombel Sekolah"
 
 #. module: ssi_school_operating_unit
 #: model:ir.model,name:ssi_school_operating_unit.model_school_student
