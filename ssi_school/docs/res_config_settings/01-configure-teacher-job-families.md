@@ -23,11 +23,12 @@ families is then flagged **Is Teacher** automatically.
 2. The General Settings screen opens, scrolled to the **School** section.
 3. In the **Teacher Configuration** block, click the **Teacher Job Families** field and
    select a job family. Repeat to select more than one job family.
-4. Click **Save**.
+4. Click **Save**. The Settings page is rebuilt and returns to the General Settings tab.
+5. Click the **School** tab in the left panel to open the School section again.
 
 ## Post-Condition
 
-- The settings are saved and the page reloads.
+- The settings are saved.
 - The selected job families appear in **Teacher Job Families**.
 - Job positions of the company whose job family level belongs to a selected job family
   have **Is Teacher** checked; all other job positions of the company have it unchecked.
