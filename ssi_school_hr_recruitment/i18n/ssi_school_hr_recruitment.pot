@@ -1,0 +1,68 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_school_hr_recruitment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ssi_school_hr_recruitment
+#: model:ir.model.fields,help:ssi_school_hr_recruitment.field_recruitment_reason_duration__is_teacher
+msgid ""
+"Check to apply this duration to vacancies of teacher job positions. Leave "
+"unchecked to apply it to the other vacancies."
+msgstr ""
+
+#. module: ssi_school_hr_recruitment
+#: model:ir.model.fields,help:ssi_school_hr_recruitment.field_recruitment_vacancy__is_teacher
+msgid ""
+"Checked when the job family of the job position is one of the teacher job "
+"families configured on the company of this vacancy."
+msgstr ""
+
+#. module: ssi_school_hr_recruitment
+#: model:ir.model.fields,field_description:ssi_school_hr_recruitment.field_recruitment_reason_duration__display_name
+#: model:ir.model.fields,field_description:ssi_school_hr_recruitment.field_recruitment_vacancy__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_school_hr_recruitment
+#: model:ir.model.fields,field_description:ssi_school_hr_recruitment.field_recruitment_reason_duration__id
+#: model:ir.model.fields,field_description:ssi_school_hr_recruitment.field_recruitment_vacancy__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_school_hr_recruitment
+#: model:ir.model.fields,field_description:ssi_school_hr_recruitment.field_recruitment_reason_duration____last_update
+#: model:ir.model.fields,field_description:ssi_school_hr_recruitment.field_recruitment_vacancy____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: ssi_school_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:ssi_school_hr_recruitment.recruitment_reason_duration_view_search
+msgid "Non Teacher"
+msgstr ""
+
+#. module: ssi_school_hr_recruitment
+#: model:ir.model,name:ssi_school_hr_recruitment.model_recruitment_reason_duration
+msgid "Recruitment Reason Duration"
+msgstr ""
+
+#. module: ssi_school_hr_recruitment
+#: model:ir.model.fields,field_description:ssi_school_hr_recruitment.field_recruitment_reason_duration__is_teacher
+#: model:ir.model.fields,field_description:ssi_school_hr_recruitment.field_recruitment_vacancy__is_teacher
+#: model_terms:ir.ui.view,arch_db:ssi_school_hr_recruitment.recruitment_reason_duration_view_search
+msgid "Teacher"
+msgstr ""
+
+#. module: ssi_school_hr_recruitment
+#: model:ir.model,name:ssi_school_hr_recruitment.model_recruitment_vacancy
+msgid "Vacancy"
+msgstr ""
