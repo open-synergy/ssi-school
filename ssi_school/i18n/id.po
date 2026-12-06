@@ -6154,3 +6154,55 @@ msgstr ""
 "* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
 "* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul mixin\n"
 "  turunan (seperti mixin konfirmasi/selesai/batal) melalui 'selection_add'."
+
+#. module: ssi_school
+#: model:ir.model.fields,help:ssi_school.field_hr_job__is_teacher
+msgid "Checked when the job family of this job position is one of the teacher job families configured on its company. It follows the current configuration and is never checked for a job position without a company or a job family level."
+msgstr "Dicentang bila rumpun jabatan dari posisi kerja ini termasuk salah satu rumpun jabatan guru yang dikonfigurasi pada perusahaannya. Mengikuti konfigurasi saat ini dan tidak pernah dicentang untuk posisi kerja tanpa perusahaan atau tanpa tingkat rumpun jabatan."
+
+#. module: ssi_school
+#: model:ir.model,name:ssi_school.model_res_company
+msgid "Companies"
+msgstr "Perusahaan"
+
+#. module: ssi_school
+#: model:ir.model,name:ssi_school.model_res_config_settings
+msgid "Config Settings"
+msgstr "Pengaturan Konfigurasi"
+
+#. module: ssi_school
+#: model:ir.model.fields,field_description:ssi_school.field_hr_job__is_teacher
+msgid "Is Teacher"
+msgstr "Adalah Guru"
+
+#. module: ssi_school
+#: model:ir.model,name:ssi_school.model_hr_job
+msgid "Job Position"
+msgstr "Posisi Kerja"
+
+#. module: ssi_school
+#: model:ir.model.fields,help:ssi_school.field_res_config_settings__teacher_job_family_ids
+msgid "Job families whose job positions are treated as teacher positions in the selected company."
+msgstr "Rumpun jabatan yang posisi kerjanya diperlakukan sebagai posisi guru pada perusahaan yang dipilih."
+
+#. module: ssi_school
+#: model:ir.model.fields,help:ssi_school.field_res_company__teacher_job_family_ids
+msgid "Job families whose job positions are treated as teacher positions in this company. A job position is flagged as teacher when its job family level belongs to one of these job families."
+msgstr "Rumpun jabatan yang posisi kerjanya diperlakukan sebagai posisi guru pada perusahaan ini. Sebuah posisi kerja ditandai sebagai guru bila tingkat rumpun jabatannya termasuk salah satu rumpun jabatan ini."
+
+#. module: ssi_school
+#: model:ir.actions.act_window,name:ssi_school.res_config_settings_action
+#: model:ir.ui.menu,name:ssi_school.res_config_settings_menu
+msgid "Settings"
+msgstr "Pengaturan"
+
+#. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.res_config_settings_view_form
+msgid "Teacher Configuration"
+msgstr "Konfigurasi Guru"
+
+#. module: ssi_school
+#: model:ir.model.fields,field_description:ssi_school.field_res_company__teacher_job_family_ids
+#: model:ir.model.fields,field_description:ssi_school.field_res_config_settings__teacher_job_family_ids
+msgid "Teacher Job Families"
+msgstr "Rumpun Jabatan Guru"
