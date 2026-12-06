@@ -174,6 +174,11 @@ Enrollment Payment Template
 * `Activate Enrollment Payment Template <docs/school_enrollment_payment_template/05-activate.html>`_
 * `Print Enrollment Payment Template <docs/school_enrollment_payment_template/06-print.html>`_
 
+Settings
+--------
+
+* `Configure Teacher Job Families <docs/res_config_settings/01-configure-teacher-job-families.html>`_
+
 
 Installation
 ============
@@ -202,6 +207,20 @@ The data ownership groups of the homeroom also include
 homerooms led by the teacher linked to that user through the employee
 record. The *Company* data ownership group implies *Homeroom Teacher*,
 and keeps its existing access.
+
+Configuration
+=============
+
+An administrator chooses which job families are teacher job families in
+*School -> Configuration -> Settings*, field *Teacher Job Families*. The
+choice is stored per company and may contain more than one job family.
+
+Each job position (*Is Teacher* on the job position form, read only)
+is flagged as a teacher when its job family level belongs to one of the
+teacher job families of its company. The flag follows the current
+configuration: changing the teacher job families, or the job family level
+of a job position, updates it. A job position without a company or without
+a job family level is never flagged as a teacher.
 
 Known issues
 ============

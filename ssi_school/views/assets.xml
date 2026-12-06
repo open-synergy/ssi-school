@@ -61,6 +61,10 @@
                 type="text/javascript"
                 src="/ssi_school/static/tests/tours/school_student_mutation_tour.js"
             />
+            <script
+                type="text/javascript"
+                src="/ssi_school/static/tests/tours/res_config_settings_tour.js"
+            />
         </xpath>
     </template>
 </odoo>

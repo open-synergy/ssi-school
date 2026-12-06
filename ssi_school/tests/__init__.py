@@ -7,6 +7,7 @@ from . import (  # noqa: F401
     test_res_partner_nisn,
     test_res_partner_nuptk,
     test_hr_employee,
+    test_hr_job_teacher,
     test_school_grade_type,
     test_school_grade,
     test_school_grade_recompute,
@@ -65,4 +66,5 @@ from . import (  # noqa: F401
     test_ui_school_enrollment,
     test_ui_school_homeroom,
     test_ui_school_student_mutation,
+    test_ui_res_config_settings,
 )
