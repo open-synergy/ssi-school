@@ -1,0 +1,295 @@
+scenarios:
+  - name: "School Recruitment - Teacher and non teacher duration"
+    steps:
+      - step: "Get the main company"
+        action: "ref"
+        xml_id: "base.main_company"
+        save_as: "main_company"
+
+      - step: "Create job grade category"
+        action: "create"
+        model: "hr.job_grade_category"
+        save_as: "grade_cat"
+        values:
+          name: "School Recruitment Category"
+          code: "SRCAT"
+
+      - step: "Create job grade G1"
+        action: "create"
+        model: "hr.job_grade"
+        save_as: "grade_g1"
+        values:
+          name: "School Recruitment Grade G1"
+          code: "SRGG1"
+          sequence: 10
+          category_id: "REC: grade_cat.id"
+
+      - step: "Create job family grade"
+        action: "create"
+        model: "hr.job_family_grade"
+        save_as: "family_grade"
+        values:
+          name: "School Recruitment Family Grade"
+          code: "SRFG"
+
+      - step: "Create job family F1 (teacher family)"
+        action: "create"
+        model: "hr.job_family"
+        save_as: "family_f1"
+        values:
+          name: "School Recruitment Family F1"
+          code: "SRF1"
+          min_job_grade_id: "REC: grade_g1.id"
+          max_job_grade_id: "REC: grade_g1.id"
+
+      - step: "Create job family F2 (other family)"
+        action: "create"
+        model: "hr.job_family"
+        save_as: "family_f2"
+        values:
+          name: "School Recruitment Family F2"
+          code: "SRF2"
+          min_job_grade_id: "REC: grade_g1.id"
+          max_job_grade_id: "REC: grade_g1.id"
+
+      - step: "Create job family level of F1"
+        action: "create"
+        model: "hr.job_family_level"
+        save_as: "level_f1"
+        values:
+          name: "School Recruitment Level F1"
+          code: "SRL1"
+          job_family_id: "REC: family_f1.id"
+          job_family_grade_id: "REC: family_grade.id"
+          min_job_grade_id: "REC: grade_g1.id"
+          max_job_grade_id: "REC: grade_g1.id"
+
+      - step: "Create job family level of F2"
+        action: "create"
+        model: "hr.job_family_level"
+        save_as: "level_f2"
+        values:
+          name: "School Recruitment Level F2"
+          code: "SRL2"
+          job_family_id: "REC: family_f2.id"
+          job_family_grade_id: "REC: family_grade.id"
+          min_job_grade_id: "REC: grade_g1.id"
+          max_job_grade_id: "REC: grade_g1.id"
+
+      - step: "Create teacher job JT on a level of F1"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_jt"
+        values:
+          name: "School Recruitment Job JT"
+          company_id: "REF: base.main_company"
+          job_family_level_id: "REC: level_f1.id"
+          job_grade_ids: "EVAL: [(6, 0, [registry['grade_g1'].id])]"
+
+      - step: "Create non teacher job JN on a level of F2"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_jn"
+        values:
+          name: "School Recruitment Job JN"
+          company_id: "REF: base.main_company"
+          job_family_level_id: "REC: level_f2.id"
+          job_grade_ids: "EVAL: [(6, 0, [registry['grade_g1'].id])]"
+
+      - step: "Create job J0 without company on a level of F1"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_j0"
+        values:
+          name: "School Recruitment Job J0"
+          company_id: false
+          job_family_level_id: "REC: level_f1.id"
+
+      - step: "Create second company C2 without teacher configuration"
+        action: "create"
+        model: "res.company"
+        save_as: "company_c2"
+        values:
+          name: "School Recruitment Company C2"
+
+      - step: "Configure F1 as teacher family of the main company"
+        action: "write"
+        target: "main_company"
+        values:
+          teacher_job_family_ids: "EVAL: [(6, 0, [registry['family_f1'].id])]"
+
+      - step: "Create reason category R"
+        action: "create"
+        model: "recruitment_reason_category"
+        save_as: "reason"
+        values:
+          name: "School Recruitment Reason"
+          code: "SRR"
+
+      - step: "Create teacher duration of 60 days"
+        action: "create"
+        model: "recruitment_reason_duration"
+        save_as: "duration_teacher"
+        values:
+          reason_category_id: "REC: reason.id"
+          job_grade_id: "REC: grade_g1.id"
+          is_teacher: true
+          duration: 60
+
+      - step: "Create non teacher duration of 14 days with the same key"
+        action: "create"
+        model: "recruitment_reason_duration"
+        save_as: "duration_non_teacher"
+        values:
+          reason_category_id: "REC: reason.id"
+          job_grade_id: "REC: grade_g1.id"
+          duration: 14
+
+      - step: "Create vacancy of the teacher job"
+        action: "create"
+        model: "recruitment_vacancy"
+        save_as: "vacancy_jt"
+        values:
+          job_id: "REC: job_jt.id"
+          job_grade_id: "REC: grade_g1.id"
+          reason_category_id: "REC: reason.id"
+          applicant_number: 1
+          date_start: 2025-01-01
+          date_end: 2025-12-31
+
+      - step: "Assert the teacher vacancy takes the teacher duration"
+        action: "assert"
+        target: "vacancy_jt"
+        asserts:
+          is_teacher:
+            type: "value"
+            expected: true
+          reason_duration_id:
+            type: "m2o"
+            expected: "REC: duration_teacher"
+          recruitment_duration:
+            type: "value"
+            expected: 60
+          expected_join_date:
+            type: "value"
+            expected: "EVAL: datetime(2025, 3, 2).date()"
+
+      - step: "Create vacancy of the non teacher job"
+        action: "create"
+        model: "recruitment_vacancy"
+        save_as: "vacancy_jn"
+        values:
+          job_id: "REC: job_jn.id"
+          job_grade_id: "REC: grade_g1.id"
+          reason_category_id: "REC: reason.id"
+          applicant_number: 1
+          date_start: 2025-01-01
+          date_end: 2025-12-31
+
+      - step: "Assert the non teacher vacancy takes the non teacher duration"
+        action: "assert"
+        target: "vacancy_jn"
+        asserts:
+          is_teacher:
+            type: "value"
+            expected: false
+          reason_duration_id:
+            type: "m2o"
+            expected: "REC: duration_non_teacher"
+          recruitment_duration:
+            type: "value"
+            expected: 14
+
+      - step: "Create vacancy of the job without company in the main company"
+        action: "create"
+        model: "recruitment_vacancy"
+        save_as: "vacancy_j0_main"
+        values:
+          job_id: "REC: job_j0.id"
+          applicant_number: 1
+          date_start: 2025-01-01
+          date_end: 2025-12-31
+
+      - step: "Create vacancy of the job without company in company C2"
+        action: "create"
+        model: "recruitment_vacancy"
+        save_as: "vacancy_j0_c2"
+        values:
+          job_id: "REC: job_j0.id"
+          company_id: "REC: company_c2.id"
+          applicant_number: 1
+          date_start: 2025-01-01
+          date_end: 2025-12-31
+
+      - step: "Assert the main company classifies the job as teacher"
+        action: "assert"
+        target: "vacancy_j0_main"
+        asserts:
+          is_teacher:
+            type: "value"
+            expected: true
+
+      - step: "Assert company C2 does not classify the job as teacher"
+        action: "assert"
+        target: "vacancy_j0_c2"
+        asserts:
+          is_teacher:
+            type: "value"
+            expected: false
+
+      - step: "A second teacher row with the same key is rejected"
+        action: "create"
+        model: "recruitment_reason_duration"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already exists"
+        values:
+          reason_category_id: "REC: reason.id"
+          job_grade_id: "REC: grade_g1.id"
+          is_teacher: true
+          duration: 30
+
+      - step: "Delete the teacher duration"
+        action: "call"
+        target: "duration_teacher"
+        method: "unlink"
+
+      - step: "Create another vacancy of the teacher job"
+        action: "create"
+        model: "recruitment_vacancy"
+        save_as: "vacancy_jt_no_row"
+        values:
+          job_id: "REC: job_jt.id"
+          job_grade_id: "REC: grade_g1.id"
+          reason_category_id: "REC: reason.id"
+          applicant_number: 1
+          date_start: 2025-01-01
+          date_end: 2025-12-31
+
+      - step: "Assert no teacher row means zero duration and no join date"
+        action: "assert"
+        target: "vacancy_jt_no_row"
+        asserts:
+          is_teacher:
+            type: "value"
+            expected: true
+          recruitment_duration:
+            type: "value"
+            expected: 0
+          expected_join_date:
+            type: "value"
+            expected: false
+
+      - step: "Clear the teacher families of the main company"
+        action: "write"
+        target: "main_company"
+        values:
+          teacher_job_family_ids: "EVAL: [(5, 0, 0)]"
+
+      - step: "Assert the vacancy follows the company configuration"
+        action: "assert"
+        target: "vacancy_j0_main"
+        asserts:
+          is_teacher:
+            type: "value"
+            expected: false
