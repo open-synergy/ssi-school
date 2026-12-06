@@ -1,3 +1,4 @@
 # See https://github.com/OCA/odoo-community.org/blob/master/website/Contribution/CONTRIBUTING.rst#oca_dependencies-txt
 
 ssi-promotion https://github.com/open-synergy/ssi-promotion.git 14.0
+ssi-hr-recruitment https://github.com/open-synergy/ssi-hr-recruitment.git 14.0
