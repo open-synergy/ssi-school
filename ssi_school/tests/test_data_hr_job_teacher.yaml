@@ -1,0 +1,229 @@
+scenarios:
+  - name: "Teacher Job Family - Settings And Is Teacher"
+    steps:
+      - step: "Create job grade category"
+        action: "create"
+        model: "hr.job_grade_category"
+        save_as: "grade_cat"
+        values:
+          name: "Teacher Cfg Category"
+          code: "TCFGCAT"
+
+      - step: "Create job grade A"
+        action: "create"
+        model: "hr.job_grade"
+        save_as: "grade_a"
+        values:
+          name: "Teacher Cfg Grade A"
+          code: "TCFGGA"
+          sequence: 10
+          category_id: "EVAL: registry['grade_cat'].id"
+
+      - step: "Create job grade B"
+        action: "create"
+        model: "hr.job_grade"
+        save_as: "grade_b"
+        values:
+          name: "Teacher Cfg Grade B"
+          code: "TCFGGB"
+          sequence: 20
+          category_id: "EVAL: registry['grade_cat'].id"
+
+      - step: "Create job family grade"
+        action: "create"
+        model: "hr.job_family_grade"
+        save_as: "family_grade"
+        values:
+          name: "Teacher Cfg Family Grade"
+          code: "TCFGFG"
+
+      - step: "Create job family F1"
+        action: "create"
+        model: "hr.job_family"
+        save_as: "family_f1"
+        values:
+          name: "Teacher Cfg Family F1"
+          code: "TCFGF1"
+          min_job_grade_id: "EVAL: registry['grade_a'].id"
+          max_job_grade_id: "EVAL: registry['grade_b'].id"
+
+      - step: "Create job family F2"
+        action: "create"
+        model: "hr.job_family"
+        save_as: "family_f2"
+        values:
+          name: "Teacher Cfg Family F2"
+          code: "TCFGF2"
+          min_job_grade_id: "EVAL: registry['grade_a'].id"
+          max_job_grade_id: "EVAL: registry['grade_b'].id"
+
+      - step: "Create job family level of F1"
+        action: "create"
+        model: "hr.job_family_level"
+        save_as: "level_f1"
+        values:
+          name: "Teacher Cfg Level F1"
+          code: "TCFGL1"
+          job_family_id: "EVAL: registry['family_f1'].id"
+          job_family_grade_id: "EVAL: registry['family_grade'].id"
+          min_job_grade_id: "EVAL: registry['grade_a'].id"
+          max_job_grade_id: "EVAL: registry['grade_b'].id"
+
+      - step: "Create job family level of F2"
+        action: "create"
+        model: "hr.job_family_level"
+        save_as: "level_f2"
+        values:
+          name: "Teacher Cfg Level F2"
+          code: "TCFGL2"
+          job_family_id: "EVAL: registry['family_f2'].id"
+          job_family_grade_id: "EVAL: registry['family_grade'].id"
+          min_job_grade_id: "EVAL: registry['grade_a'].id"
+          max_job_grade_id: "EVAL: registry['grade_b'].id"
+
+      - step: "Create job J1 on a level of F1"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_j1"
+        values:
+          name: "Teacher Cfg Job J1"
+          company_id: "base.main_company"
+          job_family_level_id: "EVAL: registry['level_f1'].id"
+
+      - step: "Create job J2 on a level of F2"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_j2"
+        values:
+          name: "Teacher Cfg Job J2"
+          company_id: "base.main_company"
+          job_family_level_id: "EVAL: registry['level_f2'].id"
+
+      - step: "Create job J3 without company on a level of F1"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_j3"
+        values:
+          name: "Teacher Cfg Job J3"
+          company_id: false
+          job_family_level_id: "EVAL: registry['level_f1'].id"
+
+      - step: "Create job J4 without job family level"
+        action: "create"
+        model: "hr.job"
+        save_as: "job_j4"
+        values:
+          name: "Teacher Cfg Job J4"
+          company_id: "base.main_company"
+
+      - step: "Assert no job is a teacher before configuration"
+        action: "assert"
+        target: "job_j1"
+        asserts:
+          is_teacher:
+            type: "value"
+            expected: false
+
+      - step: "Open the Settings form (nothing configured yet)"
+        action: "form"
+        model: "res.config.settings"
+        save: false
+        asserts:
+          teacher_job_family_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 0
+
+      - step: "Create the Settings record choosing F1 as teacher family"
+        action: "create"
+        model: "res.config.settings"
+        save_as: "settings"
+        values:
+          teacher_job_family_ids: "EVAL: [(6, 0, [registry['family_f1'].id])]"
+
+      - step: "Apply the settings"
+        action: "call"
+        target: "settings"
+        method: "execute"
+
+      - step: "Assert the company stores F1"
+        action: "assert"
+        target: "company"
+        asserts:
+          teacher_job_family_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: family_f1"
+
+      - step: "Assert J1 (family F1) is a teacher"
+        action: "assert"
+        target: "job_j1"
+        asserts:
+          is_teacher:
+            type: "value"
+            expected: true
+
+      - step: "Assert J2 (family F2) is not a teacher"
+        action: "assert"
+        target: "job_j2"
+        asserts:
+          is_teacher:
+            type: "value"
+            expected: false
+
+      - step: "Assert J3 (no company) is not a teacher"
+        action: "assert"
+        target: "job_j3"
+        asserts:
+          is_teacher:
+            type: "value"
+            expected: false
+
+      - step: "Assert J4 (no job family level) is not a teacher"
+        action: "assert"
+        target: "job_j4"
+        asserts:
+          is_teacher:
+            type: "value"
+            expected: false
+
+      - step: "Clear the teacher families of the company"
+        action: "write"
+        target: "company"
+        values:
+          teacher_job_family_ids: "EVAL: [(5, 0, 0)]"
+
+      - step: "Assert J1 follows the configuration and is no longer a teacher"
+        action: "assert"
+        target: "job_j1"
+        asserts:
+          is_teacher:
+            type: "value"
+            expected: false
+
+      - step: "Configure F1 as teacher family again"
+        action: "write"
+        target: "company"
+        values:
+          teacher_job_family_ids: "EVAL: [(6, 0, [registry['family_f1'].id])]"
+
+      - step: "Move J2 to a level of F1"
+        action: "write"
+        target: "job_j2"
+        values:
+          job_family_level_id: "EVAL: registry['level_f1'].id"
+
+      - step: "Assert J2 follows its new job family level"
+        action: "assert"
+        target: "job_j2"
+        asserts:
+          is_teacher:
+            type: "value"
+            expected: true
+
+      - step: "Restore the company configuration"
+        action: "write"
+        target: "company"
+        values:
+          teacher_job_family_ids: "EVAL: [(5, 0, 0)]"

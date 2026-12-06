@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="hr_job_view_form" model="ir.ui.view">
+    <field name="name">school - hr.job - form</field>
+    <field name="model">hr.job</field>
+    <field name="inherit_id" ref="ssi_hr_employee.hr_job_view_form" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='job_family_level_id']" position="after">
+                <field name="is_teacher" />
+            </xpath>
+        </data>
+    </field>
+</record>
+</odoo>

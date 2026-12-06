@@ -4,7 +4,10 @@
 
 from . import (  # noqa: F401
     res_partner,
+    res_company,
+    res_config_settings,
     hr_employee,
+    hr_job,
     customer_invoice,
     school_grade_type,
     school_grade,

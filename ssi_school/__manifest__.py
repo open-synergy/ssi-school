@@ -91,6 +91,8 @@
         "views/school_student.xml",
         "views/school_teacher.xml",
         "views/hr_employee.xml",
+        "views/hr_job_views.xml",
+        "views/res_config_settings_views.xml",
         "views/school_academic_year.xml",
         "views/school_academic_term.xml",
         "views/school_homeroom.xml",
