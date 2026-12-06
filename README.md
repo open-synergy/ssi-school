@@ -29,6 +29,7 @@ addon | version | maintainers | summary
 [ssi_school_customer_invoice_export](ssi_school_customer_invoice_export/) | 14.0.1.1.4 |  | School - Customer Invoice Export
 [ssi_school_customer_invoice_export_operating_unit](ssi_school_customer_invoice_export_operating_unit/) | 14.0.1.1.1 |  | School - Customer Invoice Export - Operating Unit
 [ssi_school_health](ssi_school_health/) | 14.0.1.3.0 |  | School Health
+[ssi_school_hr_recruitment](ssi_school_hr_recruitment/) | 14.0.1.0.1 |  | School + HR Recruitment
 [ssi_school_lead](ssi_school_lead/) | 14.0.1.13.1 |  | School Lead
 [ssi_school_operating_unit](ssi_school_operating_unit/) | 14.0.1.8.1 |  | School - Operating Unit
 [ssi_school_promotion](ssi_school_promotion/) | 14.0.1.0.2 |  | School + Promotion

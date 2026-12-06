@@ -19,6 +19,7 @@ setuptools.setup(
         'odoo14-addon-ssi_school_customer_invoice_export',
         'odoo14-addon-ssi_school_customer_invoice_export_operating_unit',
         'odoo14-addon-ssi_school_health',
+        'odoo14-addon-ssi_school_hr_recruitment',
         'odoo14-addon-ssi_school_lead',
         'odoo14-addon-ssi_school_operating_unit',
         'odoo14-addon-ssi_school_promotion',
