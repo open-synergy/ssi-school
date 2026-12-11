@@ -490,6 +490,10 @@ Solution: Change the student code to be unique within the school
     def _compute_next_grade_id(self):
         """Derive the grade the student should enroll into next.
 
+        Cancelled enrollments are ignored, so "enrollment" below means
+        an enrollment whose state is not ``cancel``; a student whose
+        enrollments are all cancelled is treated as having none.
+
         Three situations are handled. A student with neither
         ``initial_grade_id`` nor any enrollment is offered the lowest
         grade (smallest ``sequence``) of the ``grade_type_id`` of their
@@ -505,7 +509,8 @@ Solution: Change the student code to be unique within the school
         """
         for record in self:
             result = False
-            if not record.initial_grade_id and not record.enrollment_ids:
+            enrollments = record.enrollment_ids.filtered(lambda e: e.state != "cancel")
+            if not record.initial_grade_id and not enrollments:
                 grade_type = record.school_id.grade_type_id
                 result = (
                     self.env["school_grade"].search(
@@ -516,14 +521,14 @@ Solution: Change the student code to be unique within the school
                     if grade_type
                     else self.env["school_grade"]
                 )
-            elif record.initial_grade_id and not record.enrollment_ids:
+            elif record.initial_grade_id and not enrollments:
                 result = record.initial_grade_id.next_grade_id
-            elif record.enrollment_ids:
+            elif enrollments:
                 criteria = [
                     ("state", "=", "done"),
                     ("student_id", "=", record.id),
                 ]
-                enrollments = (
+                done_enrollments = (
                     self.env["school_enrollment"]
                     .search(criteria)
                     .sorted(
@@ -534,8 +539,8 @@ Solution: Change the student code to be unique within the school
                         )
                     )
                 )
-                if len(enrollments) > 0:
-                    last_enrollment = enrollments[-1]
+                if len(done_enrollments) > 0:
+                    last_enrollment = done_enrollments[-1]
                     if last_enrollment.last_term:
                         result = (
                             last_enrollment.promote_to_grade_id
