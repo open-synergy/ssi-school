@@ -22,6 +22,15 @@ class TestUiSchoolHomeroomTeacherChange(HttpSavepointCase):
         super().setUpClass()
         cls.admin = cls.env.ref("base.user_admin")
 
+        # Reason is required on the document: picked by 01-create.md and
+        # pre-set on every fixture document created below.
+        cls.change_reason = cls.env["school_homeroom_teacher_change_reason"].create(
+            {
+                "name": "TOUR HTC Reason",
+                "code": "TOUR-HTC-REASON",
+            }
+        )
+
         # Config Pre-Condition shared by 10-cancel.md.
         cls.cancel_reason = cls.env["base.cancel_reason"].create(
             {
@@ -159,6 +168,7 @@ class TestUiSchoolHomeroomTeacherChange(HttpSavepointCase):
                 "homeroom_id": data["homeroom"].id,
                 "new_teacher_id": data["new_teacher"].id,
                 "date_effective": "2024-07-15",
+                "reason_id": cls.change_reason.id,
                 "user_id": cls.admin.id,
             }
         )

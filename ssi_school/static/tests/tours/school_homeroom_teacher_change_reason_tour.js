@@ -64,12 +64,13 @@ odoo.define("ssi_school.school_homeroom_teacher_change_reason_tour", function (
             // Flow 3 -- Fill in the required fields: Name, Code.
             {
                 content: "Fill the Name",
-                trigger: ".o_field_widget[name='name'] input",
+                trigger: ".o_field_widget[name='name']",
+                extra_trigger: ".o_form_view.o_form_editable",
                 run: "text TOUR HTC New Reason",
             },
             {
                 content: "Fill the Code",
-                trigger: ".o_field_widget[name='code'] input",
+                trigger: ".o_field_widget[name='code']",
                 run: "text TOURHTCNEW",
             },
 

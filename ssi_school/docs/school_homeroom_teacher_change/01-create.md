@@ -11,7 +11,7 @@
 - **Data:** A Homeroom exists in status **On Progress**. It may or may not have a
   homeroom teacher yet; an empty teacher means this is the first assignment.
 - **Data:** The Teacher who will become the new homeroom teacher exists.
-- **Data:** A Homeroom Teacher Change Reason exists (optional to select).
+- **Data:** A Homeroom Teacher Change Reason exists.
 - **Config:** An active `policy.template` for this model grants `confirm_ok` for state
   `draft` to the actor's group (needed later by `04-confirm`).
 - **Access:** User is in group _Homeroom Teacher Change — User_.
@@ -30,7 +30,7 @@
    - **Effective Date** _(required)_: Select the date the new teacher takes over. It
      cannot be in the future, cannot be before the start of the Academic Term, and must
      be later than the start date of the current teacher period.
-   - **Reason**: Select the reason of the change.
+   - **Reason** _(required)_: Select the reason of the change.
    - **Notes**: Optional explanation.
    - **Date**: Defaults to today's date. Change if needed.
 4. Click **Save**.

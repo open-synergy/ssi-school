@@ -124,6 +124,10 @@ odoo.define("ssi_school.school_homeroom_teacher_change_tour", function (require)
                     trigger: ".o_field_widget[name='date_effective'] input",
                     run: "text 07/15/2024",
                 },
+            ],
+            // Flow 3 -- Reason.
+            pickMany2one("reason_id", "TOUR HTC Reason"),
+            [
                 // Flow 4 -- Click Save.
                 {
                     content: "Save the record",
