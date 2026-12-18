@@ -1,0 +1,1906 @@
+options:
+  auto_refresh: true
+scenarios:
+  - name: "Teacher History Is Created When Homeroom Opens"
+    steps:
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "Grade Type HTC H1"
+          code: "GTHCH1"
+          sequence: 10
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "Year HTC H1"
+          code: "AYHCH1"
+          date_start: "EVAL: (datetime.now() + timedelta(days=-90)).date()"
+          date_end: "EVAL: (datetime.now() + timedelta(days=270)).date()"
+
+      - step: "Setup - create academic term spanning today"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Term HTC H1"
+          code: "TMHCH1"
+          date_start: "EVAL: (datetime.now() + timedelta(days=-60)).date()"
+          date_end: "EVAL: (datetime.now() + timedelta(days=60)).date()"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School HTC H1"
+          code: "SCHCH1"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade HTC H1"
+          code: "GRHCH1"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade class class_a"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_a"
+        values:
+          name: "class_a HTC H1"
+          code: "AHCH1"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create grade class class_b"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_b"
+        values:
+          name: "class_b HTC H1"
+          code: "BHCH1"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create grade class class_c"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_c"
+        values:
+          name: "class_c HTC H1"
+          code: "CHCH1"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create old teacher user"
+        action: "create"
+        model: "res.users"
+        save_as: "old_user"
+        values:
+          name: "HTC H1 old Teacher User"
+          login: "htc_h1_old@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school.school_enrollment_homeroom_teacher_group"
+                - "REF: ssi_school.school_homeroom_homeroom_teacher_group"
+
+      - step: "Setup - create old teacher employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "old_employee"
+        values:
+          name: "HTC H1 old Teacher Employee"
+          user_id: "REC: old_user.id"
+
+      - step: "Setup - create old teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "old_teacher"
+        values:
+          name: "HTC H1 old Teacher"
+          code: "TCOH1"
+          employee_id: "REC: old_employee.id"
+
+      - step: "Setup - create new teacher user"
+        action: "create"
+        model: "res.users"
+        save_as: "new_user"
+        values:
+          name: "HTC H1 new Teacher User"
+          login: "htc_h1_new@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school.school_enrollment_homeroom_teacher_group"
+                - "REF: ssi_school.school_homeroom_homeroom_teacher_group"
+
+      - step: "Setup - create new teacher employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "new_employee"
+        values:
+          name: "HTC H1 new Teacher Employee"
+          user_id: "REC: new_user.id"
+
+      - step: "Setup - create new teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "new_teacher"
+        values:
+          name: "HTC H1 new Teacher"
+          code: "TCNH1"
+          employee_id: "REC: new_employee.id"
+
+      - step: "Setup - create other teacher employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "other_employee"
+        values:
+          name: "HTC H1 Other Teacher Employee"
+
+      - step: "Setup - create other teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "other_teacher"
+        values:
+          name: "HTC H1 Other Teacher"
+          code: "TCXH1"
+          employee_id: "REC: other_employee.id"
+
+      - step: "Create homeroom A led by the old teacher"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_a"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: class_a.id"
+          capacity: 30
+          teacher_id: "REC: old_teacher.id"
+
+      - step: "Confirm homeroom_a"
+        action: "call"
+        target: "homeroom_a"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert homeroom_a is confirm before approve (forces refresh, T-04)"
+        action: "assert"
+        target: "homeroom_a"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve homeroom_a"
+        action: "call"
+        target: "homeroom_a"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create homeroom B without teacher"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_b"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: class_b.id"
+          capacity: 30
+
+      - step: "Confirm homeroom_b"
+        action: "call"
+        target: "homeroom_b"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert homeroom_b is confirm before approve (forces refresh, T-04)"
+        action: "assert"
+        target: "homeroom_b"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve homeroom_b"
+        action: "call"
+        target: "homeroom_b"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Homeroom A has exactly one history row"
+        action: "search"
+        model: "school_homeroom_teacher_history"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom_a.id"]
+        save_as: "chk1"
+        expect_count: 1
+
+      - step: "The history row starts at the term start for the old teacher"
+        action: "search"
+        model: "school_homeroom_teacher_history"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom_a.id"]
+          - ["teacher_id", "=", "REC: old_teacher.id"]
+          - ["date_start", "=", "EVAL: registry['academic_term'].date_start"]
+          - ["date_end", "=", false]
+        save_as: "chk2"
+        expect_count: 1
+
+      - step: "Homeroom B without teacher has no history row"
+        action: "search"
+        model: "school_homeroom_teacher_history"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom_b.id"]
+        save_as: "chk3"
+        expect_count: 0
+
+  - name: "Teacher Change Creation Rules"
+    steps:
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "Grade Type HTC H2"
+          code: "GTHCH2"
+          sequence: 10
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "Year HTC H2"
+          code: "AYHCH2"
+          date_start: "EVAL: (datetime.now() + timedelta(days=-90)).date()"
+          date_end: "EVAL: (datetime.now() + timedelta(days=270)).date()"
+
+      - step: "Setup - create academic term spanning today"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Term HTC H2"
+          code: "TMHCH2"
+          date_start: "EVAL: (datetime.now() + timedelta(days=-60)).date()"
+          date_end: "EVAL: (datetime.now() + timedelta(days=60)).date()"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School HTC H2"
+          code: "SCHCH2"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade HTC H2"
+          code: "GRHCH2"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade class class_a"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_a"
+        values:
+          name: "class_a HTC H2"
+          code: "AHCH2"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create grade class class_b"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_b"
+        values:
+          name: "class_b HTC H2"
+          code: "BHCH2"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create grade class class_c"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_c"
+        values:
+          name: "class_c HTC H2"
+          code: "CHCH2"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create old teacher user"
+        action: "create"
+        model: "res.users"
+        save_as: "old_user"
+        values:
+          name: "HTC H2 old Teacher User"
+          login: "htc_h2_old@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school.school_enrollment_homeroom_teacher_group"
+                - "REF: ssi_school.school_homeroom_homeroom_teacher_group"
+
+      - step: "Setup - create old teacher employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "old_employee"
+        values:
+          name: "HTC H2 old Teacher Employee"
+          user_id: "REC: old_user.id"
+
+      - step: "Setup - create old teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "old_teacher"
+        values:
+          name: "HTC H2 old Teacher"
+          code: "TCOH2"
+          employee_id: "REC: old_employee.id"
+
+      - step: "Setup - create new teacher user"
+        action: "create"
+        model: "res.users"
+        save_as: "new_user"
+        values:
+          name: "HTC H2 new Teacher User"
+          login: "htc_h2_new@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school.school_enrollment_homeroom_teacher_group"
+                - "REF: ssi_school.school_homeroom_homeroom_teacher_group"
+
+      - step: "Setup - create new teacher employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "new_employee"
+        values:
+          name: "HTC H2 new Teacher Employee"
+          user_id: "REC: new_user.id"
+
+      - step: "Setup - create new teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "new_teacher"
+        values:
+          name: "HTC H2 new Teacher"
+          code: "TCNH2"
+          employee_id: "REC: new_employee.id"
+
+      - step: "Setup - create other teacher employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "other_employee"
+        values:
+          name: "HTC H2 Other Teacher Employee"
+
+      - step: "Setup - create other teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "other_teacher"
+        values:
+          name: "HTC H2 Other Teacher"
+          code: "TCXH2"
+          employee_id: "REC: other_employee.id"
+
+      - step: "Create homeroom A led by the old teacher"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_a"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: class_a.id"
+          capacity: 30
+          teacher_id: "REC: old_teacher.id"
+
+      - step: "Confirm homeroom_a"
+        action: "call"
+        target: "homeroom_a"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert homeroom_a is confirm before approve (forces refresh, T-04)"
+        action: "assert"
+        target: "homeroom_a"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve homeroom_a"
+        action: "call"
+        target: "homeroom_a"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create homeroom D that stays draft"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_d"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: class_b.id"
+          capacity: 30
+
+      - step: "Homeroom in draft is rejected"
+        action: "create"
+        model: "school_homeroom_teacher_change"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "is not open"
+        values:
+          homeroom_id: "REC: homeroom_d.id"
+          new_teacher_id: "REC: new_teacher.id"
+          date_effective: "EVAL: (datetime.now() + timedelta(days=-10)).date()"
+          reason_id:
+            "EVAL: env.ref('ssi_school.school_homeroom_teacher_change_reason_resign').id"
+
+      - step: "Effective date in the future is rejected"
+        action: "create"
+        model: "school_homeroom_teacher_change"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Set homeroom teacher change effective date"
+        values:
+          homeroom_id: "REC: homeroom_a.id"
+          new_teacher_id: "REC: new_teacher.id"
+          date_effective: "EVAL: (datetime.now() + timedelta(days=5)).date()"
+          reason_id:
+            "EVAL: env.ref('ssi_school.school_homeroom_teacher_change_reason_resign').id"
+
+      - step: "Effective date before the term start is rejected"
+        action: "create"
+        model: "school_homeroom_teacher_change"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Set homeroom teacher change effective date"
+        values:
+          homeroom_id: "REC: homeroom_a.id"
+          new_teacher_id: "REC: new_teacher.id"
+          date_effective: "EVAL: (datetime.now() + timedelta(days=-70)).date()"
+          reason_id:
+            "EVAL: env.ref('ssi_school.school_homeroom_teacher_change_reason_resign').id"
+
+      - step: "Effective date not after the current teacher period is rejected"
+        action: "create"
+        model: "school_homeroom_teacher_change"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Set homeroom teacher change effective date"
+        values:
+          homeroom_id: "REC: homeroom_a.id"
+          new_teacher_id: "REC: new_teacher.id"
+          date_effective: "EVAL: (datetime.now() + timedelta(days=-60)).date()"
+          reason_id:
+            "EVAL: env.ref('ssi_school.school_homeroom_teacher_change_reason_resign').id"
+
+      - step: "New teacher equal to the old teacher is rejected"
+        action: "create"
+        model: "school_homeroom_teacher_change"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "is already the homeroom teacher"
+        values:
+          homeroom_id: "REC: homeroom_a.id"
+          new_teacher_id: "REC: old_teacher.id"
+          date_effective: "EVAL: (datetime.now() + timedelta(days=-10)).date()"
+          reason_id:
+            "EVAL: env.ref('ssi_school.school_homeroom_teacher_change_reason_resign').id"
+
+      - step: "Create a valid change"
+        action: "create"
+        model: "school_homeroom_teacher_change"
+        save_as: "change"
+        values:
+          homeroom_id: "REC: homeroom_a.id"
+          new_teacher_id: "REC: new_teacher.id"
+          date_effective: "EVAL: (datetime.now() + timedelta(days=-10)).date()"
+          reason_id:
+            "EVAL: env.ref('ssi_school.school_homeroom_teacher_change_reason_resign').id"
+
+      - step: "Old teacher snapshot equals the homeroom teacher"
+        action: "search"
+        model: "school_homeroom_teacher_change"
+        domain:
+          - ["id", "=", "REC: change.id"]
+          - ["old_teacher_id", "=", "REC: old_teacher.id"]
+          - ["homeroom_id", "=", "REC: homeroom_a.id"]
+        save_as: "chk4"
+        expect_count: 1
+
+  - name: "Single Live Teacher Change Per Homeroom"
+    steps:
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "Grade Type HTC H3"
+          code: "GTHCH3"
+          sequence: 10
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "Year HTC H3"
+          code: "AYHCH3"
+          date_start: "EVAL: (datetime.now() + timedelta(days=-90)).date()"
+          date_end: "EVAL: (datetime.now() + timedelta(days=270)).date()"
+
+      - step: "Setup - create academic term spanning today"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Term HTC H3"
+          code: "TMHCH3"
+          date_start: "EVAL: (datetime.now() + timedelta(days=-60)).date()"
+          date_end: "EVAL: (datetime.now() + timedelta(days=60)).date()"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School HTC H3"
+          code: "SCHCH3"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade HTC H3"
+          code: "GRHCH3"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade class class_a"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_a"
+        values:
+          name: "class_a HTC H3"
+          code: "AHCH3"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create grade class class_b"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_b"
+        values:
+          name: "class_b HTC H3"
+          code: "BHCH3"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create grade class class_c"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_c"
+        values:
+          name: "class_c HTC H3"
+          code: "CHCH3"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create old teacher user"
+        action: "create"
+        model: "res.users"
+        save_as: "old_user"
+        values:
+          name: "HTC H3 old Teacher User"
+          login: "htc_h3_old@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school.school_enrollment_homeroom_teacher_group"
+                - "REF: ssi_school.school_homeroom_homeroom_teacher_group"
+
+      - step: "Setup - create old teacher employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "old_employee"
+        values:
+          name: "HTC H3 old Teacher Employee"
+          user_id: "REC: old_user.id"
+
+      - step: "Setup - create old teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "old_teacher"
+        values:
+          name: "HTC H3 old Teacher"
+          code: "TCOH3"
+          employee_id: "REC: old_employee.id"
+
+      - step: "Setup - create new teacher user"
+        action: "create"
+        model: "res.users"
+        save_as: "new_user"
+        values:
+          name: "HTC H3 new Teacher User"
+          login: "htc_h3_new@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school.school_enrollment_homeroom_teacher_group"
+                - "REF: ssi_school.school_homeroom_homeroom_teacher_group"
+
+      - step: "Setup - create new teacher employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "new_employee"
+        values:
+          name: "HTC H3 new Teacher Employee"
+          user_id: "REC: new_user.id"
+
+      - step: "Setup - create new teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "new_teacher"
+        values:
+          name: "HTC H3 new Teacher"
+          code: "TCNH3"
+          employee_id: "REC: new_employee.id"
+
+      - step: "Setup - create other teacher employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "other_employee"
+        values:
+          name: "HTC H3 Other Teacher Employee"
+
+      - step: "Setup - create other teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "other_teacher"
+        values:
+          name: "HTC H3 Other Teacher"
+          code: "TCXH3"
+          employee_id: "REC: other_employee.id"
+
+      - step: "Create homeroom A led by the old teacher"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_a"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: class_a.id"
+          capacity: 30
+          teacher_id: "REC: old_teacher.id"
+
+      - step: "Confirm homeroom_a"
+        action: "call"
+        target: "homeroom_a"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert homeroom_a is confirm before approve (forces refresh, T-04)"
+        action: "assert"
+        target: "homeroom_a"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve homeroom_a"
+        action: "call"
+        target: "homeroom_a"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create the first change"
+        action: "create"
+        model: "school_homeroom_teacher_change"
+        save_as: "change_1"
+        values:
+          homeroom_id: "REC: homeroom_a.id"
+          new_teacher_id: "REC: new_teacher.id"
+          date_effective: "EVAL: (datetime.now() + timedelta(days=-10)).date()"
+          reason_id:
+            "EVAL: env.ref('ssi_school.school_homeroom_teacher_change_reason_resign').id"
+
+      - step: "Second change while the first is draft is rejected"
+        action: "create"
+        model: "school_homeroom_teacher_change"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already draft or"
+        values:
+          homeroom_id: "REC: homeroom_a.id"
+          new_teacher_id: "REC: other_teacher.id"
+          date_effective: "EVAL: (datetime.now() + timedelta(days=-10)).date()"
+          reason_id:
+            "EVAL: env.ref('ssi_school.school_homeroom_teacher_change_reason_resign').id"
+
+      - step: "Cancel the first change"
+        action: "call"
+        target: "change_1"
+        method: "action_cancel"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+
+      - step: "Second change is allowed after the first is cancelled"
+        action: "create"
+        model: "school_homeroom_teacher_change"
+        save_as: "change_2"
+        values:
+          homeroom_id: "REC: homeroom_a.id"
+          new_teacher_id: "REC: other_teacher.id"
+          date_effective: "EVAL: (datetime.now() + timedelta(days=-10)).date()"
+          reason_id:
+            "EVAL: env.ref('ssi_school.school_homeroom_teacher_change_reason_resign').id"
+
+  - name: "Teacher Change Full Workflow"
+    steps:
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "Grade Type HTC H4"
+          code: "GTHCH4"
+          sequence: 10
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "Year HTC H4"
+          code: "AYHCH4"
+          date_start: "EVAL: (datetime.now() + timedelta(days=-90)).date()"
+          date_end: "EVAL: (datetime.now() + timedelta(days=270)).date()"
+
+      - step: "Setup - create academic term spanning today"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Term HTC H4"
+          code: "TMHCH4"
+          date_start: "EVAL: (datetime.now() + timedelta(days=-60)).date()"
+          date_end: "EVAL: (datetime.now() + timedelta(days=60)).date()"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School HTC H4"
+          code: "SCHCH4"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade HTC H4"
+          code: "GRHCH4"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade class class_a"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_a"
+        values:
+          name: "class_a HTC H4"
+          code: "AHCH4"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create grade class class_b"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_b"
+        values:
+          name: "class_b HTC H4"
+          code: "BHCH4"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create grade class class_c"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_c"
+        values:
+          name: "class_c HTC H4"
+          code: "CHCH4"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create old teacher user"
+        action: "create"
+        model: "res.users"
+        save_as: "old_user"
+        values:
+          name: "HTC H4 old Teacher User"
+          login: "htc_h4_old@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school.school_enrollment_homeroom_teacher_group"
+                - "REF: ssi_school.school_homeroom_homeroom_teacher_group"
+
+      - step: "Setup - create old teacher employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "old_employee"
+        values:
+          name: "HTC H4 old Teacher Employee"
+          user_id: "REC: old_user.id"
+
+      - step: "Setup - create old teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "old_teacher"
+        values:
+          name: "HTC H4 old Teacher"
+          code: "TCOH4"
+          employee_id: "REC: old_employee.id"
+
+      - step: "Setup - create new teacher user"
+        action: "create"
+        model: "res.users"
+        save_as: "new_user"
+        values:
+          name: "HTC H4 new Teacher User"
+          login: "htc_h4_new@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school.school_enrollment_homeroom_teacher_group"
+                - "REF: ssi_school.school_homeroom_homeroom_teacher_group"
+
+      - step: "Setup - create new teacher employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "new_employee"
+        values:
+          name: "HTC H4 new Teacher Employee"
+          user_id: "REC: new_user.id"
+
+      - step: "Setup - create new teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "new_teacher"
+        values:
+          name: "HTC H4 new Teacher"
+          code: "TCNH4"
+          employee_id: "REC: new_employee.id"
+
+      - step: "Setup - create other teacher employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "other_employee"
+        values:
+          name: "HTC H4 Other Teacher Employee"
+
+      - step: "Setup - create other teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "other_teacher"
+        values:
+          name: "HTC H4 Other Teacher"
+          code: "TCXH4"
+          employee_id: "REC: other_employee.id"
+
+      - step: "Create homeroom A led by the old teacher"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_a"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: class_a.id"
+          capacity: 30
+          teacher_id: "REC: old_teacher.id"
+
+      - step: "Confirm homeroom_a"
+        action: "call"
+        target: "homeroom_a"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert homeroom_a is confirm before approve (forces refresh, T-04)"
+        action: "assert"
+        target: "homeroom_a"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve homeroom_a"
+        action: "call"
+        target: "homeroom_a"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Setup - create student contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact"
+        values:
+          name: "HTC H4 Student Contact"
+
+      - step: "Setup - create student"
+        action: "create"
+        model: "school_student"
+        save_as: "student"
+        values:
+          name: "HTC H4 Student"
+          code: "STHCH4"
+          contact_id: "REC: contact.id"
+          school_id: "REC: school.id"
+
+      - step: "Setup - create enrollment in homeroom A"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: class_a.id"
+          homeroom_id: "REC: homeroom_a.id"
+          student_id: "REC: student.id"
+          currency_id: "REC: company.currency_id.id"
+
+      - step: "Old teacher sees the enrollment before the change"
+        action: "search"
+        model: "school_enrollment"
+        domain:
+          - ["id", "=", "REC: enrollment.id"]
+        save_as: "chk5"
+        as_user: "old_user"
+        expect_count: 1
+
+      - step: "Create the change"
+        action: "create"
+        model: "school_homeroom_teacher_change"
+        save_as: "change"
+        values:
+          homeroom_id: "REC: homeroom_a.id"
+          new_teacher_id: "REC: new_teacher.id"
+          date_effective: "EVAL: (datetime.now() + timedelta(days=-10)).date()"
+          reason_id:
+            "EVAL: env.ref('ssi_school.school_homeroom_teacher_change_reason_resign').id"
+
+      - step: "Confirm change"
+        action: "call"
+        target: "change"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert change is confirm before approve (forces refresh, T-04)"
+        action: "assert"
+        target: "change"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve change"
+        action: "call"
+        target: "change"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Change document got its sequence number"
+        action: "search"
+        model: "school_homeroom_teacher_change"
+        domain:
+          - ["id", "=", "REC: change.id"]
+          - ["name", "ilike", "HTC"]
+        save_as: "chk6"
+        expect_count: 1
+
+      - step: "Homeroom teacher is the new teacher"
+        action: "search"
+        model: "school_homeroom"
+        domain:
+          - ["id", "=", "REC: homeroom_a.id"]
+          - ["teacher_id", "=", "REC: new_teacher.id"]
+        save_as: "chk7"
+        expect_count: 1
+
+      - step: "Old teacher period is closed one day before the effective date"
+        action: "search"
+        model: "school_homeroom_teacher_history"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom_a.id"]
+          - ["teacher_id", "=", "REC: old_teacher.id"]
+          - ["date_start", "=", "EVAL: registry['academic_term'].date_start"]
+          - [
+              "date_end",
+              "=",
+              "EVAL: registry['change'].date_effective - timedelta(days=1)",
+            ]
+        save_as: "chk8"
+        expect_count: 1
+
+      - step: "New teacher period starts on the effective date and is open"
+        action: "search"
+        model: "school_homeroom_teacher_history"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom_a.id"]
+          - ["teacher_id", "=", "REC: new_teacher.id"]
+          - ["date_start", "=", "EVAL: registry['change'].date_effective"]
+          - ["date_end", "=", false]
+          - ["change_id", "=", "REC: change.id"]
+        save_as: "chk9"
+        expect_count: 1
+
+      - step: "Homeroom has exactly two history rows"
+        action: "search"
+        model: "school_homeroom_teacher_history"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom_a.id"]
+        save_as: "chk10"
+        expect_count: 2
+
+      - step: "Homeroom chatter records the change"
+        action: "search"
+        model: "mail.message"
+        domain:
+          - ["model", "=", "school_homeroom"]
+          - ["res_id", "=", "REC: homeroom_a.id"]
+          - ["body", "ilike", "Homeroom teacher changed from"]
+          - ["body", "ilike", "EVAL: registry['new_teacher'].name"]
+        save_as: "chk11"
+        expect_count: 1
+
+      - step: "Old teacher no longer sees the enrollment"
+        action: "search"
+        model: "school_enrollment"
+        domain:
+          - ["id", "=", "REC: enrollment.id"]
+        save_as: "chk12"
+        as_user: "old_user"
+        expect_count: 0
+
+      - step: "New teacher sees the enrollment"
+        action: "search"
+        model: "school_enrollment"
+        domain:
+          - ["id", "=", "REC: enrollment.id"]
+        save_as: "chk13"
+        as_user: "new_user"
+        expect_count: 1
+
+      - step: "Old teacher no longer sees the homeroom"
+        action: "search"
+        model: "school_homeroom"
+        domain:
+          - ["id", "=", "REC: homeroom_a.id"]
+        save_as: "chk14"
+        as_user: "old_user"
+        expect_count: 0
+
+      - step: "New teacher sees the homeroom"
+        action: "search"
+        model: "school_homeroom"
+        domain:
+          - ["id", "=", "REC: homeroom_a.id"]
+        save_as: "chk15"
+        as_user: "new_user"
+        expect_count: 1
+
+      - step: "Smart button counter shows the document"
+        action: "assert"
+        target: "homeroom_a"
+        asserts:
+          teacher_change_count:
+            type: "value"
+            expected: 1
+
+  - name: "Stale Homeroom Teacher Blocks Done"
+    steps:
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "Grade Type HTC H5"
+          code: "GTHCH5"
+          sequence: 10
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "Year HTC H5"
+          code: "AYHCH5"
+          date_start: "EVAL: (datetime.now() + timedelta(days=-90)).date()"
+          date_end: "EVAL: (datetime.now() + timedelta(days=270)).date()"
+
+      - step: "Setup - create academic term spanning today"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Term HTC H5"
+          code: "TMHCH5"
+          date_start: "EVAL: (datetime.now() + timedelta(days=-60)).date()"
+          date_end: "EVAL: (datetime.now() + timedelta(days=60)).date()"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School HTC H5"
+          code: "SCHCH5"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade HTC H5"
+          code: "GRHCH5"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade class class_a"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_a"
+        values:
+          name: "class_a HTC H5"
+          code: "AHCH5"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create grade class class_b"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_b"
+        values:
+          name: "class_b HTC H5"
+          code: "BHCH5"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create grade class class_c"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_c"
+        values:
+          name: "class_c HTC H5"
+          code: "CHCH5"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create old teacher user"
+        action: "create"
+        model: "res.users"
+        save_as: "old_user"
+        values:
+          name: "HTC H5 old Teacher User"
+          login: "htc_h5_old@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school.school_enrollment_homeroom_teacher_group"
+                - "REF: ssi_school.school_homeroom_homeroom_teacher_group"
+
+      - step: "Setup - create old teacher employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "old_employee"
+        values:
+          name: "HTC H5 old Teacher Employee"
+          user_id: "REC: old_user.id"
+
+      - step: "Setup - create old teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "old_teacher"
+        values:
+          name: "HTC H5 old Teacher"
+          code: "TCOH5"
+          employee_id: "REC: old_employee.id"
+
+      - step: "Setup - create new teacher user"
+        action: "create"
+        model: "res.users"
+        save_as: "new_user"
+        values:
+          name: "HTC H5 new Teacher User"
+          login: "htc_h5_new@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school.school_enrollment_homeroom_teacher_group"
+                - "REF: ssi_school.school_homeroom_homeroom_teacher_group"
+
+      - step: "Setup - create new teacher employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "new_employee"
+        values:
+          name: "HTC H5 new Teacher Employee"
+          user_id: "REC: new_user.id"
+
+      - step: "Setup - create new teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "new_teacher"
+        values:
+          name: "HTC H5 new Teacher"
+          code: "TCNH5"
+          employee_id: "REC: new_employee.id"
+
+      - step: "Setup - create other teacher employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "other_employee"
+        values:
+          name: "HTC H5 Other Teacher Employee"
+
+      - step: "Setup - create other teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "other_teacher"
+        values:
+          name: "HTC H5 Other Teacher"
+          code: "TCXH5"
+          employee_id: "REC: other_employee.id"
+
+      - step: "Create homeroom A led by the old teacher"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_a"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: class_a.id"
+          capacity: 30
+          teacher_id: "REC: old_teacher.id"
+
+      - step: "Confirm homeroom_a"
+        action: "call"
+        target: "homeroom_a"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert homeroom_a is confirm before approve (forces refresh, T-04)"
+        action: "assert"
+        target: "homeroom_a"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve homeroom_a"
+        action: "call"
+        target: "homeroom_a"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create the change"
+        action: "create"
+        model: "school_homeroom_teacher_change"
+        save_as: "change"
+        values:
+          homeroom_id: "REC: homeroom_a.id"
+          new_teacher_id: "REC: new_teacher.id"
+          date_effective: "EVAL: (datetime.now() + timedelta(days=-10)).date()"
+          reason_id:
+            "EVAL: env.ref('ssi_school.school_homeroom_teacher_change_reason_resign').id"
+
+      - step: "Confirm the change"
+        action: "call"
+        target: "change"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert the change is confirm before approve (forces refresh, T-04)"
+        action: "assert"
+        target: "change"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Another process replaces the homeroom teacher behind the document"
+        action: "write"
+        target: "homeroom_a"
+        values:
+          teacher_id: "REC: other_teacher.id"
+
+      - step: "Approve is refused because the teacher changed"
+        action: "call"
+        target: "change"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains:
+            "Homeroom teacher has changed since this document was created"
+
+      - step: "The change stayed in confirm"
+        action: "assert"
+        target: "change"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+  - name: "First Teacher Assignment For A Homeroom Without Teacher"
+    steps:
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "Grade Type HTC H6"
+          code: "GTHCH6"
+          sequence: 10
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "Year HTC H6"
+          code: "AYHCH6"
+          date_start: "EVAL: (datetime.now() + timedelta(days=-90)).date()"
+          date_end: "EVAL: (datetime.now() + timedelta(days=270)).date()"
+
+      - step: "Setup - create academic term spanning today"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Term HTC H6"
+          code: "TMHCH6"
+          date_start: "EVAL: (datetime.now() + timedelta(days=-60)).date()"
+          date_end: "EVAL: (datetime.now() + timedelta(days=60)).date()"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School HTC H6"
+          code: "SCHCH6"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade HTC H6"
+          code: "GRHCH6"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade class class_a"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_a"
+        values:
+          name: "class_a HTC H6"
+          code: "AHCH6"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create grade class class_b"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_b"
+        values:
+          name: "class_b HTC H6"
+          code: "BHCH6"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create grade class class_c"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "class_c"
+        values:
+          name: "class_c HTC H6"
+          code: "CHCH6"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+
+      - step: "Setup - create old teacher user"
+        action: "create"
+        model: "res.users"
+        save_as: "old_user"
+        values:
+          name: "HTC H6 old Teacher User"
+          login: "htc_h6_old@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school.school_enrollment_homeroom_teacher_group"
+                - "REF: ssi_school.school_homeroom_homeroom_teacher_group"
+
+      - step: "Setup - create old teacher employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "old_employee"
+        values:
+          name: "HTC H6 old Teacher Employee"
+          user_id: "REC: old_user.id"
+
+      - step: "Setup - create old teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "old_teacher"
+        values:
+          name: "HTC H6 old Teacher"
+          code: "TCOH6"
+          employee_id: "REC: old_employee.id"
+
+      - step: "Setup - create new teacher user"
+        action: "create"
+        model: "res.users"
+        save_as: "new_user"
+        values:
+          name: "HTC H6 new Teacher User"
+          login: "htc_h6_new@example.com"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school.school_enrollment_homeroom_teacher_group"
+                - "REF: ssi_school.school_homeroom_homeroom_teacher_group"
+
+      - step: "Setup - create new teacher employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "new_employee"
+        values:
+          name: "HTC H6 new Teacher Employee"
+          user_id: "REC: new_user.id"
+
+      - step: "Setup - create new teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "new_teacher"
+        values:
+          name: "HTC H6 new Teacher"
+          code: "TCNH6"
+          employee_id: "REC: new_employee.id"
+
+      - step: "Setup - create other teacher employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "other_employee"
+        values:
+          name: "HTC H6 Other Teacher Employee"
+
+      - step: "Setup - create other teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "other_teacher"
+        values:
+          name: "HTC H6 Other Teacher"
+          code: "TCXH6"
+          employee_id: "REC: other_employee.id"
+
+      - step: "Create homeroom B without teacher"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_b"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: class_b.id"
+          capacity: 30
+
+      - step: "Confirm homeroom_b"
+        action: "call"
+        target: "homeroom_b"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert homeroom_b is confirm before approve (forces refresh, T-04)"
+        action: "assert"
+        target: "homeroom_b"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve homeroom_b"
+        action: "call"
+        target: "homeroom_b"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create homeroom C without teacher"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_c"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: class_c.id"
+          capacity: 30
+
+      - step: "Confirm homeroom_c"
+        action: "call"
+        target: "homeroom_c"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert homeroom_c is confirm before approve (forces refresh, T-04)"
+        action: "assert"
+        target: "homeroom_c"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve homeroom_c"
+        action: "call"
+        target: "homeroom_c"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Effective date before the term start is still rejected"
+        action: "create"
+        model: "school_homeroom_teacher_change"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Set homeroom teacher change effective date"
+        values:
+          homeroom_id: "REC: homeroom_b.id"
+          new_teacher_id: "REC: new_teacher.id"
+          date_effective: "EVAL: (datetime.now() + timedelta(days=-70)).date()"
+          reason_id:
+            "EVAL: env.ref('ssi_school.school_homeroom_teacher_change_reason_resign').id"
+
+      - step: "Create the first assignment"
+        action: "create"
+        model: "school_homeroom_teacher_change"
+        save_as: "change"
+        values:
+          homeroom_id: "REC: homeroom_b.id"
+          new_teacher_id: "REC: new_teacher.id"
+          date_effective: "EVAL: (datetime.now() + timedelta(days=-10)).date()"
+          reason_id:
+            "EVAL: env.ref('ssi_school.school_homeroom_teacher_change_reason_resign').id"
+
+      - step: "Old teacher is empty for the first assignment"
+        action: "search"
+        model: "school_homeroom_teacher_change"
+        domain:
+          - ["id", "=", "REC: change.id"]
+          - ["old_teacher_id", "=", false]
+        save_as: "chk16"
+        expect_count: 1
+
+      - step: "Confirm change"
+        action: "call"
+        target: "change"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert change is confirm before approve (forces refresh, T-04)"
+        action: "assert"
+        target: "change"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve change"
+        action: "call"
+        target: "change"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Homeroom B now has the new teacher"
+        action: "search"
+        model: "school_homeroom"
+        domain:
+          - ["id", "=", "REC: homeroom_b.id"]
+          - ["teacher_id", "=", "REC: new_teacher.id"]
+        save_as: "chk17"
+        expect_count: 1
+
+      - step: "Homeroom B has exactly one history row"
+        action: "search"
+        model: "school_homeroom_teacher_history"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom_b.id"]
+        save_as: "chk18"
+        expect_count: 1
+
+      - step: "The history row starts on the effective date and is open"
+        action: "search"
+        model: "school_homeroom_teacher_history"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom_b.id"]
+          - ["teacher_id", "=", "REC: new_teacher.id"]
+          - ["date_start", "=", "EVAL: registry['change'].date_effective"]
+          - ["date_end", "=", false]
+        save_as: "chk19"
+        expect_count: 1
+
+      - step: "Create an assignment for homeroom C"
+        action: "create"
+        model: "school_homeroom_teacher_change"
+        save_as: "change_c"
+        values:
+          homeroom_id: "REC: homeroom_c.id"
+          new_teacher_id: "REC: new_teacher.id"
+          date_effective: "EVAL: (datetime.now() + timedelta(days=-10)).date()"
+          reason_id:
+            "EVAL: env.ref('ssi_school.school_homeroom_teacher_change_reason_resign').id"
+
+      - step: "Confirm the assignment for homeroom C"
+        action: "call"
+        target: "change_c"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert the assignment is confirm before approve (forces refresh, T-04)"
+        action: "assert"
+        target: "change_c"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Homeroom C receives a teacher behind the document"
+        action: "write"
+        target: "homeroom_c"
+        values:
+          teacher_id: "REC: other_teacher.id"
+
+      - step: "Approve is refused because empty no longer matches empty"
+        action: "call"
+        target: "change_c"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains:
+            "Homeroom teacher has changed since this document was created"
+
+  - name: "Homeroom Teacher Change Reason Master Data"
+    steps:
+      - step: "Create a reason"
+        action: "create"
+        model: "school_homeroom_teacher_change_reason"
+        save_as: "reason"
+        values:
+          name: "HTC Test Reason"
+          code: "HTC-TEST"
+
+      - step: "Rename the reason"
+        action: "write"
+        target: "reason"
+        values:
+          name: "HTC Test Reason Renamed"
+
+      - step: "The renamed reason is stored"
+        action: "search"
+        model: "school_homeroom_teacher_change_reason"
+        domain:
+          - ["id", "=", "REC: reason.id"]
+          - ["name", "=", "HTC Test Reason Renamed"]
+        save_as: "chk20"
+        expect_count: 1
+
+      - step: "Deactivate the reason"
+        action: "write"
+        target: "reason"
+        values:
+          active: false
+
+      - step: "The deactivated reason is hidden from the default search"
+        action: "search"
+        model: "school_homeroom_teacher_change_reason"
+        domain:
+          - ["id", "=", "REC: reason.id"]
+        save_as: "chk21"
+        expect_count: 0
+
+      - step: "The four initial reasons exist"
+        action: "search"
+        model: "school_homeroom_teacher_change_reason"
+        domain:
+          - ["code", "in", ["RESIGN", "TRANSFER", "LONG_LEAVE", "OTHER"]]
+        save_as: "chk22"
+        expect_count: 4

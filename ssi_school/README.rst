@@ -164,6 +164,32 @@ Homeroom
 * `Print Homeroom <docs/school_homeroom/17-print.html>`_
 * `Reload Template Policy - Homeroom <docs/school_homeroom/18-reload-template-policy.html>`_
 
+Homeroom Teacher Change
+-----------------------
+
+* `Create Homeroom Teacher Change <docs/school_homeroom_teacher_change/01-create.html>`_
+* `Edit Homeroom Teacher Change <docs/school_homeroom_teacher_change/02-edit.html>`_
+* `Delete Homeroom Teacher Change <docs/school_homeroom_teacher_change/03-delete.html>`_
+* `Confirm Homeroom Teacher Change <docs/school_homeroom_teacher_change/04-confirm.html>`_
+* `Approve Homeroom Teacher Change <docs/school_homeroom_teacher_change/05-approve.html>`_
+* `Reject Homeroom Teacher Change <docs/school_homeroom_teacher_change/06-reject.html>`_
+* `Cancel Homeroom Teacher Change <docs/school_homeroom_teacher_change/10-cancel.html>`_
+* `Restart Homeroom Teacher Change <docs/school_homeroom_teacher_change/12-restart.html>`_
+* `Reset Number of Homeroom Teacher Change <docs/school_homeroom_teacher_change/13-reset-number.html>`_
+* `Restart Approval of Homeroom Teacher Change <docs/school_homeroom_teacher_change/14-restart-approval.html>`_
+* `Print Homeroom Teacher Change <docs/school_homeroom_teacher_change/15-print.html>`_
+* `Reload Template Policy of Homeroom Teacher Change <docs/school_homeroom_teacher_change/16-reload-template-policy.html>`_
+
+Homeroom Teacher Change Reason
+------------------------------
+
+* `Create Homeroom Teacher Change Reason <docs/school_homeroom_teacher_change_reason/01-create.html>`_
+* `Edit Homeroom Teacher Change Reason <docs/school_homeroom_teacher_change_reason/02-edit.html>`_
+* `Delete Homeroom Teacher Change Reason <docs/school_homeroom_teacher_change_reason/03-delete.html>`_
+* `Deactivate Homeroom Teacher Change Reason <docs/school_homeroom_teacher_change_reason/04-deactivate.html>`_
+* `Activate Homeroom Teacher Change Reason <docs/school_homeroom_teacher_change_reason/05-activate.html>`_
+* `Print Homeroom Teacher Change Reason <docs/school_homeroom_teacher_change_reason/06-print.html>`_
+
 Enrollment Payment Template
 ----------------------------
 

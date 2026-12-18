@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+<record
+        id="school_homeroom_teacher_change_reason_resign"
+        model="school_homeroom_teacher_change_reason"
+    >
+    <field name="name">Resignation</field>
+    <field name="code">RESIGN</field>
+</record>
+
+<record
+        id="school_homeroom_teacher_change_reason_transfer"
+        model="school_homeroom_teacher_change_reason"
+    >
+    <field name="name">Transfer</field>
+    <field name="code">TRANSFER</field>
+</record>
+
+<record
+        id="school_homeroom_teacher_change_reason_long_leave"
+        model="school_homeroom_teacher_change_reason"
+    >
+    <field name="name">Long Leave</field>
+    <field name="code">LONG_LEAVE</field>
+</record>
+
+<record
+        id="school_homeroom_teacher_change_reason_other"
+        model="school_homeroom_teacher_change_reason"
+    >
+    <field name="name">Other</field>
+    <field name="code">OTHER</field>
+</record>
+</odoo>

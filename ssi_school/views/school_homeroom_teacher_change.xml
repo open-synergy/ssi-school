@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_homeroom_teacher_change_view_search" model="ir.ui.view">
+    <field name="name">school_homeroom_teacher_change - search</field>
+    <field name="model">school_homeroom_teacher_change</field>
+    <field
+            name="inherit_id"
+            ref="ssi_transaction_mixin.mixin_transaction_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//search" position="inside">
+                <field name="homeroom_id" />
+                <field name="school_id" />
+                <field name="academic_year_id" />
+                <field name="academic_term_id" />
+                <field name="grade_id" />
+                <field name="grade_class_id" />
+                <field name="old_teacher_id" />
+                <field name="new_teacher_id" />
+                <field name="reason_id" />
+                <group expand="0" string="Group By">
+                    <filter
+                            name="group_by_school_id"
+                            string="School"
+                            context="{'group_by': 'school_id'}"
+                        />
+                    <filter
+                            name="group_by_academic_year_id"
+                            string="Academic Year"
+                            context="{'group_by': 'academic_year_id'}"
+                        />
+                    <filter
+                            name="group_by_academic_term_id"
+                            string="Academic Term"
+                            context="{'group_by': 'academic_term_id'}"
+                        />
+                    <filter
+                            name="group_by_grade_id"
+                            string="Grade"
+                            context="{'group_by': 'grade_id'}"
+                        />
+                    <filter
+                            name="group_by_homeroom_id"
+                            string="Homeroom"
+                            context="{'group_by': 'homeroom_id'}"
+                        />
+                    <filter
+                            name="group_by_reason_id"
+                            string="Reason"
+                            context="{'group_by': 'reason_id'}"
+                        />
+                </group>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_homeroom_teacher_change_view_tree" model="ir.ui.view">
+    <field name="name">school_homeroom_teacher_change - tree</field>
+    <field name="model">school_homeroom_teacher_change</field>
+    <field name="mode">primary</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_tree" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="date" />
+                <field name="homeroom_id" />
+                <field name="old_teacher_id" />
+                <field name="new_teacher_id" />
+                <field name="date_effective" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_homeroom_teacher_change_view_form" model="ir.ui.view">
+    <field name="name">school_homeroom_teacher_change - form</field>
+    <field name="model">school_homeroom_teacher_change</field>
+    <field name="mode">primary</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_form" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="homeroom_id" domain="[('state','=','open')]" />
+                <field name="school_id" />
+                <field name="academic_year_id" />
+                <field name="academic_term_id" />
+                <field name="grade_id" />
+                <field name="grade_class_id" />
+            </xpath>
+            <xpath expr="//group[@name='header_right']" position="inside">
+                <field name="date" />
+            </xpath>
+            <xpath expr="//page[1]" position="before">
+                <page name="teacher_change" string="Teacher Change">
+                    <group name="teacher_change_old" string="Current">
+                        <field name="old_teacher_id" />
+                    </group>
+                    <group name="teacher_change_new" string="Replacement">
+                        <field name="new_teacher_id" />
+                        <field name="date_effective" />
+                        <field name="reason_id" />
+                    </group>
+                    <group name="teacher_change_notes" string="Notes">
+                        <field name="notes" nolabel="1" />
+                    </group>
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_homeroom_teacher_change_action" model="ir.actions.act_window">
+    <field name="name">Homeroom Teacher Changes</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_homeroom_teacher_change</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<record id="school_homeroom_teacher_change_open_action" model="ir.actions.act_window">
+    <field name="name">Homeroom Teacher Changes</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_homeroom_teacher_change</field>
+    <field name="view_mode">tree,form</field>
+    <field name="domain">[('homeroom_id', '=', active_id)]</field>
+    <field name="context">{'default_homeroom_id': active_id}</field>
+</record>
+
+<menuitem
+        id="school_homeroom_teacher_change_menu"
+        name="Homeroom Teacher Changes"
+        parent="ssi_school.menu_school_student_activity"
+        action="school_homeroom_teacher_change_action"
+        groups="school_homeroom_teacher_change_viewer_group"
+        sequence="65"
+    />
+
+</odoo>

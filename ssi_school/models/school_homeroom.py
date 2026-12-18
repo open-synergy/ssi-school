@@ -268,6 +268,42 @@ class SchoolHomeroom(models.Model):
         ),
     )
 
+    teacher_history_ids = fields.One2many(
+        string="Teacher History",
+        comodel_name="school_homeroom_teacher_history",
+        inverse_name="homeroom_id",
+        readonly=True,
+        help=(
+            "The periods in which each teacher served as homeroom "
+            "teacher of this Homeroom, written by code only."
+        ),
+    )
+    teacher_change_ids = fields.One2many(
+        string="Teacher Changes",
+        comodel_name="school_homeroom_teacher_change",
+        inverse_name="homeroom_id",
+        help="The Homeroom Teacher Change documents of this Homeroom.",
+    )
+    teacher_change_count = fields.Integer(
+        string="Teacher Change Count",
+        compute="_compute_teacher_change_count",
+        store=False,
+        compute_sudo=True,
+        help="The number of Homeroom Teacher Change documents.",
+    )
+
+    @api.depends("teacher_change_ids")
+    def _compute_teacher_change_count(self):
+        """Count the Homeroom Teacher Change documents of the batch.
+
+        ``teacher_change_count`` is the number of
+        ``school_homeroom_teacher_change`` records pointing at this
+        Homeroom, whatever their state.
+        """
+        for record in self:
+            result = len(record.teacher_change_ids)
+            record.teacher_change_count = result
+
     @api.depends(
         "capacity",
         "enrollment_ids",
@@ -691,6 +727,43 @@ cancel/adjust the enrollment(s) manually before generating
             "payment_template_id": template.id,
             "receivable_journal_id": template.journal_id.id,
             "receivable_account_id": template.receivable_account_id.id,
+        }
+
+    @ssi_decorator.post_open_action()
+    def _20_create_teacher_history(self):
+        """Start the teacher history when the Homeroom is opened.
+
+        ``post_open_action`` hook fired by ``action_open``. When the
+        Homeroom has a ``teacher_id`` and no history row yet, one row is
+        created from ``_prepare_teacher_history_vals`` starting on the
+        ``date_start`` of the academic term. A Homeroom without teacher
+        gets no row, and a Homeroom that is restarted and opened again
+        keeps its existing history.
+
+        :raises ValueError: ``self`` is not a single record.
+        """
+        self.ensure_one()
+        if not self.teacher_id or self.teacher_history_ids:
+            return
+        self.env["school_homeroom_teacher_history"].sudo().create(
+            self._prepare_teacher_history_vals()
+        )
+
+    def _prepare_teacher_history_vals(self):
+        """Build the values of the first teacher history row.
+
+        Extension point of ``_20_create_teacher_history``: override it
+        to store more data on the row.
+
+        :return: dictionary of values for
+            ``school_homeroom_teacher_history.create``.
+        :raises ValueError: ``self`` is not a single record.
+        """
+        self.ensure_one()
+        return {
+            "homeroom_id": self.id,
+            "teacher_id": self.teacher_id.id,
+            "date_start": self.academic_term_id.date_start,
         }
 
     @api.model

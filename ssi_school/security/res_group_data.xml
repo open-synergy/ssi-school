@@ -93,4 +93,13 @@
         />
 </record>
 
+<record id="school_homeroom_teacher_change_reason_group" model="res.groups">
+    <field name="name">Homeroom Teacher Change Reason</field>
+    <field name="category_id" ref="school_configurator_module_category" />
+    <field
+            name="users"
+            eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"
+        />
+</record>
+
 </odoo>

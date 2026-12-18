@@ -72,5 +72,12 @@
         sequence="140"
     />
 
+<menuitem
+        id="menu_homeroom_configuration"
+        name="Homeroom"
+        parent="menu_school_configuration"
+        sequence="150"
+    />
+
 
 </odoo>
