@@ -63,6 +63,14 @@
             />
             <script
                 type="text/javascript"
+                src="/ssi_school/static/tests/tours/school_homeroom_teacher_change_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_school/static/tests/tours/school_homeroom_teacher_change_reason_tour.js"
+            />
+            <script
+                type="text/javascript"
                 src="/ssi_school/static/tests/tours/res_config_settings_tour.js"
             />
         </xpath>

@@ -29,4 +29,7 @@ from . import (  # noqa: F401
     school_enrollment_fee_analysis,
     school_homeroom,
     school_student_mutation,
+    school_homeroom_teacher_change_reason,
+    school_homeroom_teacher_history,
+    school_homeroom_teacher_change,
 )

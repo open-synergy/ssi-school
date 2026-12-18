@@ -67,4 +67,7 @@ from . import (  # noqa: F401
     test_ui_school_homeroom,
     test_ui_school_student_mutation,
     test_ui_res_config_settings,
+    test_school_homeroom_teacher_change,
+    test_ui_school_homeroom_teacher_change,
+    test_ui_school_homeroom_teacher_change_reason,
 )

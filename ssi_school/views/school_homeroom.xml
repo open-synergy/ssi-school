@@ -153,6 +153,38 @@
                         </form>
                     </field>
                 </page>
+                <page name="teacher_history" string="Homeroom Teacher History">
+                    <field name="teacher_history_ids" nolabel="1" colspan="4">
+                        <tree create="false" edit="false" delete="false">
+                            <field name="teacher_id" />
+                            <field name="date_start" />
+                            <field name="date_end" />
+                            <field name="change_id" />
+                        </tree>
+                        <form create="false" edit="false" delete="false">
+                            <group name="teacher_history_form" colspan="4" col="2">
+                                <field name="teacher_id" />
+                                <field name="date_start" />
+                                <field name="date_end" />
+                                <field name="change_id" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button
+                        class="oe_stat_button"
+                        type="action"
+                        name="%(school_homeroom_teacher_change_open_action)d"
+                        icon="fa-exchange"
+                    >
+                    <field
+                            name="teacher_change_count"
+                            string="Teacher Changes"
+                            widget="statinfo"
+                        />
+                </button>
             </xpath>
             <xpath expr="//group[@name='policy_2']" position="inside">
                 <field name="fill_random_ok" />
