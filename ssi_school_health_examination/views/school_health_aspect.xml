@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_health_aspect_view_search" model="ir.ui.view">
+    <field name="name">school_health_aspect - search</field>
+    <field name="model">school_health_aspect</field>
+    <field
+            name="inherit_id"
+            ref="ssi_master_data_mixin.mixin_master_data_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//search" position="inside">
+                <field name="value_type" />
+                <field name="body_measurement" />
+                <group expand="0" string="Group By">
+                    <filter
+                            name="group_by_value_type"
+                            string="Value Type"
+                            context="{'group_by': 'value_type'}"
+                        />
+                    <filter
+                            name="group_by_body_measurement"
+                            string="Body Measurement"
+                            context="{'group_by': 'body_measurement'}"
+                        />
+                </group>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_health_aspect_view_tree" model="ir.ui.view">
+    <field name="name">school_health_aspect - tree</field>
+    <field name="model">school_health_aspect</field>
+    <field name="inherit_id" ref="ssi_master_data_mixin.mixin_master_data_view_tree" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='code']" position="before">
+                <field name="sequence" widget="handle" />
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="value_type" />
+                <field name="body_measurement" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_health_aspect_view_form" model="ir.ui.view">
+    <field name="name">school_health_aspect - form</field>
+    <field name="model">school_health_aspect</field>
+    <field name="inherit_id" ref="ssi_master_data_mixin.mixin_master_data_view_form" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='active']" position="after">
+                <field name="sequence" />
+                <field name="value_type" />
+                <field
+                        name="uom_label"
+                        attrs="{'invisible': [('value_type', '!=', 'numeric')]}"
+                    />
+                <field
+                        name="body_measurement"
+                        attrs="{'invisible': [('value_type', '!=', 'numeric')]}"
+                    />
+            </xpath>
+            <xpath expr="//page[1]" position="before">
+                <page
+                        name="value"
+                        string="Values"
+                        attrs="{'invisible': [('value_type', '!=', 'choice')]}"
+                    >
+                    <field name="value_ids" nolabel="1" colspan="4">
+                        <tree editable="bottom">
+                            <field name="sequence" widget="handle" />
+                            <field name="name" />
+                        </tree>
+                        <form>
+                            <group name="value_group_1">
+                                <field name="sequence" />
+                                <field name="name" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_health_aspect_action" model="ir.actions.act_window">
+    <field name="name">School Health Aspects</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_health_aspect</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="school_health_aspect_menu"
+        name="Health Aspects"
+        parent="menu_school_health_configuration"
+        action="school_health_aspect_action"
+        groups="school_health_aspect_group"
+        sequence="10"
+    />
+</odoo>
