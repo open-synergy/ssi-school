@@ -11,7 +11,7 @@
 ## Pre-Condition
 
 - **Record:** Status is **Draft**.
-- **Data:** To add a note, the examinations have been generated (see
+- **Data:** To fill in the scores, the examinations have been generated (see
   `17-generate-examinations`).
 - **Access:** User is in group _School Health Examination Batch — User_.
 
@@ -28,8 +28,11 @@
    1. Click the row of a student to open the examination.
    2. On the **Scores** tab, click **Load Aspects** to add the aspects that are not
       scored yet.
-   3. Open the **Note** tab and enter a **Note**.
-   4. Click **Save** on the dialog of the student.
+   3. Fill in the values of the scores: click the **Value** of a choice aspect, or the
+      **Number** of a numeric aspect (zero means "not measured"). The values are filled
+      in here, on the batch, and not on the examination of the student.
+   4. Open the **Note** tab and enter a **Note**.
+   5. Click **Save** on the dialog of the student.
 7. Remove the students that are not examined: click the delete icon at the end of their
    row. Only draft examinations can be removed.
 8. Click **Save**.

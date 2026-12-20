@@ -4,6 +4,7 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import clean_context
 
 from odoo.addons.ssi_decorator import ssi_decorator
 
@@ -179,17 +180,86 @@ class SchoolHealthExaminationBatch(models.Model):
         res += policy_field
         return res
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        """Create batches, refusing a state other than draft.
+
+        The state only moves through the workflow actions, which run as
+        superuser. A user cannot start a batch in another state, whether
+        through the values, a ``default_state`` context key, or a user
+        default (``ir.default``).
+
+        :param list vals_list: values of the batches to create.
+        :return: the created batches.
+        :raises UserError: a user that is not the superuser gives or
+            ends with a state other than draft.
+        """
+        if not self.env.su:
+            given = [vals.get("state") for vals in vals_list]
+            given.append(self.env.context.get("default_state"))
+            if any(state and state != "draft" for state in given):
+                self._raise_state_locked()
+        records = super().create(vals_list)
+        if not self.env.su and any(rec.state != "draft" for rec in records.sudo()):
+            self._raise_state_locked()
+        return records
+
+    def _raise_state_locked(self):
+        """Raise the error of a direct write of the state.
+
+        :raises UserError: always.
+        """
+        error_message = _(
+            """
+Context: Change health examination batch
+Database ID: not applicable
+Problem: The state of a batch only changes through its workflow actions
+Solution: Use the Confirm, Approve, Reject, Cancel or Restart button
+"""
+        )
+        raise UserError(error_message)
+
+    def _raise_locked_outside_draft(self, names):
+        """Raise the error of a change of a field outside draft.
+
+        :param list names: technical names of the refused fields.
+        :raises UserError: always.
+        """
+        error_message = (
+            _(
+                """
+Context: Change health examination batch
+Database ID: not applicable
+Problem: Field(s) %s can only change while the batch is draft
+Solution: Restart the batch first, or create a new batch
+"""
+            )
+            % (", ".join(names),)
+        )
+        raise UserError(error_message)
+
     def write(self, vals):
         """Write the batch, keeping its homeroom and dates consistent.
 
-        The homeroom cannot change once the batch has examinations. A
-        new date is copied to the draft examinations of the batch.
+        The state only moves through the workflow actions, which run as
+        superuser. The date and the homeroom only change while the batch
+        is draft. The homeroom cannot change once the batch has
+        examinations. A new date is copied to the draft examinations of
+        the batch.
 
         :param dict vals: values to write.
         :return: result of the underlying ``write``.
-        :raises UserError: the homeroom changes on a batch that already
-            has examinations.
+        :raises UserError: a user that is not the superuser writes the
+            state, or the date or the homeroom of a batch that is not
+            draft, or the homeroom changes on a batch that already has
+            examinations.
         """
+        if not self.env.su:
+            if "state" in vals:
+                self._raise_state_locked()
+            locked = [name for name in ("date", "homeroom_id") if name in vals]
+            if locked and any(rec.state != "draft" for rec in self.sudo()):
+                self._raise_locked_outside_draft(locked)
         if "homeroom_id" in vals:
             for record in self.sudo():
                 if (
@@ -356,6 +426,8 @@ Solution: Restart the batch first
         self.ensure_one()
         return {
             "batch_id": self.id,
+            "batch_cancelled": False,
+            "applied": False,
             "date": self.date,
             "student_id": enrollment.student_id.id,
             "enrollment_id": enrollment.id,
@@ -369,7 +441,11 @@ Solution: Restart the batch first
         :raises ValueError: ``self`` is not a single record.
         """
         self.ensure_one()
-        Examination = self.env["school_health_examination"].sudo()
+        Examination = (
+            self.env["school_health_examination"]
+            .sudo()
+            .with_context(clean_context(self.env.context))
+        )
         for enrollment in self._get_missing_enrollments():
             examination = Examination.create(self._prepare_examination_vals(enrollment))
             examination.action_load_aspects()

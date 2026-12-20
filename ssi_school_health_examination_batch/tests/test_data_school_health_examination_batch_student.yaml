@@ -296,6 +296,15 @@ scenarios:
           state:
             type: value
             expected: confirm
+      - step: Refresh batch before the user changes (policy cache)
+        action: assert
+        target: batch
+        refresh: true
+        asserts:
+          state:
+            type: value
+            operator: not_equals
+            expected: no-such-state
       - step: Approve the batch
         action: call
         target: batch
@@ -617,6 +626,15 @@ scenarios:
           state:
             type: value
             expected: confirm
+      - step: Refresh batch before the user changes (policy cache)
+        action: assert
+        target: batch
+        refresh: true
+        asserts:
+          state:
+            type: value
+            operator: not_equals
+            expected: no-such-state
       - step: Approve the batch
         action: call
         target: batch
@@ -940,6 +958,15 @@ scenarios:
           state:
             type: value
             expected: cancel
+      - step: Refresh batch before the user changes (policy cache)
+        action: assert
+        target: batch
+        refresh: true
+        asserts:
+          state:
+            type: value
+            operator: not_equals
+            expected: no-such-state
       - step: Cancel the draft batch
         action: call
         target: batch
@@ -1004,6 +1031,15 @@ scenarios:
         target: enrollment_3
         values:
           state: open
+      - step: Refresh batch before the user changes (policy cache)
+        action: assert
+        target: batch
+        refresh: true
+        asserts:
+          state:
+            type: value
+            operator: not_equals
+            expected: no-such-state
       - step: Generate again
         action: call
         target: batch
@@ -1235,6 +1271,15 @@ scenarios:
           state:
             type: value
             expected: confirm
+      - step: Refresh exam before the user changes (policy cache)
+        action: assert
+        target: exam
+        refresh: true
+        asserts:
+          state:
+            type: value
+            operator: not_equals
+            expected: no-such-state
       - step: Approve the examination
         action: call
         target: exam
@@ -1485,14 +1530,22 @@ scenarios:
             - "REC: student_2.id"
         save_as: exam_2
         expect_count: 1
-      - step: Confirm with empty examinations is refused
+      - step: Confirm with empty examinations is refused and names student 1
         action: call
         target: batch
         method: action_confirm
         as_user: user_u
         expect_error:
           type: UserError
-          message_contains: have no usable value
+          message_contains: Student B14 1
+      - step: Confirm with empty examinations is refused and names student 2
+        action: call
+        target: batch
+        method: action_confirm
+        as_user: user_u
+        expect_error:
+          type: UserError
+          message_contains: Student B14 2
       - step: Find the height score of student 1
         action: search
         model: school_health_examination_score

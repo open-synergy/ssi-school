@@ -186,6 +186,16 @@ odoo.define(
                             ".o_form_view button[name='action_load_aspects']:enabled",
                     },
                     {
+                        content: "Click the Number cell of the Height score",
+                        trigger: ".o_data_row:contains(Height) .o_data_cell:eq(2)",
+                    },
+                    {
+                        content: "Type the height",
+                        trigger:
+                            ".o_selected_row .o_field_widget[name='value_numeric']",
+                        run: "text 150",
+                    },
+                    {
                         content: "Open the Note tab",
                         trigger: ".o_notebook .nav-link:contains(Note)",
                     },

@@ -64,7 +64,11 @@ odoo.define(
                     content: "The " + label + " button is not shown on the examination",
                     trigger: ".o_form_view.o_form_readonly",
                     run: function () {
-                        var found = $(".o_form_view [name='" + name + "']").length;
+                        var found = $(
+                            ".o_form_view button[name='" +
+                                name +
+                                "']:not(.o_invisible_modifier)"
+                        ).length;
                         if (found) {
                             console.error(
                                 label + " button is shown on a batch examination"

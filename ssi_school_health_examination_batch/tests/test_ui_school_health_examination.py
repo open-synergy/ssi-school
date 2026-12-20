@@ -25,9 +25,8 @@ class TestUiSchoolHealthExamination(UiBatchFixtureMixin, HttpSavepointCase):
         super().setUpClass()
         cls._setup_common()
 
-        # 03-delete.md, 04-confirm.md, 13-reset-number.md -- Draft batch.
+        # 04-confirm.md, 13-reset-number.md -- Draft batch.
         for suffix, label in (
-            ("XDL", "Delete"),
             ("XCO", "Confirm"),
             ("XRN", "Reset Number"),
         ):
@@ -35,9 +34,11 @@ class TestUiSchoolHealthExamination(UiBatchFixtureMixin, HttpSavepointCase):
                 suffix, ["TOUR HEB DX %s Student 1" % label], generate=True
             )
 
-        # 05-approve.md, 06-reject.md, 14-restart-approval.md -- the
-        # batch is waiting for approval.
+        # 03-delete.md, 05-approve.md, 06-reject.md,
+        # 14-restart-approval.md -- the batch is waiting for approval,
+        # so the deletion of an examination is refused.
         for suffix, label in (
+            ("XDL", "Delete"),
             ("XAP", "Approve"),
             ("XRJ", "Reject"),
             ("XRA", "Restart Approval"),

@@ -40,6 +40,14 @@ class SchoolHealthExamination(models.Model):
         "an examination of a batch is driven from the batch; only the "
         "cancel stays available on the examination.",
     )
+    in_batch = fields.Boolean(
+        string="In Batch",
+        compute="_compute_in_batch",
+        compute_sudo=True,
+        help="True when the examination belongs to a batch. It is "
+        "readable by every user of the examination, so that the form "
+        "can lock fields without showing the batch itself.",
+    )
     batch_cancelled = fields.Boolean(
         string="Cancelled By Batch",
         readonly=True,
@@ -48,6 +56,12 @@ class SchoolHealthExamination(models.Model):
         "restart of the batch revives it. An examination cancelled alone "
         "is not revived.",
     )
+
+    @api.depends("batch_id")
+    def _compute_in_batch(self):
+        """Flag the examinations that belong to a batch."""
+        for record in self:
+            record.in_batch = bool(record.batch_id)
 
     @api.constrains("batch_id", "student_id")
     def _check_student_unique_in_batch(self):
@@ -110,7 +124,16 @@ Solution: Use the existing examination of the student
             ]
             if defaults:
                 self._raise_batch_fields_error(defaults)
-        return super().create(vals_list)
+        records = super().create(vals_list)
+        if not self.env.su:
+            # A user default (ir.default) can fill the batch fields
+            # without being in the values or the context.
+            reserved = [
+                name for name in BATCH_FIELDS if any(records.sudo().mapped(name))
+            ]
+            if reserved:
+                self._raise_batch_fields_error(reserved)
+        return records
 
     def write(self, vals):
         """Write the examination, keeping the batch fields to the system.

@@ -40,18 +40,22 @@
     <field name="arch" type="xml">
         <data>
             <xpath expr="//group[@name='header_right']" position="inside">
-                <field name="batch_id" />
+                <field
+                        name="batch_id"
+                        groups="ssi_school_health_examination_batch.school_health_examination_batch_viewer_group"
+                    />
+                <field name="in_batch" invisible="1" />
                 <field name="batch_cancelled" invisible="1" />
             </xpath>
             <xpath expr="//field[@name='student_id']" position="attributes">
                 <attribute
                         name="attrs"
-                    >{'readonly': [('batch_id', '!=', False)]}</attribute>
+                    >{'readonly': [('in_batch', '=', True)]}</attribute>
             </xpath>
             <xpath expr="//field[@name='date']" position="attributes">
                 <attribute
                         name="attrs"
-                    >{'readonly': [('batch_id', '!=', False)]}</attribute>
+                    >{'readonly': [('in_batch', '=', True)]}</attribute>
             </xpath>
         </data>
     </field>
