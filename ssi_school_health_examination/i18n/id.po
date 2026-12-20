@@ -15,7 +15,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "Language: id\n"
-"PO-Revision-Date: 2026-12-20 10:45+0000\n"
+"PO-Revision-Date: 2026-12-20 10:46+0000\n"
 "X-Generator: Weblate 2026.12.2\n"
 
 #. module: ssi_school_health_examination
@@ -1195,7 +1195,7 @@ msgstr "Kulit"
 #. module: ssi_school_health_examination
 #: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__state
 msgid "State"
-msgstr "Provinsi"
+msgstr "Status"
 
 #. module: ssi_school_health_examination
 #: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__activity_state
