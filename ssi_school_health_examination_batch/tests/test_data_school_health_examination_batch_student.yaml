@@ -1,0 +1,1885 @@
+options:
+  auto_refresh: true
+scenarios:
+  - name: A Student Cancelled Alone During Confirm Keeps The Batch Going
+    steps:
+      - step: Create grade type
+        action: create
+        model: school_grade_type
+        save_as: grade_type
+        values:
+          name: GT B09
+          code: GTB09
+          sequence: 10
+      - step: Create academic year
+        action: create
+        model: school_academic_year
+        save_as: academic_year
+        values:
+          name: AY B09
+          code: AYB09
+          date_start: "2026-01-01"
+          date_end: "2026-12-31"
+      - step: Create academic term open for enrollment
+        action: create
+        model: school_academic_term
+        save_as: academic_term
+        values:
+          name: Term B09
+          code: TMB09
+          date_start: "2026-01-01"
+          date_end: "2026-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: open
+      - step: Create school
+        action: create
+        model: school
+        save_as: school
+        values:
+          name: School B09
+          code: SCB09
+          grade_type_id: "REC: grade_type.id"
+      - step: Create grade
+        action: create
+        model: school_grade
+        save_as: grade
+        values:
+          name: Grade B09
+          code: GRB09
+          sequence: 10
+          type_id: "REC: grade_type.id"
+      - step: Create grade class
+        action: create
+        model: school_grade_class
+        save_as: grade_class
+        values:
+          name: Class B09
+          code: CLB09
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+      - step: Create homeroom
+        action: create
+        model: school_homeroom
+        save_as: homeroom
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          capacity: 30
+      - step: Get bundled aspect height
+        action: ref
+        xml_id: ssi_school_health_examination.school_health_aspect_height
+        save_as: aspect_height
+      - step: Create contact of student 1
+        action: create
+        model: res.partner
+        save_as: contact_1
+        values:
+          name: Contact B09 1
+      - step: Create student 1
+        action: create
+        model: school_student
+        save_as: student_1
+        values:
+          name: Student B09 1
+          code: STB091
+          contact_id: "REC: contact_1.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment of student 1
+        action: create
+        model: school_enrollment
+        save_as: enrollment_1
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          homeroom_id: "REC: homeroom.id"
+          student_id: "REC: student_1.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: Open the enrollment of student 1
+        action: write
+        target: enrollment_1
+        values:
+          state: open
+      - step: Create contact of student 2
+        action: create
+        model: res.partner
+        save_as: contact_2
+        values:
+          name: Contact B09 2
+      - step: Create student 2
+        action: create
+        model: school_student
+        save_as: student_2
+        values:
+          name: Student B09 2
+          code: STB092
+          contact_id: "REC: contact_2.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment of student 2
+        action: create
+        model: school_enrollment
+        save_as: enrollment_2
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          homeroom_id: "REC: homeroom.id"
+          student_id: "REC: student_2.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: Open the enrollment of student 2
+        action: write
+        target: enrollment_2
+        values:
+          state: open
+      - step: Create user user_u
+        action: create
+        model: res.users
+        save_as: user_u
+        values:
+          name: Batch User B09
+          login: she_batch_u_b09
+          password: Sch00l-Health-Batch-2026!
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination_batch.school_health_examination_batch_user_group"
+      - step: Create user user_v
+        action: create
+        model: res.users
+        save_as: user_v
+        values:
+          name: Batch Validator B09
+          login: she_batch_v_b09
+          password: Sch00l-Health-Batch-2026!
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination_batch.school_health_examination_batch_validator_group"
+                - "REF:
+                  ssi_school_health_examination_batch.school_health_examination_batch_all_group"
+      - step: Create user user_x
+        action: create
+        model: res.users
+        save_as: user_x
+        values:
+          name: Exam Validator B09
+          login: she_batch_x_b09
+          password: Sch00l-Health-Batch-2026!
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_validator_group"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_all_group"
+      - step: Create the batch
+        action: create
+        model: school_health_examination_batch
+        save_as: batch
+        values:
+          date: "2026-06-01"
+          homeroom_id: "REC: homeroom.id"
+        as_user: user_u
+      - step: Generate the examinations
+        action: call
+        target: batch
+        method: action_generate_examinations
+        as_user: user_u
+      - step: Find the examination of student 1
+        action: search
+        model: school_health_examination
+        domain:
+          - - batch_id
+            - "="
+            - "REC: batch.id"
+          - - student_id
+            - "="
+            - "REC: student_1.id"
+        save_as: exam_1
+        expect_count: 1
+      - step: Find the examination of student 2
+        action: search
+        model: school_health_examination
+        domain:
+          - - batch_id
+            - "="
+            - "REC: batch.id"
+          - - student_id
+            - "="
+            - "REC: student_2.id"
+        save_as: exam_2
+        expect_count: 1
+      - step: Find the height score of student 1
+        action: search
+        model: school_health_examination_score
+        domain:
+          - - examination_id
+            - "="
+            - "REC: exam_1.id"
+          - - aspect_id
+            - "="
+            - "REC: aspect_height.id"
+        save_as: score_1
+        expect_count: 1
+        as_user: user_u
+      - step: Fill the height of student 1
+        action: write
+        target: score_1
+        values:
+          value_numeric: 150.0
+        as_user: user_u
+      - step: Find the height score of student 2
+        action: search
+        model: school_health_examination_score
+        domain:
+          - - examination_id
+            - "="
+            - "REC: exam_2.id"
+          - - aspect_id
+            - "="
+            - "REC: aspect_height.id"
+        save_as: score_2
+        expect_count: 1
+        as_user: user_u
+      - step: Fill the height of student 2
+        action: write
+        target: score_2
+        values:
+          value_numeric: 120.0
+        as_user: user_u
+      - step: Confirm the batch
+        action: call
+        target: batch
+        method: action_confirm
+        as_user: user_u
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: The exam validator cancels student 2 alone
+        action: call
+        target: exam_2
+        method: action_cancel
+        as_user: user_x
+        asserts:
+          state:
+            type: value
+            expected: cancel
+      - step: The cancelled examination is not flagged as cancelled by the batch
+        action: assert
+        target: exam_2
+        asserts:
+          batch_cancelled:
+            type: value
+            expected: false
+        refresh: true
+      - step: Batch is confirm (forces refresh)
+        action: assert
+        target: batch
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve the batch
+        action: call
+        target: batch
+        method: action_approve_approval
+        as_user: user_v
+        asserts:
+          state:
+            type: value
+            expected: done
+      - step: Examination 1 is done
+        action: assert
+        target: exam_1
+        asserts:
+          state:
+            type: value
+            expected: done
+        refresh: true
+      - step: Examination 2 stays cancelled
+        action: assert
+        target: exam_2
+        asserts:
+          state:
+            type: value
+            expected: cancel
+        refresh: true
+      - step: Height lines of contact 1
+        action: search
+        model: partner.height
+        domain:
+          - - partner_id
+            - "="
+            - "REC: contact_1.id"
+        save_as: heights_1_done
+        expect_count: 1
+      - step: Height lines of contact 2
+        action: search
+        model: partner.height
+        domain:
+          - - partner_id
+            - "="
+            - "REC: contact_2.id"
+        save_as: heights_2_none
+        expect_count: 0
+  - name: A Student Cancelled Alone After Done Loses Only His Row
+    steps:
+      - step: Create grade type
+        action: create
+        model: school_grade_type
+        save_as: grade_type
+        values:
+          name: GT B10
+          code: GTB10
+          sequence: 10
+      - step: Create academic year
+        action: create
+        model: school_academic_year
+        save_as: academic_year
+        values:
+          name: AY B10
+          code: AYB10
+          date_start: "2026-01-01"
+          date_end: "2026-12-31"
+      - step: Create academic term open for enrollment
+        action: create
+        model: school_academic_term
+        save_as: academic_term
+        values:
+          name: Term B10
+          code: TMB10
+          date_start: "2026-01-01"
+          date_end: "2026-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: open
+      - step: Create school
+        action: create
+        model: school
+        save_as: school
+        values:
+          name: School B10
+          code: SCB10
+          grade_type_id: "REC: grade_type.id"
+      - step: Create grade
+        action: create
+        model: school_grade
+        save_as: grade
+        values:
+          name: Grade B10
+          code: GRB10
+          sequence: 10
+          type_id: "REC: grade_type.id"
+      - step: Create grade class
+        action: create
+        model: school_grade_class
+        save_as: grade_class
+        values:
+          name: Class B10
+          code: CLB10
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+      - step: Create homeroom
+        action: create
+        model: school_homeroom
+        save_as: homeroom
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          capacity: 30
+      - step: Get bundled aspect height
+        action: ref
+        xml_id: ssi_school_health_examination.school_health_aspect_height
+        save_as: aspect_height
+      - step: Create contact of student 1
+        action: create
+        model: res.partner
+        save_as: contact_1
+        values:
+          name: Contact B10 1
+      - step: Create student 1
+        action: create
+        model: school_student
+        save_as: student_1
+        values:
+          name: Student B10 1
+          code: STB101
+          contact_id: "REC: contact_1.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment of student 1
+        action: create
+        model: school_enrollment
+        save_as: enrollment_1
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          homeroom_id: "REC: homeroom.id"
+          student_id: "REC: student_1.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: Open the enrollment of student 1
+        action: write
+        target: enrollment_1
+        values:
+          state: open
+      - step: Create contact of student 2
+        action: create
+        model: res.partner
+        save_as: contact_2
+        values:
+          name: Contact B10 2
+      - step: Create student 2
+        action: create
+        model: school_student
+        save_as: student_2
+        values:
+          name: Student B10 2
+          code: STB102
+          contact_id: "REC: contact_2.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment of student 2
+        action: create
+        model: school_enrollment
+        save_as: enrollment_2
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          homeroom_id: "REC: homeroom.id"
+          student_id: "REC: student_2.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: Open the enrollment of student 2
+        action: write
+        target: enrollment_2
+        values:
+          state: open
+      - step: Create user user_u
+        action: create
+        model: res.users
+        save_as: user_u
+        values:
+          name: Batch User B10
+          login: she_batch_u_b10
+          password: Sch00l-Health-Batch-2026!
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination_batch.school_health_examination_batch_user_group"
+      - step: Create user user_v
+        action: create
+        model: res.users
+        save_as: user_v
+        values:
+          name: Batch Validator B10
+          login: she_batch_v_b10
+          password: Sch00l-Health-Batch-2026!
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination_batch.school_health_examination_batch_validator_group"
+                - "REF:
+                  ssi_school_health_examination_batch.school_health_examination_batch_all_group"
+      - step: Create user user_x
+        action: create
+        model: res.users
+        save_as: user_x
+        values:
+          name: Exam Validator B10
+          login: she_batch_x_b10
+          password: Sch00l-Health-Batch-2026!
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_validator_group"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_all_group"
+      - step: Create the batch
+        action: create
+        model: school_health_examination_batch
+        save_as: batch
+        values:
+          date: "2026-06-01"
+          homeroom_id: "REC: homeroom.id"
+        as_user: user_u
+      - step: Generate the examinations
+        action: call
+        target: batch
+        method: action_generate_examinations
+        as_user: user_u
+      - step: Find the examination of student 1
+        action: search
+        model: school_health_examination
+        domain:
+          - - batch_id
+            - "="
+            - "REC: batch.id"
+          - - student_id
+            - "="
+            - "REC: student_1.id"
+        save_as: exam_1
+        expect_count: 1
+      - step: Find the examination of student 2
+        action: search
+        model: school_health_examination
+        domain:
+          - - batch_id
+            - "="
+            - "REC: batch.id"
+          - - student_id
+            - "="
+            - "REC: student_2.id"
+        save_as: exam_2
+        expect_count: 1
+      - step: Find the height score of student 1
+        action: search
+        model: school_health_examination_score
+        domain:
+          - - examination_id
+            - "="
+            - "REC: exam_1.id"
+          - - aspect_id
+            - "="
+            - "REC: aspect_height.id"
+        save_as: score_1
+        expect_count: 1
+        as_user: user_u
+      - step: Fill the height of student 1
+        action: write
+        target: score_1
+        values:
+          value_numeric: 150.0
+        as_user: user_u
+      - step: Find the height score of student 2
+        action: search
+        model: school_health_examination_score
+        domain:
+          - - examination_id
+            - "="
+            - "REC: exam_2.id"
+          - - aspect_id
+            - "="
+            - "REC: aspect_height.id"
+        save_as: score_2
+        expect_count: 1
+        as_user: user_u
+      - step: Fill the height of student 2
+        action: write
+        target: score_2
+        values:
+          value_numeric: 120.0
+        as_user: user_u
+      - step: Confirm the batch
+        action: call
+        target: batch
+        method: action_confirm
+        as_user: user_u
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Batch is confirm (forces refresh)
+        action: assert
+        target: batch
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve the batch
+        action: call
+        target: batch
+        method: action_approve_approval
+        as_user: user_v
+        asserts:
+          state:
+            type: value
+            expected: done
+      - step: Height lines of contact 2
+        action: search
+        model: partner.height
+        domain:
+          - - partner_id
+            - "="
+            - "REC: contact_2.id"
+        save_as: heights_2_done
+        expect_count: 1
+      - step: The exam validator cancels student 2 alone
+        action: call
+        target: exam_2
+        method: action_cancel
+        as_user: user_x
+        asserts:
+          state:
+            type: value
+            expected: cancel
+      - step: Height lines of contact 2
+        action: search
+        model: partner.height
+        domain:
+          - - partner_id
+            - "="
+            - "REC: contact_2.id"
+        save_as: heights_2_gone
+        expect_count: 0
+      - step: Height lines of contact 1
+        action: search
+        model: partner.height
+        domain:
+          - - partner_id
+            - "="
+            - "REC: contact_1.id"
+        save_as: heights_1_kept
+        expect_count: 1
+      - step: Batch stays done
+        action: assert
+        target: batch
+        asserts:
+          state:
+            type: value
+            expected: done
+        refresh: true
+      - step: Examination 1 stays done
+        action: assert
+        target: exam_1
+        asserts:
+          state:
+            type: value
+            expected: done
+        refresh: true
+  - name: A Student Cancelled Alone Is Not Revived Nor Recreated
+    steps:
+      - step: Create grade type
+        action: create
+        model: school_grade_type
+        save_as: grade_type
+        values:
+          name: GT B11
+          code: GTB11
+          sequence: 10
+      - step: Create academic year
+        action: create
+        model: school_academic_year
+        save_as: academic_year
+        values:
+          name: AY B11
+          code: AYB11
+          date_start: "2026-01-01"
+          date_end: "2026-12-31"
+      - step: Create academic term open for enrollment
+        action: create
+        model: school_academic_term
+        save_as: academic_term
+        values:
+          name: Term B11
+          code: TMB11
+          date_start: "2026-01-01"
+          date_end: "2026-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: open
+      - step: Create school
+        action: create
+        model: school
+        save_as: school
+        values:
+          name: School B11
+          code: SCB11
+          grade_type_id: "REC: grade_type.id"
+      - step: Create grade
+        action: create
+        model: school_grade
+        save_as: grade
+        values:
+          name: Grade B11
+          code: GRB11
+          sequence: 10
+          type_id: "REC: grade_type.id"
+      - step: Create grade class
+        action: create
+        model: school_grade_class
+        save_as: grade_class
+        values:
+          name: Class B11
+          code: CLB11
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+      - step: Create homeroom
+        action: create
+        model: school_homeroom
+        save_as: homeroom
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          capacity: 30
+      - step: Get bundled aspect height
+        action: ref
+        xml_id: ssi_school_health_examination.school_health_aspect_height
+        save_as: aspect_height
+      - step: Create contact of student 1
+        action: create
+        model: res.partner
+        save_as: contact_1
+        values:
+          name: Contact B11 1
+      - step: Create student 1
+        action: create
+        model: school_student
+        save_as: student_1
+        values:
+          name: Student B11 1
+          code: STB111
+          contact_id: "REC: contact_1.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment of student 1
+        action: create
+        model: school_enrollment
+        save_as: enrollment_1
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          homeroom_id: "REC: homeroom.id"
+          student_id: "REC: student_1.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: Open the enrollment of student 1
+        action: write
+        target: enrollment_1
+        values:
+          state: open
+      - step: Create contact of student 2
+        action: create
+        model: res.partner
+        save_as: contact_2
+        values:
+          name: Contact B11 2
+      - step: Create student 2
+        action: create
+        model: school_student
+        save_as: student_2
+        values:
+          name: Student B11 2
+          code: STB112
+          contact_id: "REC: contact_2.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment of student 2
+        action: create
+        model: school_enrollment
+        save_as: enrollment_2
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          homeroom_id: "REC: homeroom.id"
+          student_id: "REC: student_2.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: Open the enrollment of student 2
+        action: write
+        target: enrollment_2
+        values:
+          state: open
+      - step: Create contact of student 3
+        action: create
+        model: res.partner
+        save_as: contact_3
+        values:
+          name: Contact B11 3
+      - step: Create student 3
+        action: create
+        model: school_student
+        save_as: student_3
+        values:
+          name: Student B11 3
+          code: STB113
+          contact_id: "REC: contact_3.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment of student 3
+        action: create
+        model: school_enrollment
+        save_as: enrollment_3
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          homeroom_id: "REC: homeroom.id"
+          student_id: "REC: student_3.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: Create user user_u
+        action: create
+        model: res.users
+        save_as: user_u
+        values:
+          name: Batch User B11
+          login: she_batch_u_b11
+          password: Sch00l-Health-Batch-2026!
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination_batch.school_health_examination_batch_user_group"
+      - step: Create user user_v
+        action: create
+        model: res.users
+        save_as: user_v
+        values:
+          name: Batch Validator B11
+          login: she_batch_v_b11
+          password: Sch00l-Health-Batch-2026!
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination_batch.school_health_examination_batch_validator_group"
+                - "REF:
+                  ssi_school_health_examination_batch.school_health_examination_batch_all_group"
+      - step: Create user user_x
+        action: create
+        model: res.users
+        save_as: user_x
+        values:
+          name: Exam Validator B11
+          login: she_batch_x_b11
+          password: Sch00l-Health-Batch-2026!
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_validator_group"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_all_group"
+      - step: Create the batch
+        action: create
+        model: school_health_examination_batch
+        save_as: batch
+        values:
+          date: "2026-06-01"
+          homeroom_id: "REC: homeroom.id"
+        as_user: user_u
+      - step: Generate the examinations
+        action: call
+        target: batch
+        method: action_generate_examinations
+        as_user: user_u
+      - step: Find the examination of student 1
+        action: search
+        model: school_health_examination
+        domain:
+          - - batch_id
+            - "="
+            - "REC: batch.id"
+          - - student_id
+            - "="
+            - "REC: student_1.id"
+        save_as: exam_1
+        expect_count: 1
+      - step: Find the examination of student 2
+        action: search
+        model: school_health_examination
+        domain:
+          - - batch_id
+            - "="
+            - "REC: batch.id"
+          - - student_id
+            - "="
+            - "REC: student_2.id"
+        save_as: exam_2
+        expect_count: 1
+      - step: The exam validator cancels student 2 alone
+        action: call
+        target: exam_2
+        method: action_cancel
+        as_user: user_x
+        asserts:
+          state:
+            type: value
+            expected: cancel
+      - step: Cancel the draft batch
+        action: call
+        target: batch
+        method: action_cancel
+        as_user: user_v
+        asserts:
+          state:
+            type: value
+            expected: cancel
+      - step: Examination 1 is cancelled by the batch
+        action: assert
+        target: exam_1
+        asserts:
+          state:
+            type: value
+            expected: cancel
+          batch_cancelled:
+            type: value
+            expected: true
+        refresh: true
+      - step: Examination 2 is not flagged
+        action: assert
+        target: exam_2
+        asserts:
+          state:
+            type: value
+            expected: cancel
+          batch_cancelled:
+            type: value
+            expected: false
+        refresh: true
+      - step: Restart the batch
+        action: call
+        target: batch
+        method: action_restart
+        as_user: user_v
+        asserts:
+          state:
+            type: value
+            expected: draft
+      - step: Examination 1 is revived
+        action: assert
+        target: exam_1
+        asserts:
+          state:
+            type: value
+            expected: draft
+          batch_cancelled:
+            type: value
+            expected: false
+        refresh: true
+      - step: Examination 2 stays cancelled
+        action: assert
+        target: exam_2
+        asserts:
+          state:
+            type: value
+            expected: cancel
+        refresh: true
+      - step: Open the enrollment of the third student
+        action: write
+        target: enrollment_3
+        values:
+          state: open
+      - step: Generate again
+        action: call
+        target: batch
+        method: action_generate_examinations
+        as_user: user_u
+      - step: Three examinations, none duplicated
+        action: search
+        model: school_health_examination
+        domain:
+          - - batch_id
+            - "="
+            - "REC: batch.id"
+        save_as: exams_three
+        expect_count: 3
+      - step: Student 2 still has one examination
+        action: search
+        model: school_health_examination
+        domain:
+          - - batch_id
+            - "="
+            - "REC: batch.id"
+          - - student_id
+            - "="
+            - "REC: student_2.id"
+        save_as: exams_student_2
+        expect_count: 1
+      - step: The new student has a draft examination
+        action: search
+        model: school_health_examination
+        domain:
+          - - batch_id
+            - "="
+            - "REC: batch.id"
+          - - student_id
+            - "="
+            - "REC: student_3.id"
+          - - state
+            - "="
+            - draft
+        save_as: exam_3
+        expect_count: 1
+  - name: An Examination Without Batch Keeps Its Own Workflow
+    steps:
+      - step: Create grade type
+        action: create
+        model: school_grade_type
+        save_as: grade_type
+        values:
+          name: GT B13
+          code: GTB13
+          sequence: 10
+      - step: Create academic year
+        action: create
+        model: school_academic_year
+        save_as: academic_year
+        values:
+          name: AY B13
+          code: AYB13
+          date_start: "2026-01-01"
+          date_end: "2026-12-31"
+      - step: Create academic term open for enrollment
+        action: create
+        model: school_academic_term
+        save_as: academic_term
+        values:
+          name: Term B13
+          code: TMB13
+          date_start: "2026-01-01"
+          date_end: "2026-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: open
+      - step: Create school
+        action: create
+        model: school
+        save_as: school
+        values:
+          name: School B13
+          code: SCB13
+          grade_type_id: "REC: grade_type.id"
+      - step: Create grade
+        action: create
+        model: school_grade
+        save_as: grade
+        values:
+          name: Grade B13
+          code: GRB13
+          sequence: 10
+          type_id: "REC: grade_type.id"
+      - step: Create grade class
+        action: create
+        model: school_grade_class
+        save_as: grade_class
+        values:
+          name: Class B13
+          code: CLB13
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+      - step: Create homeroom
+        action: create
+        model: school_homeroom
+        save_as: homeroom
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          capacity: 30
+      - step: Get bundled aspect height
+        action: ref
+        xml_id: ssi_school_health_examination.school_health_aspect_height
+        save_as: aspect_height
+      - step: Create contact of student 1
+        action: create
+        model: res.partner
+        save_as: contact_1
+        values:
+          name: Contact B13 1
+      - step: Create student 1
+        action: create
+        model: school_student
+        save_as: student_1
+        values:
+          name: Student B13 1
+          code: STB131
+          contact_id: "REC: contact_1.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment of student 1
+        action: create
+        model: school_enrollment
+        save_as: enrollment_1
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          homeroom_id: "REC: homeroom.id"
+          student_id: "REC: student_1.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: Open the enrollment of student 1
+        action: write
+        target: enrollment_1
+        values:
+          state: open
+      - step: Create user user_u
+        action: create
+        model: res.users
+        save_as: user_u
+        values:
+          name: Batch User B13
+          login: she_batch_u_b13
+          password: Sch00l-Health-Batch-2026!
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination_batch.school_health_examination_batch_user_group"
+      - step: Create user user_v
+        action: create
+        model: res.users
+        save_as: user_v
+        values:
+          name: Batch Validator B13
+          login: she_batch_v_b13
+          password: Sch00l-Health-Batch-2026!
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination_batch.school_health_examination_batch_validator_group"
+                - "REF:
+                  ssi_school_health_examination_batch.school_health_examination_batch_all_group"
+      - step: Create user user_x
+        action: create
+        model: res.users
+        save_as: user_x
+        values:
+          name: Exam Validator B13
+          login: she_batch_x_b13
+          password: Sch00l-Health-Batch-2026!
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_validator_group"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_all_group"
+      - step: Create an examination without batch
+        action: create
+        model: school_health_examination
+        save_as: exam
+        values:
+          date: "2026-06-01"
+          student_id: "REC: student_1.id"
+          score_ids:
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_height.id"
+                value_numeric: 150.0
+        as_user: user_u
+      - step: The examination has no batch
+        action: assert
+        target: exam
+        asserts:
+          batch_id:
+            type: value
+            operator: is_falsy
+        refresh: true
+      - step: Confirm the examination
+        action: call
+        target: exam
+        method: action_confirm
+        as_user: user_u
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Examination is confirm (forces refresh)
+        action: assert
+        target: exam
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve the examination
+        action: call
+        target: exam
+        method: action_approve_approval
+        as_user: user_x
+        asserts:
+          state:
+            type: value
+            expected: done
+      - step: Height lines of contact 1
+        action: search
+        model: partner.height
+        domain:
+          - - partner_id
+            - "="
+            - "REC: contact_1.id"
+        save_as: heights_done
+        expect_count: 1
+  - name: Confirm Is Refused Without Examinations Or Values
+    steps:
+      - step: Create grade type
+        action: create
+        model: school_grade_type
+        save_as: grade_type
+        values:
+          name: GT B14
+          code: GTB14
+          sequence: 10
+      - step: Create academic year
+        action: create
+        model: school_academic_year
+        save_as: academic_year
+        values:
+          name: AY B14
+          code: AYB14
+          date_start: "2026-01-01"
+          date_end: "2026-12-31"
+      - step: Create academic term open for enrollment
+        action: create
+        model: school_academic_term
+        save_as: academic_term
+        values:
+          name: Term B14
+          code: TMB14
+          date_start: "2026-01-01"
+          date_end: "2026-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: open
+      - step: Create school
+        action: create
+        model: school
+        save_as: school
+        values:
+          name: School B14
+          code: SCB14
+          grade_type_id: "REC: grade_type.id"
+      - step: Create grade
+        action: create
+        model: school_grade
+        save_as: grade
+        values:
+          name: Grade B14
+          code: GRB14
+          sequence: 10
+          type_id: "REC: grade_type.id"
+      - step: Create grade class
+        action: create
+        model: school_grade_class
+        save_as: grade_class
+        values:
+          name: Class B14
+          code: CLB14
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+      - step: Create homeroom
+        action: create
+        model: school_homeroom
+        save_as: homeroom
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          capacity: 30
+      - step: Get bundled aspect height
+        action: ref
+        xml_id: ssi_school_health_examination.school_health_aspect_height
+        save_as: aspect_height
+      - step: Create contact of student 1
+        action: create
+        model: res.partner
+        save_as: contact_1
+        values:
+          name: Contact B14 1
+      - step: Create student 1
+        action: create
+        model: school_student
+        save_as: student_1
+        values:
+          name: Student B14 1
+          code: STB141
+          contact_id: "REC: contact_1.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment of student 1
+        action: create
+        model: school_enrollment
+        save_as: enrollment_1
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          homeroom_id: "REC: homeroom.id"
+          student_id: "REC: student_1.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: Open the enrollment of student 1
+        action: write
+        target: enrollment_1
+        values:
+          state: open
+      - step: Create contact of student 2
+        action: create
+        model: res.partner
+        save_as: contact_2
+        values:
+          name: Contact B14 2
+      - step: Create student 2
+        action: create
+        model: school_student
+        save_as: student_2
+        values:
+          name: Student B14 2
+          code: STB142
+          contact_id: "REC: contact_2.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment of student 2
+        action: create
+        model: school_enrollment
+        save_as: enrollment_2
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          homeroom_id: "REC: homeroom.id"
+          student_id: "REC: student_2.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: Open the enrollment of student 2
+        action: write
+        target: enrollment_2
+        values:
+          state: open
+      - step: Create user user_u
+        action: create
+        model: res.users
+        save_as: user_u
+        values:
+          name: Batch User B14
+          login: she_batch_u_b14
+          password: Sch00l-Health-Batch-2026!
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination_batch.school_health_examination_batch_user_group"
+      - step: Create user user_v
+        action: create
+        model: res.users
+        save_as: user_v
+        values:
+          name: Batch Validator B14
+          login: she_batch_v_b14
+          password: Sch00l-Health-Batch-2026!
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination_batch.school_health_examination_batch_validator_group"
+                - "REF:
+                  ssi_school_health_examination_batch.school_health_examination_batch_all_group"
+      - step: Create user user_x
+        action: create
+        model: res.users
+        save_as: user_x
+        values:
+          name: Exam Validator B14
+          login: she_batch_x_b14
+          password: Sch00l-Health-Batch-2026!
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_validator_group"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_all_group"
+      - step: Create the batch
+        action: create
+        model: school_health_examination_batch
+        save_as: batch
+        values:
+          date: "2026-06-01"
+          homeroom_id: "REC: homeroom.id"
+        as_user: user_u
+      - step: Confirm without examinations is refused
+        action: call
+        target: batch
+        method: action_confirm
+        as_user: user_u
+        expect_error:
+          type: UserError
+          message_contains: has no examination to confirm
+      - step: Generate the examinations
+        action: call
+        target: batch
+        method: action_generate_examinations
+        as_user: user_u
+      - step: Find the examination of student 1
+        action: search
+        model: school_health_examination
+        domain:
+          - - batch_id
+            - "="
+            - "REC: batch.id"
+          - - student_id
+            - "="
+            - "REC: student_1.id"
+        save_as: exam_1
+        expect_count: 1
+      - step: Find the examination of student 2
+        action: search
+        model: school_health_examination
+        domain:
+          - - batch_id
+            - "="
+            - "REC: batch.id"
+          - - student_id
+            - "="
+            - "REC: student_2.id"
+        save_as: exam_2
+        expect_count: 1
+      - step: Confirm with empty examinations is refused
+        action: call
+        target: batch
+        method: action_confirm
+        as_user: user_u
+        expect_error:
+          type: UserError
+          message_contains: have no usable value
+      - step: Find the height score of student 1
+        action: search
+        model: school_health_examination_score
+        domain:
+          - - examination_id
+            - "="
+            - "REC: exam_1.id"
+          - - aspect_id
+            - "="
+            - "REC: aspect_height.id"
+        save_as: score_1
+        expect_count: 1
+        as_user: user_u
+      - step: Fill the height of student 1
+        action: write
+        target: score_1
+        values:
+          value_numeric: 150.0
+        as_user: user_u
+      - step: Confirm is refused while one student has no value
+        action: call
+        target: batch
+        method: action_confirm
+        as_user: user_u
+        expect_error:
+          type: UserError
+          message_contains: have no usable value
+      - step: Batch stays draft
+        action: assert
+        target: batch
+        asserts:
+          state:
+            type: value
+            expected: draft
+        refresh: true
+      - step: Examination of student 1 is draft
+        action: assert
+        target: exam_1
+        asserts:
+          state:
+            type: value
+            expected: draft
+        refresh: true
+      - step: Examination of student 2 is draft
+        action: assert
+        target: exam_2
+        asserts:
+          state:
+            type: value
+            expected: draft
+        refresh: true
+      - step: Find the height score of student 2
+        action: search
+        model: school_health_examination_score
+        domain:
+          - - examination_id
+            - "="
+            - "REC: exam_2.id"
+          - - aspect_id
+            - "="
+            - "REC: aspect_height.id"
+        save_as: score_2
+        expect_count: 1
+        as_user: user_u
+      - step: Fill the height of student 2
+        action: write
+        target: score_2
+        values:
+          value_numeric: 120.0
+        as_user: user_u
+      - step: Confirm once every student has a value
+        action: call
+        target: batch
+        method: action_confirm
+        as_user: user_u
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Examination of student 1 is confirm
+        action: assert
+        target: exam_1
+        asserts:
+          state:
+            type: value
+            expected: confirm
+        refresh: true
+      - step: Examination of student 2 is confirm
+        action: assert
+        target: exam_2
+        asserts:
+          state:
+            type: value
+            expected: confirm
+        refresh: true
+  - name: Homeroom Date And Deletion Stay Consistent
+    steps:
+      - step: Create grade type
+        action: create
+        model: school_grade_type
+        save_as: grade_type
+        values:
+          name: GT B15
+          code: GTB15
+          sequence: 10
+      - step: Create academic year
+        action: create
+        model: school_academic_year
+        save_as: academic_year
+        values:
+          name: AY B15
+          code: AYB15
+          date_start: "2026-01-01"
+          date_end: "2026-12-31"
+      - step: Create academic term open for enrollment
+        action: create
+        model: school_academic_term
+        save_as: academic_term
+        values:
+          name: Term B15
+          code: TMB15
+          date_start: "2026-01-01"
+          date_end: "2026-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: open
+      - step: Create school
+        action: create
+        model: school
+        save_as: school
+        values:
+          name: School B15
+          code: SCB15
+          grade_type_id: "REC: grade_type.id"
+      - step: Create grade
+        action: create
+        model: school_grade
+        save_as: grade
+        values:
+          name: Grade B15
+          code: GRB15
+          sequence: 10
+          type_id: "REC: grade_type.id"
+      - step: Create grade class
+        action: create
+        model: school_grade_class
+        save_as: grade_class
+        values:
+          name: Class B15
+          code: CLB15
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+      - step: Create homeroom
+        action: create
+        model: school_homeroom
+        save_as: homeroom
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          capacity: 30
+      - step: Get bundled aspect height
+        action: ref
+        xml_id: ssi_school_health_examination.school_health_aspect_height
+        save_as: aspect_height
+      - step: Create contact of student 1
+        action: create
+        model: res.partner
+        save_as: contact_1
+        values:
+          name: Contact B15 1
+      - step: Create student 1
+        action: create
+        model: school_student
+        save_as: student_1
+        values:
+          name: Student B15 1
+          code: STB151
+          contact_id: "REC: contact_1.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment of student 1
+        action: create
+        model: school_enrollment
+        save_as: enrollment_1
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          homeroom_id: "REC: homeroom.id"
+          student_id: "REC: student_1.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: Open the enrollment of student 1
+        action: write
+        target: enrollment_1
+        values:
+          state: open
+      - step: Create contact of student 2
+        action: create
+        model: res.partner
+        save_as: contact_2
+        values:
+          name: Contact B15 2
+      - step: Create student 2
+        action: create
+        model: school_student
+        save_as: student_2
+        values:
+          name: Student B15 2
+          code: STB152
+          contact_id: "REC: contact_2.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment of student 2
+        action: create
+        model: school_enrollment
+        save_as: enrollment_2
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          homeroom_id: "REC: homeroom.id"
+          student_id: "REC: student_2.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: Open the enrollment of student 2
+        action: write
+        target: enrollment_2
+        values:
+          state: open
+      - step: Create user user_u
+        action: create
+        model: res.users
+        save_as: user_u
+        values:
+          name: Batch User B15
+          login: she_batch_u_b15
+          password: Sch00l-Health-Batch-2026!
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination_batch.school_health_examination_batch_user_group"
+      - step: Create user user_v
+        action: create
+        model: res.users
+        save_as: user_v
+        values:
+          name: Batch Validator B15
+          login: she_batch_v_b15
+          password: Sch00l-Health-Batch-2026!
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination_batch.school_health_examination_batch_validator_group"
+                - "REF:
+                  ssi_school_health_examination_batch.school_health_examination_batch_all_group"
+      - step: Create user user_x
+        action: create
+        model: res.users
+        save_as: user_x
+        values:
+          name: Exam Validator B15
+          login: she_batch_x_b15
+          password: Sch00l-Health-Batch-2026!
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_validator_group"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_all_group"
+      - step: Create the batch
+        action: create
+        model: school_health_examination_batch
+        save_as: batch
+        values:
+          date: "2026-06-01"
+          homeroom_id: "REC: homeroom.id"
+        as_user: user_u
+      - step: Generate the examinations
+        action: call
+        target: batch
+        method: action_generate_examinations
+        as_user: user_u
+      - step: Find the examination of student 1
+        action: search
+        model: school_health_examination
+        domain:
+          - - batch_id
+            - "="
+            - "REC: batch.id"
+          - - student_id
+            - "="
+            - "REC: student_1.id"
+        save_as: exam_1
+        expect_count: 1
+      - step: Find the examination of student 2
+        action: search
+        model: school_health_examination
+        domain:
+          - - batch_id
+            - "="
+            - "REC: batch.id"
+          - - student_id
+            - "="
+            - "REC: student_2.id"
+        save_as: exam_2
+        expect_count: 1
+      - step: Create a second grade class
+        action: create
+        model: school_grade_class
+        save_as: grade_class_2
+        values:
+          name: Class B15 b
+          code: CLBB15
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+      - step: Create a second homeroom
+        action: create
+        model: school_homeroom
+        save_as: homeroom_2
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class_2.id"
+          capacity: 30
+      - step: The homeroom cannot change after generation
+        action: write
+        target: batch
+        values:
+          homeroom_id: "REC: homeroom_2.id"
+        expect_error:
+          type: UserError
+          message_contains: cannot change once examinations exist
+      - step: The date of the batch changes
+        action: write
+        target: batch
+        values:
+          date: "2026-06-15"
+      - step: The draft examinations follow the date
+        action: assert
+        target: exam_1
+        asserts:
+          date:
+            type: value
+            expected: 2026-06-15
+        refresh: true
+      - step: The batch cannot be deleted while it has examinations
+        action: call
+        target: batch
+        method: unlink
+        expect_error:
+          type: UserError
+          message_contains: still has examinations
+      - step: The user deletes the examination of student 2
+        action: unlink
+        target: exam_2
+        as_user: user_u
+      - step: One examination left
+        action: search
+        model: school_health_examination
+        domain:
+          - - batch_id
+            - "="
+            - "REC: batch.id"
+        save_as: exams_left
+        expect_count: 1
+      - step: The user deletes the last examination
+        action: unlink
+        target: exam_1
+        as_user: user_u
+      - step: The empty batch can be deleted
+        action: unlink
+        target: batch
+        as_user: user_u
