@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_health_examination_view_search" model="ir.ui.view">
+    <field name="name">school_health_examination - search (batch)</field>
+    <field name="model">school_health_examination</field>
+    <field
+            name="inherit_id"
+            ref="ssi_school_health_examination.school_health_examination_view_search"
+        />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='homeroom_id']" position="after">
+                <field
+                        name="batch_id"
+                        groups="ssi_school_health_examination_batch.school_health_examination_batch_viewer_group"
+                    />
+            </xpath>
+            <xpath expr="//filter[@name='group_by_student_id']" position="after">
+                <filter
+                        name="group_by_batch_id"
+                        string="Examination Batch"
+                        context="{'group_by': 'batch_id'}"
+                        groups="ssi_school_health_examination_batch.school_health_examination_batch_viewer_group"
+                    />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_health_examination_view_form" model="ir.ui.view">
+    <field name="name">school_health_examination - form (batch)</field>
+    <field name="model">school_health_examination</field>
+    <field
+            name="inherit_id"
+            ref="ssi_school_health_examination.school_health_examination_view_form"
+        />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//group[@name='header_right']" position="inside">
+                <field
+                        name="batch_id"
+                        groups="ssi_school_health_examination_batch.school_health_examination_batch_viewer_group"
+                    />
+                <field name="in_batch" invisible="1" />
+                <field name="batch_cancelled" invisible="1" />
+            </xpath>
+            <xpath expr="//field[@name='student_id']" position="attributes">
+                <attribute
+                        name="attrs"
+                    >{'readonly': [('in_batch', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='date']" position="attributes">
+                <attribute
+                        name="attrs"
+                    >{'readonly': [('in_batch', '=', True)]}</attribute>
+            </xpath>
+        </data>
+    </field>
+</record>
+</odoo>
