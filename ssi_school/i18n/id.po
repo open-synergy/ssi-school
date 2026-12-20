@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"PO-Revision-Date: 2026-12-20 10:45+0000\n"
+"PO-Revision-Date: 2026-12-20 10:46+0000\n"
 "X-Generator: Weblate 2026.12.2\n"
 
 #. module: ssi_school
@@ -4993,7 +4993,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:ssi_school.school_student_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_school.school_teacher_view_form
 msgid "State"
-msgstr "Provinsi"
+msgstr "Status"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student__birth_state_id
