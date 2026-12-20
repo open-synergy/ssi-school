@@ -53,6 +53,11 @@ class TestUiSchoolHealthExamination(HttpSavepointCase):
         cls.exam_restart.with_user(cls.admin).action_confirm()
         cls.exam_restart.with_user(cls.admin).action_cancel(cls.cancel_reason)
 
+        # 13-reset-number.md -- Draft record with a manually-set document
+        # number (the "name" field is editable in Draft status).
+        cls.exam_reset = cls._create_examination("RN", "Reset Number")
+        cls.exam_reset.write({"name": "TOUR-HE-MANUAL-001"})
+
         # 14-restart-approval.md -- Waiting for Approval whose approval
         # process is stalled (no approval template, no approval record).
         cls.exam_restart_approval = cls._create_examination("RA", "Restart Approval")
@@ -300,6 +305,17 @@ class TestUiSchoolHealthExamination(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_school_health_examination_school_health_examination_load_aspects",
+            login="admin",
+        )
+
+    def test_reset_number(self):
+        """Run the reset document number tour.
+
+        IK: docs/school_health_examination/13-reset-number.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_school_health_examination_school_health_examination_reset_number",
             login="admin",
         )
 

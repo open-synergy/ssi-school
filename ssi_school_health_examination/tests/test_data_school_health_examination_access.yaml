@@ -476,7 +476,7 @@ scenarios:
         save_as: "user_teacher"
         values:
           name: "Exam Access Teacher"
-          login: "exam_access_teacher"
+          login: "exam_access_teacher_h2"
           password: "Sch00l-Health-Exam-2026!"
           groups_id:
             - - 6
@@ -489,7 +489,7 @@ scenarios:
         save_as: "user_plain"
         values:
           name: "Exam Access Plain"
-          login: "exam_access_plain"
+          login: "exam_access_plain_h2"
           password: "Sch00l-Health-Exam-2026!"
           groups_id:
             - - 6
@@ -501,7 +501,7 @@ scenarios:
         save_as: "user_health"
         values:
           name: "Exam Access Health"
-          login: "exam_access_health"
+          login: "exam_access_health_h2"
           password: "Sch00l-Health-Exam-2026!"
           groups_id:
             - - 6
@@ -731,7 +731,7 @@ scenarios:
         target: "g_viewer"
         asserts:
           implied_ids:
-            type: "o2m"
+            type: "m2m"
             check: "count"
             expected_count: 0
       - step: "User implies only viewer"

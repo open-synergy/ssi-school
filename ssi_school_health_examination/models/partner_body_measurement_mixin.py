@@ -71,8 +71,7 @@ class PartnerBodyMeasurementMixin(models.AbstractModel):
             """
 Context: Change body measurement
 Database ID: not applicable
-Problem: Height, weight, and head circumference can only be changed
-through a health examination
+Problem: Body measurements can only be changed through a health examination
 Solution: Create a Student Health Examination and get it approved
 """
         )

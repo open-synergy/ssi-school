@@ -89,6 +89,14 @@ class TestSchoolHealthExaminationContract(YamlTransactionCase):
                 "date_end": "2026-12-31",
             }
         )
+        next_year = env["school_academic_year"].create(
+            {
+                "name": "PY Exam Year 2",
+                "code": "PYEAY2",
+                "date_start": "2027-01-01",
+                "date_end": "2027-12-31",
+            }
+        )
         self.term = env["school_academic_term"].create(
             {
                 "name": "PY Exam Term 1",
@@ -115,7 +123,7 @@ class TestSchoolHealthExaminationContract(YamlTransactionCase):
                 "code": "PYETM3",
                 "date_start": "2027-01-01",
                 "date_end": "2027-06-30",
-                "year_id": year.id,
+                "year_id": next_year.id,
                 "enrollment_state": "open",
             }
         )

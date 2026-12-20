@@ -319,11 +319,6 @@ odoo.define("ssi_school_health_examination.school_health_aspect_tour", function 
                     },
                 },
                 {
-                    content: "Confirm unarchive",
-                    trigger: ".modal-footer button.btn-primary",
-                    in_modal: true,
-                },
-                {
                     content: "Record no longer in the archived list",
                     trigger:
                         ".o_list_view:not(:has(.o_data_row:contains(TOUR HA Activate)))",

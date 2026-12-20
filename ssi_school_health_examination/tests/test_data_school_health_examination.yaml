@@ -3245,7 +3245,7 @@ scenarios:
                 value_numeric: 150.0
             - - 0
               - 0
-              - aspect_id: "REC: aspect_height_old.id"
+              - aspect_id: "REC: height_old.id"
                 value_numeric: 151.0
         as_user: "user_u"
       - step: "Confirm is refused"

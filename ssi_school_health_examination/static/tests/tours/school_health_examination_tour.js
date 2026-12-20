@@ -467,6 +467,60 @@ odoo.define("ssi_school_health_examination.school_health_examination_tour", func
         )
     );
 
+    // IK: docs/school_health_examination/13-reset-number.md
+    tour.register(
+        "ssi_school_health_examination_school_health_examination_reset_number",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the Student Health Examinations menu.
+            openExaminationList(),
+            [
+                // Flow 2 -- Open the record whose document number will be
+                // reset.
+                {
+                    content: "Open the record",
+                    trigger:
+                        ".o_data_row:contains(TOUR HE Reset Number Student) .o_data_cell:first",
+                    extra_trigger: ".o_list_view",
+                },
+                {
+                    content: "Form is open",
+                    trigger: ".o_form_view",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                // Flow 3 -- Click the Reset Document Number button.
+                {
+                    content: "Click the Reset Document Number button",
+                    trigger:
+                        ".o_statusbar_buttons button[name='action_reset_document_number']",
+                    extra_trigger: ".o_form_view",
+                },
+                // Flow 4 -- Click OK on the confirmation dialog.
+                {
+                    content: "Confirm the dialog",
+                    trigger: ".modal-footer button.btn-primary",
+                    in_modal: true,
+                },
+                // Post-Condition -- after the reset the form re-renders
+                // read-only; name_get() renders "/" as "*<id>", which is the
+                // observable marker that the number was reset.
+                {
+                    content: "Document number is reset (display name shows *)",
+                    trigger:
+                        ".oe_title .o_field_widget[name='display_name']:contains(*)",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+            ]
+        )
+    );
+
     // IK: docs/school_health_examination/14-restart-approval.md
     tour.register(
         "ssi_school_health_examination_school_health_examination_restart_approval",
