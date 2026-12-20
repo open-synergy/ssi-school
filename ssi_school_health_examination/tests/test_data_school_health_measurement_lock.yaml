@@ -1,0 +1,264 @@
+options:
+  auto_refresh: true
+scenarios:
+  - name: "Measurement Lines Are Locked For Every User"
+    steps:
+      - step: "Create user user_ph"
+        action: "create"
+        model: "res.users"
+        save_as: "user_ph"
+        values:
+          name: "Exam Lock Partner Health User"
+          login: "exam_lock_partner_health"
+          password: "Sch00l-Health-Exam-2026!"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: base.group_partner_manager"
+                - "REF: ssi_partner_health.partner_health_group"
+      - step: "Create a plain contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact"
+        values:
+          name: "Exam Lock Contact"
+      - step: "Record initial history line old_height"
+        action: "create"
+        model: "partner.height"
+        save_as: "old_height"
+        values:
+          partner_id: "REC: contact.id"
+          date: "2026-01-01"
+          value: 140.0
+      - step: "Record initial history line old_weight"
+        action: "create"
+        model: "partner.weight"
+        save_as: "old_weight"
+        values:
+          partner_id: "REC: contact.id"
+          date: "2026-01-01"
+          value: 30.5
+      - step: "Record initial history line old_head"
+        action: "create"
+        model: "partner.head_circumference"
+        save_as: "old_head"
+        values:
+          partner_id: "REC: contact.id"
+          date: "2026-01-01"
+          value: 48.0
+      - step: "Partner Health member cannot create a height line"
+        action: "create"
+        model: "partner.height"
+        values:
+          partner_id: "REC: contact.id"
+          date: "2026-02-01"
+          value: 141.0
+        as_user: "user_ph"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "Partner Health member cannot change a height line"
+        action: "write"
+        target: "old_height"
+        values:
+          value: 142.0
+        as_user: "user_ph"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "Partner Health member cannot delete a height line"
+        action: "unlink"
+        target: "old_height"
+        as_user: "user_ph"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "Partner Health member cannot create a weight line"
+        action: "create"
+        model: "partner.weight"
+        values:
+          partner_id: "REC: contact.id"
+          date: "2026-02-01"
+          value: 31.5
+        as_user: "user_ph"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "Partner Health member cannot change a weight line"
+        action: "write"
+        target: "old_weight"
+        values:
+          value: 32.5
+        as_user: "user_ph"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "Partner Health member cannot delete a weight line"
+        action: "unlink"
+        target: "old_weight"
+        as_user: "user_ph"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "Partner Health member cannot create a head line"
+        action: "create"
+        model: "partner.head_circumference"
+        values:
+          partner_id: "REC: contact.id"
+          date: "2026-02-01"
+          value: 49.0
+        as_user: "user_ph"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "Partner Health member cannot change a head line"
+        action: "write"
+        target: "old_head"
+        values:
+          value: 50.0
+        as_user: "user_ph"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "Partner Health member cannot delete a head line"
+        action: "unlink"
+        target: "old_head"
+        as_user: "user_ph"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "Partner Health member cannot add a line through the contact list"
+        action: "write"
+        target: "contact"
+        values:
+          height_ids:
+            - - 0
+              - 0
+              - date: "2026-02-01"
+                value: 141.0
+        as_user: "user_ph"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "administrator cannot create a height line"
+        action: "create"
+        model: "partner.height"
+        values:
+          partner_id: "REC: contact.id"
+          date: "2026-02-01"
+          value: 141.0
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "administrator cannot change a height line"
+        action: "write"
+        target: "old_height"
+        values:
+          value: 142.0
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "administrator cannot delete a height line"
+        action: "unlink"
+        target: "old_height"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "administrator cannot create a weight line"
+        action: "create"
+        model: "partner.weight"
+        values:
+          partner_id: "REC: contact.id"
+          date: "2026-02-01"
+          value: 31.5
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "administrator cannot change a weight line"
+        action: "write"
+        target: "old_weight"
+        values:
+          value: 32.5
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "administrator cannot delete a weight line"
+        action: "unlink"
+        target: "old_weight"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "administrator cannot create a head line"
+        action: "create"
+        model: "partner.head_circumference"
+        values:
+          partner_id: "REC: contact.id"
+          date: "2026-02-01"
+          value: 49.0
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "administrator cannot change a head line"
+        action: "write"
+        target: "old_head"
+        values:
+          value: 50.0
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "administrator cannot delete a head line"
+        action: "unlink"
+        target: "old_head"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "administrator cannot add a line through the contact list"
+        action: "write"
+        target: "contact"
+        values:
+          height_ids:
+            - - 0
+              - 0
+              - date: "2026-02-01"
+                value: 141.0
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be changed through a health examination"
+      - step: "Old lines stay readable and unchanged for the Partner Health member"
+        action: "assert"
+        target: "contact"
+        asserts:
+          height_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+          weight_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+          head_circumference_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+        as_user: "user_ph"
+        refresh: true
+      - step: "The old height value is unchanged"
+        action: "assert"
+        target: "old_height"
+        asserts:
+          value:
+            type: "value"
+            expected: 140.0
+        as_user: "user_ph"
+        refresh: true

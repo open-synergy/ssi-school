@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_student_view_form_health_examination" model="ir.ui.view">
+    <field name="name">school_student form - health examination</field>
+    <field name="model">school_student</field>
+    <field name="inherit_id" ref="ssi_school_health.school_student_view_form_health" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='height_ids']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='weight_ids']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='head_circumference_ids']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//separator[@name='health_allergy']" position="before">
+                <separator name="health_examination" string="Health Examinations" />
+                <field
+                        name="health_examination_ids"
+                        nolabel="1"
+                        colspan="4"
+                        groups="ssi_school_health_examination.school_health_examination_viewer_group,ssi_school_health.school_student_health_homeroom_teacher_group"
+                    >
+                    <tree>
+                        <field name="name" />
+                        <field name="date" />
+                        <field name="academic_term_id" />
+                        <field name="state" />
+                    </tree>
+                    <form>
+                        <group name="health_examination_group_1">
+                            <field name="name" />
+                            <field name="date" />
+                            <field name="academic_term_id" />
+                            <field name="state" />
+                        </group>
+                    </form>
+                </field>
+            </xpath>
+        </data>
+    </field>
+</record>
+</odoo>

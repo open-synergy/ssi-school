@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_health_examination_view_search" model="ir.ui.view">
+    <field name="name">school_health_examination - search</field>
+    <field name="model">school_health_examination</field>
+    <field
+            name="inherit_id"
+            ref="ssi_transaction_mixin.mixin_transaction_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//search" position="inside">
+                <field name="student_id" />
+                <field name="enrollment_id" />
+                <field name="academic_year_id" />
+                <field name="academic_term_id" />
+                <field name="grade_id" />
+                <field name="grade_class_id" />
+                <field name="homeroom_id" />
+                <group expand="0" string="Group By">
+                    <filter
+                            name="group_by_academic_year_id"
+                            string="Academic Year"
+                            context="{'group_by': 'academic_year_id'}"
+                        />
+                    <filter
+                            name="group_by_academic_term_id"
+                            string="Academic Term"
+                            context="{'group_by': 'academic_term_id'}"
+                        />
+                    <filter
+                            name="group_by_grade_id"
+                            string="Grade"
+                            context="{'group_by': 'grade_id'}"
+                        />
+                    <filter
+                            name="group_by_grade_class_id"
+                            string="Grade Class"
+                            context="{'group_by': 'grade_class_id'}"
+                        />
+                    <filter
+                            name="group_by_homeroom_id"
+                            string="Homeroom"
+                            context="{'group_by': 'homeroom_id'}"
+                        />
+                    <filter
+                            name="group_by_student_id"
+                            string="Student"
+                            context="{'group_by': 'student_id'}"
+                        />
+                </group>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_health_examination_view_tree" model="ir.ui.view">
+    <field name="name">school_health_examination - tree</field>
+    <field name="model">school_health_examination</field>
+    <field name="mode">primary</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_tree" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="date" />
+                <field name="student_id" />
+                <field name="enrollment_id" />
+                <field name="academic_term_id" />
+                <field name="grade_class_id" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_health_examination_view_form" model="ir.ui.view">
+    <field name="name">school_health_examination - form</field>
+    <field name="model">school_health_examination</field>
+    <field name="mode">primary</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_form" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="student_id" />
+                <field name="enrollment_id" />
+            </xpath>
+            <xpath expr="//group[@name='header_right']" position="inside">
+                <field name="date" />
+                <field name="academic_year_id" />
+                <field name="academic_term_id" />
+                <field name="grade_id" />
+                <field name="grade_class_id" />
+                <field name="homeroom_id" />
+                <field name="applied" />
+            </xpath>
+            <xpath expr="//page[1]" position="before">
+                <page name="score" string="Scores">
+                    <button
+                            name="action_load_aspects"
+                            type="object"
+                            string="Load Aspects"
+                            class="oe_highlight"
+                            states="draft"
+                        />
+                    <field name="score_ids" nolabel="1" colspan="4">
+                        <tree editable="bottom">
+                            <field name="aspect_id" options="{'no_create': True}" />
+                            <field name="value_type" invisible="1" />
+                            <field
+                                    name="value_id"
+                                    attrs="{'readonly': [('value_type', '=', 'numeric')]}"
+                                />
+                            <field
+                                    name="value_numeric"
+                                    attrs="{'readonly': [('value_type', '=', 'choice')]}"
+                                />
+                            <field name="uom_label" />
+                        </tree>
+                        <form>
+                            <group name="score_group_1">
+                                <field name="aspect_id" options="{'no_create': True}" />
+                                <field name="value_type" />
+                                <field
+                                        name="value_id"
+                                        attrs="{'invisible': [('value_type', '=', 'numeric')]}"
+                                    />
+                                <field
+                                        name="value_numeric"
+                                        attrs="{'invisible': [('value_type', '=', 'choice')]}"
+                                    />
+                                <field name="uom_label" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+                <page name="note" string="Note">
+                    <field name="note" nolabel="1" colspan="4" />
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_health_examination_action" model="ir.actions.act_window">
+    <field name="name">Student Health Examinations</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_health_examination</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="school_health_examination_menu"
+        name="Student Health Examinations"
+        parent="ssi_school.menu_school_student_activity"
+        action="school_health_examination_action"
+        groups="school_health_examination_viewer_group"
+        sequence="30"
+    />
+</odoo>

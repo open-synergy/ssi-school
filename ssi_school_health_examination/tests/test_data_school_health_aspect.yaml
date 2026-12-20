@@ -1,0 +1,400 @@
+options:
+  auto_refresh: true
+scenarios:
+  - name: "Bundled Aspects Are Installed"
+    steps:
+      - step: "Get bundled aspect teeth"
+        action: "ref"
+        xml_id: "ssi_school_health_examination.school_health_aspect_teeth"
+        save_as: "aspect_teeth"
+      - step: "Aspect teeth is a choice aspect with three values"
+        action: "assert"
+        target: "aspect_teeth"
+        asserts:
+          value_type:
+            type: "value"
+            expected: "choice"
+          value_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+          active:
+            type: "value"
+            expected: true
+      - step: "Get bundled aspect eyes"
+        action: "ref"
+        xml_id: "ssi_school_health_examination.school_health_aspect_eyes"
+        save_as: "aspect_eyes"
+      - step: "Aspect eyes is a choice aspect with three values"
+        action: "assert"
+        target: "aspect_eyes"
+        asserts:
+          value_type:
+            type: "value"
+            expected: "choice"
+          value_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+          active:
+            type: "value"
+            expected: true
+      - step: "Get bundled aspect ears"
+        action: "ref"
+        xml_id: "ssi_school_health_examination.school_health_aspect_ears"
+        save_as: "aspect_ears"
+      - step: "Aspect ears is a choice aspect with three values"
+        action: "assert"
+        target: "aspect_ears"
+        asserts:
+          value_type:
+            type: "value"
+            expected: "choice"
+          value_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+          active:
+            type: "value"
+            expected: true
+      - step: "Get bundled aspect mouth"
+        action: "ref"
+        xml_id: "ssi_school_health_examination.school_health_aspect_mouth"
+        save_as: "aspect_mouth"
+      - step: "Aspect mouth is a choice aspect with three values"
+        action: "assert"
+        target: "aspect_mouth"
+        asserts:
+          value_type:
+            type: "value"
+            expected: "choice"
+          value_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+          active:
+            type: "value"
+            expected: true
+      - step: "Get bundled aspect nose"
+        action: "ref"
+        xml_id: "ssi_school_health_examination.school_health_aspect_nose"
+        save_as: "aspect_nose"
+      - step: "Aspect nose is a choice aspect with three values"
+        action: "assert"
+        target: "aspect_nose"
+        asserts:
+          value_type:
+            type: "value"
+            expected: "choice"
+          value_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+          active:
+            type: "value"
+            expected: true
+      - step: "Get bundled aspect skin"
+        action: "ref"
+        xml_id: "ssi_school_health_examination.school_health_aspect_skin"
+        save_as: "aspect_skin"
+      - step: "Aspect skin is a choice aspect with three values"
+        action: "assert"
+        target: "aspect_skin"
+        asserts:
+          value_type:
+            type: "value"
+            expected: "choice"
+          value_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+          active:
+            type: "value"
+            expected: true
+      - step: "Get bundled aspect limbs"
+        action: "ref"
+        xml_id: "ssi_school_health_examination.school_health_aspect_limbs"
+        save_as: "aspect_limbs"
+      - step: "Aspect limbs is a choice aspect with three values"
+        action: "assert"
+        target: "aspect_limbs"
+        asserts:
+          value_type:
+            type: "value"
+            expected: "choice"
+          value_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+          active:
+            type: "value"
+            expected: true
+      - step: "Get bundled aspect height"
+        action: "ref"
+        xml_id: "ssi_school_health_examination.school_health_aspect_height"
+        save_as: "aspect_height"
+      - step: "Aspect height is a numeric aspect linked to its measurement"
+        action: "assert"
+        target: "aspect_height"
+        asserts:
+          value_type:
+            type: "value"
+            expected: "numeric"
+          body_measurement:
+            type: "value"
+            expected: "height"
+          value_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
+      - step: "Get bundled aspect weight"
+        action: "ref"
+        xml_id: "ssi_school_health_examination.school_health_aspect_weight"
+        save_as: "aspect_weight"
+      - step: "Aspect weight is a numeric aspect linked to its measurement"
+        action: "assert"
+        target: "aspect_weight"
+        asserts:
+          value_type:
+            type: "value"
+            expected: "numeric"
+          body_measurement:
+            type: "value"
+            expected: "weight"
+          value_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
+      - step: "Get bundled aspect head_circumference"
+        action: "ref"
+        xml_id: "ssi_school_health_examination.school_health_aspect_head_circumference"
+        save_as: "aspect_head_circumference"
+      - step: "Aspect head_circumference is a numeric aspect linked to its measurement"
+        action: "assert"
+        target: "aspect_head_circumference"
+        asserts:
+          value_type:
+            type: "value"
+            expected: "numeric"
+          body_measurement:
+            type: "value"
+            expected: "head_circumference"
+          value_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
+  - name: "Aspect CRUD With Values"
+    steps:
+      - step: "Create a choice aspect with two values"
+        action: "create"
+        model: "school_health_aspect"
+        save_as: "aspect"
+        values:
+          name: "Hearing Aspect Crud"
+          code: "HACRUD"
+          sequence: 90
+          value_type: "choice"
+          value_ids:
+            - - 0
+              - 0
+              - name: "Normal"
+                sequence: 10
+            - - 0
+              - 0
+              - name: "Impaired"
+                sequence: 20
+      - step: "Aspect is active, choice, and holds two values"
+        action: "assert"
+        target: "aspect"
+        asserts:
+          active:
+            type: "value"
+            expected: true
+          value_type:
+            type: "value"
+            expected: "choice"
+          value_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+      - step: "Rename the aspect"
+        action: "write"
+        target: "aspect"
+        values:
+          name: "Hearing Aspect Crud Renamed"
+      - step: "Aspect holds the new name"
+        action: "assert"
+        target: "aspect"
+        asserts:
+          name:
+            type: "value"
+            expected: "Hearing Aspect Crud Renamed"
+      - step: "Archive the aspect"
+        action: "write"
+        target: "aspect"
+        values:
+          active: false
+      - step: "Aspect is archived"
+        action: "assert"
+        target: "aspect"
+        asserts:
+          active:
+            type: "value"
+            expected: false
+      - step: "Delete the aspect"
+        action: "unlink"
+        target: "aspect"
+      - step: "Aspect is gone"
+        action: "search"
+        model: "school_health_aspect"
+        domain:
+          - - "code"
+            - "="
+            - "HACRUD"
+          - - "active"
+            - "in"
+            - - true
+              - false
+        save_as: "gone"
+        expect_count: 0
+  - name: "Duplicate Value Name Is Rejected"
+    steps:
+      - step: "Create a choice aspect with a value"
+        action: "create"
+        model: "school_health_aspect"
+        save_as: "aspect"
+        values:
+          name: "Dup Value Aspect"
+          code: "DUPVAL"
+          value_type: "choice"
+          value_ids:
+            - - 0
+              - 0
+              - name: "Normal"
+      - step: "Create a second value with the same name"
+        action: "create"
+        model: "school_health_aspect_value"
+        values:
+          aspect_id: "REC: aspect.id"
+          name: "Normal"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already exists on the aspect"
+      - step: "The same name is accepted on another aspect"
+        action: "create"
+        model: "school_health_aspect"
+        save_as: "other"
+        values:
+          name: "Dup Value Other"
+          code: "DUPVAL2"
+          value_type: "choice"
+          value_ids:
+            - - 0
+              - 0
+              - name: "Normal"
+      - step: "Other aspect holds its own value"
+        action: "assert"
+        target: "other"
+        asserts:
+          value_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+  - name: "Numeric Aspect With Values Is Rejected"
+    steps:
+      - step: "Create a numeric aspect that holds values"
+        action: "create"
+        model: "school_health_aspect"
+        values:
+          name: "Numeric With Values"
+          code: "NUMVAL"
+          value_type: "numeric"
+          value_ids:
+            - - 0
+              - 0
+              - name: "Normal"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "has values"
+      - step: "Create a numeric aspect without values"
+        action: "create"
+        model: "school_health_aspect"
+        save_as: "good"
+        values:
+          name: "Numeric Without Values"
+          code: "NUMNOVAL"
+          value_type: "numeric"
+          uom_label: "mm"
+      - step: "Adding a value to the numeric aspect is rejected"
+        action: "write"
+        target: "good"
+        values:
+          value_ids:
+            - - 0
+              - 0
+              - name: "Normal"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "has values"
+  - name: "Body Measurement Only On Numeric Aspect"
+    steps:
+      - step: "Create an archived choice aspect linked to a body measurement"
+        action: "create"
+        model: "school_health_aspect"
+        values:
+          name: "Choice With Measurement"
+          code: "CHMEAS"
+          value_type: "choice"
+          active: false
+          body_measurement: "weight"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "is linked to a body measurement"
+      - step: "Create a choice aspect without measurement"
+        action: "create"
+        model: "school_health_aspect"
+        save_as: "good"
+        values:
+          name: "Choice Without Measurement"
+          code: "CHNOMEAS"
+          value_type: "choice"
+      - step: "Linking the choice aspect to a measurement is rejected"
+        action: "write"
+        target: "good"
+        values:
+          body_measurement: "weight"
+          active: false
+        expect_error:
+          type: "ValidationError"
+          message_contains: "is linked to a body measurement"
+  - name: "One Active Aspect Per Body Measurement"
+    steps:
+      - step: "A second active aspect for height is rejected"
+        action: "create"
+        model: "school_health_aspect"
+        values:
+          name: "Height Rival"
+          code: "HRIVAL"
+          value_type: "numeric"
+          body_measurement: "height"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already feeds the measurement"
+      - step: "An archived rival aspect is accepted"
+        action: "create"
+        model: "school_health_aspect"
+        save_as: "archived"
+        values:
+          name: "Height Archived"
+          code: "HARCH"
+          value_type: "numeric"
+          body_measurement: "height"
+          active: false
+      - step: "Reactivating the rival aspect is rejected"
+        action: "write"
+        target: "archived"
+        values:
+          active: true
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already feeds the measurement"

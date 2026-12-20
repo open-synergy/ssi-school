@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+<record id="school_health_aspect_teeth" model="school_health_aspect">
+    <field name="name">Teeth</field>
+    <field name="code">TEETH</field>
+    <field name="sequence" eval="10" />
+    <field name="value_type">choice</field>
+</record>
+<record id="school_health_aspect_teeth_good" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_teeth" />
+    <field name="name">Good</field>
+    <field name="sequence" eval="10" />
+</record>
+<record id="school_health_aspect_teeth_fair" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_teeth" />
+    <field name="name">Fair</field>
+    <field name="sequence" eval="20" />
+</record>
+<record id="school_health_aspect_teeth_poor" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_teeth" />
+    <field name="name">Poor</field>
+    <field name="sequence" eval="30" />
+</record>
+<record id="school_health_aspect_eyes" model="school_health_aspect">
+    <field name="name">Eyes</field>
+    <field name="code">EYES</field>
+    <field name="sequence" eval="20" />
+    <field name="value_type">choice</field>
+</record>
+<record id="school_health_aspect_eyes_good" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_eyes" />
+    <field name="name">Good</field>
+    <field name="sequence" eval="10" />
+</record>
+<record id="school_health_aspect_eyes_fair" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_eyes" />
+    <field name="name">Fair</field>
+    <field name="sequence" eval="20" />
+</record>
+<record id="school_health_aspect_eyes_poor" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_eyes" />
+    <field name="name">Poor</field>
+    <field name="sequence" eval="30" />
+</record>
+<record id="school_health_aspect_ears" model="school_health_aspect">
+    <field name="name">Ears</field>
+    <field name="code">EARS</field>
+    <field name="sequence" eval="30" />
+    <field name="value_type">choice</field>
+</record>
+<record id="school_health_aspect_ears_good" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_ears" />
+    <field name="name">Good</field>
+    <field name="sequence" eval="10" />
+</record>
+<record id="school_health_aspect_ears_fair" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_ears" />
+    <field name="name">Fair</field>
+    <field name="sequence" eval="20" />
+</record>
+<record id="school_health_aspect_ears_poor" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_ears" />
+    <field name="name">Poor</field>
+    <field name="sequence" eval="30" />
+</record>
+<record id="school_health_aspect_mouth" model="school_health_aspect">
+    <field name="name">Mouth</field>
+    <field name="code">MOUTH</field>
+    <field name="sequence" eval="40" />
+    <field name="value_type">choice</field>
+</record>
+<record id="school_health_aspect_mouth_good" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_mouth" />
+    <field name="name">Good</field>
+    <field name="sequence" eval="10" />
+</record>
+<record id="school_health_aspect_mouth_fair" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_mouth" />
+    <field name="name">Fair</field>
+    <field name="sequence" eval="20" />
+</record>
+<record id="school_health_aspect_mouth_poor" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_mouth" />
+    <field name="name">Poor</field>
+    <field name="sequence" eval="30" />
+</record>
+<record id="school_health_aspect_nose" model="school_health_aspect">
+    <field name="name">Nose</field>
+    <field name="code">NOSE</field>
+    <field name="sequence" eval="50" />
+    <field name="value_type">choice</field>
+</record>
+<record id="school_health_aspect_nose_good" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_nose" />
+    <field name="name">Good</field>
+    <field name="sequence" eval="10" />
+</record>
+<record id="school_health_aspect_nose_fair" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_nose" />
+    <field name="name">Fair</field>
+    <field name="sequence" eval="20" />
+</record>
+<record id="school_health_aspect_nose_poor" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_nose" />
+    <field name="name">Poor</field>
+    <field name="sequence" eval="30" />
+</record>
+<record id="school_health_aspect_skin" model="school_health_aspect">
+    <field name="name">Skin</field>
+    <field name="code">SKIN</field>
+    <field name="sequence" eval="60" />
+    <field name="value_type">choice</field>
+</record>
+<record id="school_health_aspect_skin_good" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_skin" />
+    <field name="name">Good</field>
+    <field name="sequence" eval="10" />
+</record>
+<record id="school_health_aspect_skin_fair" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_skin" />
+    <field name="name">Fair</field>
+    <field name="sequence" eval="20" />
+</record>
+<record id="school_health_aspect_skin_poor" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_skin" />
+    <field name="name">Poor</field>
+    <field name="sequence" eval="30" />
+</record>
+<record id="school_health_aspect_limbs" model="school_health_aspect">
+    <field name="name">Limbs</field>
+    <field name="code">LIMBS</field>
+    <field name="sequence" eval="70" />
+    <field name="value_type">choice</field>
+</record>
+<record id="school_health_aspect_limbs_good" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_limbs" />
+    <field name="name">Good</field>
+    <field name="sequence" eval="10" />
+</record>
+<record id="school_health_aspect_limbs_fair" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_limbs" />
+    <field name="name">Fair</field>
+    <field name="sequence" eval="20" />
+</record>
+<record id="school_health_aspect_limbs_poor" model="school_health_aspect_value">
+    <field name="aspect_id" ref="school_health_aspect_limbs" />
+    <field name="name">Poor</field>
+    <field name="sequence" eval="30" />
+</record>
+<record id="school_health_aspect_height" model="school_health_aspect">
+    <field name="name">Height</field>
+    <field name="code">HEIGHT</field>
+    <field name="sequence" eval="80" />
+    <field name="value_type">numeric</field>
+    <field name="uom_label">cm</field>
+    <field name="body_measurement">height</field>
+</record>
+<record id="school_health_aspect_weight" model="school_health_aspect">
+    <field name="name">Weight</field>
+    <field name="code">WEIGHT</field>
+    <field name="sequence" eval="90" />
+    <field name="value_type">numeric</field>
+    <field name="uom_label">kg</field>
+    <field name="body_measurement">weight</field>
+</record>
+<record id="school_health_aspect_head_circumference" model="school_health_aspect">
+    <field name="name">Head Circumference</field>
+    <field name="code">HEAD_CIRCUMFERENCE</field>
+    <field name="sequence" eval="100" />
+    <field name="value_type">numeric</field>
+    <field name="uom_label">cm</field>
+    <field name="body_measurement">head_circumference</field>
+</record>
+</odoo>
