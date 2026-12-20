@@ -651,6 +651,51 @@ scenarios:
             expected_count: 1
         as_user: "user_health"
         refresh: true
+      - step: "Find the allergy line of the contact"
+        action: "search"
+        model: "partner.allergy"
+        domain:
+          - - "partner_id"
+            - "="
+            - "REC: contact_a.id"
+        save_as: "allergy"
+        expect_count: 1
+      - step: "Student Health member edits the allergy through the student"
+        action: "write"
+        target: "student_a"
+        as_user: "user_health"
+        values:
+          allergy_ids:
+            - - 1
+              - "REC: allergy.id"
+              - severity: "severe"
+      - step: "The allergy severity is updated"
+        action: "assert"
+        target: "allergy"
+        asserts:
+          severity:
+            type: "value"
+            expected: "severe"
+        refresh: true
+      - step: "Student Health member removes the allergy through the student"
+        action: "write"
+        target: "student_a"
+        as_user: "user_health"
+        values:
+          allergy_ids:
+            - - 2
+              - "REC: allergy.id"
+              - 0
+      - step: "The allergy is removed from the student"
+        action: "assert"
+        target: "student_a"
+        asserts:
+          allergy_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
+        as_user: "user_health"
+        refresh: true
   - name: "Document Groups Imply No Master Group"
     steps:
       - step: "Get viewer group"

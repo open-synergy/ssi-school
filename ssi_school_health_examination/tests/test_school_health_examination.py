@@ -3,8 +3,10 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo_yaml_test import YamlTransactionCase
+from psycopg2 import IntegrityError
 
 from odoo.tests import tagged
+from odoo.tools import mute_logger
 
 
 @tagged("post_install", "-at_install")
@@ -188,3 +190,33 @@ class TestSchoolHealthExaminationContract(YamlTransactionCase):
         self._examination("2026-03-10", "done")
         second = self._examination("2026-03-10", "done")
         self.assertEqual(self.student._get_health_examination(self.term), second)
+
+    @mute_logger("odoo.sql_db")
+    def test_value_in_use_cannot_be_deleted(self):
+        """Refuse to delete an aspect value that a score still uses.
+
+        Pure Python: trigger P5, because ``psycopg2.IntegrityError`` of an
+        ``ondelete="restrict"`` foreign key is outside the error types
+        ``expect_error`` understands (L-22). ``mute_logger`` silences the
+        PostgreSQL ERROR line that the log check of the CI would reject.
+        """
+        value = self.env.ref(
+            "ssi_school_health_examination.school_health_aspect_teeth_good"
+        )
+        aspect = self.env.ref(
+            "ssi_school_health_examination.school_health_aspect_teeth"
+        )
+        record = self.env["school_health_examination"].create(
+            {
+                "date": "2026-02-01",
+                "student_id": self.student.id,
+                "score_ids": [(0, 0, {"aspect_id": aspect.id, "value_id": value.id})],
+            }
+        )
+        with self.assertRaises(IntegrityError), self.cr.savepoint():
+            value.unlink()
+        self.assertEqual(
+            record.score_ids.value_id,
+            value,
+            "The score must keep the value that could not be deleted",
+        )

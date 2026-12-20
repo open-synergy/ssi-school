@@ -12,6 +12,8 @@
 - **Record:** Status is **Draft**.
 - **Record:** At least one score has a value: a choice value, or a number greater than
   zero. An examination without any value is refused, and the message names the student.
+- **Record:** At most one filled score feeds each body measurement (height, weight, head
+  circumference). A second filled score for the same measurement is refused.
 - **Config:** An active `policy.template` for this model grants `confirm_ok` for state
   `draft` to the actor's group.
 - **Config:** An active `approval.template` for this model matches this record and has

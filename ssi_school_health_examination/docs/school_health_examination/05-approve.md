@@ -35,4 +35,6 @@
 > **Note:** `school_health_examination` has no manual Finish button
 > (`_automatically_insert_done_button` is disabled). The transition to **Done** always
 > happens automatically as soon as the last approval level is fulfilled — there is no
-> `07-start.md` or `09-finish.md` for this model.
+> `07-start.md` or `09-finish.md` for this model. The finish step cannot be called on
+> its own: it is refused unless the document is waiting for approval and every approval
+> level is approved.

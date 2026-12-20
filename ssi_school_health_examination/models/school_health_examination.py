@@ -13,6 +13,11 @@ from .school_health_aspect import BODY_MEASUREMENT_MODELS
 # written while the document is a draft.
 CONTENT_FIELDS = ("date", "student_id", "note", "score_ids")
 
+# Fields that only the system may write. They are readonly in the views,
+# but readonly is not enforced by the server, so ``create`` and ``write``
+# refuse them for everyone except the superuser.
+PROTECTED_FIELDS = ("applied", "enrollment_id")
+
 
 class SchoolHealthExamination(models.Model):
     """
@@ -234,6 +239,57 @@ Solution: Select a student with an open enrollment
         self.ensure_one()
         return bool(self.enrollment_id)
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        """Create documents, refusing the fields reserved to the system.
+
+        :param list vals_list: values of the documents to create.
+        :return: the created documents.
+        :raises UserError: ``applied`` or ``enrollment_id`` is given by a
+            user that is not the superuser.
+        """
+        self._check_protected_vals(vals_list)
+        return super().create(vals_list)
+
+    def _check_protected_vals(self, vals_list):
+        """Refuse the fields reserved to the system.
+
+        ``applied`` and ``enrollment_id`` can only be written by the
+        superuser, which is how the workflow itself writes them. Setting
+        ``applied`` back to false on a document that has been applied is
+        refused for everyone, the superuser included.
+
+        :param list vals_list: values about to be written.
+        :raises UserError: a reserved field is written by a user that is
+            not the superuser, or an applied document is un-applied.
+        """
+        for vals in vals_list:
+            reserved = [name for name in PROTECTED_FIELDS if name in vals]
+            if reserved and not self.env.su:
+                self._raise_protected_error(reserved)
+            if "applied" in vals and not vals["applied"]:
+                if any(self.sudo().mapped("applied")):
+                    self._raise_protected_error(["applied"])
+
+    def _raise_protected_error(self, names):
+        """Raise the error of a refused reserved field.
+
+        :param list names: technical names of the refused fields.
+        :raises UserError: always.
+        """
+        error_message = (
+            _(
+                """
+Context: Change health examination
+Database ID: not applicable
+Problem: Field(s) %s can only be set by the system
+Solution: Use the document workflow instead of writing the field
+"""
+            )
+            % (", ".join(names),)
+        )
+        raise UserError(error_message)
+
     def write(self, vals):
         """Write the document, keeping its content frozen outside draft.
 
@@ -244,8 +300,9 @@ Solution: Select a student with an open enrollment
         :param dict vals: values to write.
         :return: result of the underlying ``write``.
         :raises UserError: a content field changes on a document that is
-            not a draft.
+            not a draft, or a field reserved to the system is written.
         """
+        self._check_protected_vals([vals])
         if set(CONTENT_FIELDS) & set(vals):
             for record in self.sudo():
                 if record.state != "draft":
@@ -365,6 +422,74 @@ Solution: Fill in at least one value before confirming
                 % (self.id, self.student_id.display_name)
             )
             raise ValidationError(error_message)
+
+    @ssi_decorator.pre_confirm_check()
+    def _20_check_single_value_per_measurement(self):
+        """Refuse two filled scores for the same body measurement.
+
+        ``pre_confirm_check`` hook fired by ``action_confirm``. Exactly
+        one line may be added per measurement, so at most one filled
+        score may feed each of height, weight, and head circumference.
+
+        :raises ValueError: ``self`` is not a single record.
+        :raises ValidationError: a measurement is fed by several scores.
+        """
+        self.ensure_one()
+        seen = set()
+        for score in self._get_filled_scores():
+            measurement = score.body_measurement
+            if not measurement:
+                continue
+            if measurement in seen:
+                error_message = (
+                    _(
+                        """
+Context: Confirm health examination
+Database ID: %s
+Problem: More than one value is filled in for the measurement '%s' of
+student '%s'
+Solution: Keep a single value per measurement
+"""
+                    )
+                    % (self.id, measurement, self.student_id.display_name)
+                )
+                raise ValidationError(error_message)
+            seen.add(measurement)
+
+    @ssi_decorator.pre_done_check()
+    def _10_check_done_after_approval(self):
+        """Refuse to finish a document that did not go through approval.
+
+        ``pre_done_check`` hook fired by ``action_done``. The document
+        has no finish button, so ``action_done`` is only legitimate as
+        the automatic step after the last approval; it is also reachable
+        by direct call, where the finish policy does not apply. The
+        document must be waiting for approval and every approval line
+        must be approved, which also refuses a second call on a document
+        that is already done.
+
+        :raises ValueError: ``self`` is not a single record.
+        :raises UserError: the document is not confirmed, has no
+            approval line, or is not fully approved.
+        """
+        self.ensure_one()
+        if (
+            self.state != "confirm"
+            or not self.approval_ids
+            or not self._check_all_approve()
+        ):
+            error_message = (
+                _(
+                    """
+Context: Finish health examination
+Database ID: %s
+Problem: The document can only be finished after all its approvals
+Solution: Confirm the document and have it approved
+"""
+                )
+                % (self.id,)
+            )
+            raise UserError(error_message)
 
     @ssi_decorator.post_done_action()
     def _20_apply_measurements(self):

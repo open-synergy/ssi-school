@@ -2037,3 +2037,1374 @@ scenarios:
       - step: "A never-applied draft can be deleted"
         action: "unlink"
         target: "exam"
+  - name: "Examination Cannot Be Finished Directly"
+    steps:
+      - step: "Create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "GT Exam F1"
+          code: "GTEF1"
+          sequence: 10
+      - step: "Create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "AY Exam F1"
+          code: "AYEF1"
+          date_start: "2026-01-01"
+          date_end: "2026-12-31"
+      - step: "Create academic term open for enrollment"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Term Exam F1"
+          code: "TMEF1"
+          date_start: "2026-01-01"
+          date_end: "2026-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+      - step: "Create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School Exam F1"
+          code: "SCEF1"
+          grade_type_id: "REC: grade_type.id"
+      - step: "Create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade Exam F1"
+          code: "GREF1"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+      - step: "Create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class"
+        values:
+          name: "Class Exam F1"
+          code: "CLEF1"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+      - step: "Create contact of student a"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_a"
+        values:
+          name: "Contact Exam F1 a"
+      - step: "Create student a"
+        action: "create"
+        model: "school_student"
+        save_as: "student_a"
+        values:
+          name: "Student Exam F1 a"
+          code: "STEF1A"
+          contact_id: "REC: contact_a.id"
+          school_id: "REC: school.id"
+      - step: "Create enrollment of student a"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_a"
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          student_id: "REC: student_a.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: "Open the enrollment of student a so it becomes the active one"
+        action: "write"
+        target: "enrollment_a"
+        values:
+          state: "open"
+      - step: "Get bundled aspect height"
+        action: "ref"
+        xml_id: "ssi_school_health_examination.school_health_aspect_height"
+        save_as: "aspect_height"
+      - step: "Create user user_u"
+        action: "create"
+        model: "res.users"
+        save_as: "user_u"
+        values:
+          name: "Exam User f1"
+          login: "exam_user_f1"
+          password: "Sch00l-Health-Exam-2026!"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_user_group"
+      - step: "Create user user_v"
+        action: "create"
+        model: "res.users"
+        save_as: "user_v"
+        values:
+          name: "Exam Validator f1"
+          login: "exam_validator_f1"
+          password: "Sch00l-Health-Exam-2026!"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_validator_group"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_all_group"
+      - step: "Record initial history line old_height"
+        action: "create"
+        model: "partner.height"
+        save_as: "old_height"
+        values:
+          partner_id: "REC: contact_a.id"
+          date: "2026-01-01"
+          value: 140.0
+      - step: "The User creates the examination"
+        action: "create"
+        model: "school_health_examination"
+        save_as: "exam"
+        values:
+          date: "2026-06-01"
+          student_id: "REC: student_a.id"
+          score_ids:
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_height.id"
+                value_numeric: 150.0
+        as_user: "user_u"
+      - step: "A draft cannot be finished directly"
+        action: "call"
+        target: "exam"
+        method: "action_done"
+        as_user: "user_u"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be finished after all its approvals"
+      - step: "The examination stays draft and unapplied"
+        action: "assert"
+        target: "exam"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+          applied:
+            type: "value"
+            expected: false
+      - step: "Confirm the examination as the User"
+        action: "call"
+        target: "exam"
+        method: "action_confirm"
+        as_user: "user_u"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Examination is confirm (forces refresh)"
+        action: "assert"
+        target: "exam"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Confirm adds no history line"
+        action: "search"
+        model: "partner.height"
+        domain:
+          - - "partner_id"
+            - "="
+            - "REC: contact_a.id"
+        save_as: "heights_confirm"
+        expect_count: 1
+      - step: "A confirmed document cannot be finished before the approval"
+        action: "call"
+        target: "exam"
+        method: "action_done"
+        as_user: "user_u"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be finished after all its approvals"
+      - step: "The examination stays confirm"
+        action: "assert"
+        target: "exam"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+          applied:
+            type: "value"
+            expected: false
+      - step: "Approve the examination as the Validator"
+        action: "call"
+        target: "exam"
+        method: "action_approve_approval"
+        as_user: "user_v"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Approve adds exactly one history line"
+        action: "search"
+        model: "partner.height"
+        domain:
+          - - "partner_id"
+            - "="
+            - "REC: contact_a.id"
+        save_as: "heights_done"
+        expect_count: 2
+      - step: "A done document cannot be finished again"
+        action: "call"
+        target: "exam"
+        method: "action_done"
+        as_user: "user_u"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be finished after all its approvals"
+      - step: "The Validator cannot finish it again either"
+        action: "call"
+        target: "exam"
+        method: "action_done"
+        as_user: "user_v"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be finished after all its approvals"
+      - step: "The history was not doubled"
+        action: "search"
+        model: "partner.height"
+        domain:
+          - - "partner_id"
+            - "="
+            - "REC: contact_a.id"
+        save_as: "heights_final"
+        expect_count: 2
+  - name: "User And Validator Run The Workflow Separately"
+    steps:
+      - step: "Create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "GT Exam U1"
+          code: "GTEU1"
+          sequence: 10
+      - step: "Create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "AY Exam U1"
+          code: "AYEU1"
+          date_start: "2026-01-01"
+          date_end: "2026-12-31"
+      - step: "Create academic term open for enrollment"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Term Exam U1"
+          code: "TMEU1"
+          date_start: "2026-01-01"
+          date_end: "2026-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+      - step: "Create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School Exam U1"
+          code: "SCEU1"
+          grade_type_id: "REC: grade_type.id"
+      - step: "Create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade Exam U1"
+          code: "GREU1"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+      - step: "Create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class"
+        values:
+          name: "Class Exam U1"
+          code: "CLEU1"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+      - step: "Create contact of student a"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_a"
+        values:
+          name: "Contact Exam U1 a"
+      - step: "Create student a"
+        action: "create"
+        model: "school_student"
+        save_as: "student_a"
+        values:
+          name: "Student Exam U1 a"
+          code: "STEU1A"
+          contact_id: "REC: contact_a.id"
+          school_id: "REC: school.id"
+      - step: "Create enrollment of student a"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_a"
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          student_id: "REC: student_a.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: "Open the enrollment of student a so it becomes the active one"
+        action: "write"
+        target: "enrollment_a"
+        values:
+          state: "open"
+      - step: "Get bundled aspect height"
+        action: "ref"
+        xml_id: "ssi_school_health_examination.school_health_aspect_height"
+        save_as: "aspect_height"
+      - step: "Create user user_u"
+        action: "create"
+        model: "res.users"
+        save_as: "user_u"
+        values:
+          name: "Exam User u1"
+          login: "exam_user_u1"
+          password: "Sch00l-Health-Exam-2026!"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_user_group"
+      - step: "Create user user_v"
+        action: "create"
+        model: "res.users"
+        save_as: "user_v"
+        values:
+          name: "Exam Validator u1"
+          login: "exam_validator_u1"
+          password: "Sch00l-Health-Exam-2026!"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_validator_group"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_all_group"
+      - step: "Record initial history line old_height"
+        action: "create"
+        model: "partner.height"
+        save_as: "old_height"
+        values:
+          partner_id: "REC: contact_a.id"
+          date: "2026-01-01"
+          value: 140.0
+      - step: "The User creates the examination"
+        action: "create"
+        model: "school_health_examination"
+        save_as: "exam"
+        values:
+          date: "2026-06-01"
+          student_id: "REC: student_a.id"
+          score_ids:
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_height.id"
+                value_numeric: 150.0
+        as_user: "user_u"
+      - step: "Confirm the examination as the User"
+        action: "call"
+        target: "exam"
+        method: "action_confirm"
+        as_user: "user_u"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Examination is confirm (forces refresh)"
+        action: "assert"
+        target: "exam"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "History is unchanged after confirm"
+        action: "search"
+        model: "partner.height"
+        domain:
+          - - "partner_id"
+            - "="
+            - "REC: contact_a.id"
+        save_as: "heights_confirm"
+        expect_count: 1
+      - step: "The User cannot approve"
+        action: "call"
+        target: "exam"
+        method: "action_approve_approval"
+        as_user: "user_u"
+        expect_error:
+          type: "UserError"
+      - step: "The User cannot cancel"
+        action: "call"
+        target: "exam"
+        method: "action_cancel"
+        as_user: "user_u"
+        expect_error:
+          type: "UserError"
+      - step: "Examination is still confirm"
+        action: "assert"
+        target: "exam"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the examination as the Validator"
+        action: "call"
+        target: "exam"
+        method: "action_approve_approval"
+        as_user: "user_v"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "History holds the initial and the new line"
+        action: "search"
+        model: "partner.height"
+        domain:
+          - - "partner_id"
+            - "="
+            - "REC: contact_a.id"
+        save_as: "heights_done"
+        expect_count: 2
+      - step: "The student shows the new height"
+        action: "assert"
+        target: "student_a"
+        asserts:
+          height:
+            type: "value"
+            expected: 150.0
+        refresh: true
+      - step: "Cancel the examination as the Validator"
+        action: "call"
+        target: "exam"
+        method: "action_cancel"
+        as_user: "user_v"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "The line of the examination is gone"
+        action: "search"
+        model: "partner.height"
+        domain:
+          - - "partner_id"
+            - "="
+            - "REC: contact_a.id"
+        save_as: "heights_cancel"
+        expect_count: 1
+      - step: "The student shows the previous height again"
+        action: "assert"
+        target: "student_a"
+        asserts:
+          height:
+            type: "value"
+            expected: 140.0
+        refresh: true
+      - step: "The initial line is untouched"
+        action: "assert"
+        target: "old_height"
+        asserts:
+          value:
+            type: "value"
+            expected: 140.0
+  - name: "Score Cannot Be Moved Or Created On A Done Examination"
+    steps:
+      - step: "Create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "GT Exam M1"
+          code: "GTEM1"
+          sequence: 10
+      - step: "Create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "AY Exam M1"
+          code: "AYEM1"
+          date_start: "2026-01-01"
+          date_end: "2026-12-31"
+      - step: "Create academic term open for enrollment"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Term Exam M1"
+          code: "TMEM1"
+          date_start: "2026-01-01"
+          date_end: "2026-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+      - step: "Create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School Exam M1"
+          code: "SCEM1"
+          grade_type_id: "REC: grade_type.id"
+      - step: "Create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade Exam M1"
+          code: "GREM1"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+      - step: "Create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class"
+        values:
+          name: "Class Exam M1"
+          code: "CLEM1"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+      - step: "Create contact of student a"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_a"
+        values:
+          name: "Contact Exam M1 a"
+      - step: "Create student a"
+        action: "create"
+        model: "school_student"
+        save_as: "student_a"
+        values:
+          name: "Student Exam M1 a"
+          code: "STEM1A"
+          contact_id: "REC: contact_a.id"
+          school_id: "REC: school.id"
+      - step: "Create enrollment of student a"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_a"
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          student_id: "REC: student_a.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: "Open the enrollment of student a so it becomes the active one"
+        action: "write"
+        target: "enrollment_a"
+        values:
+          state: "open"
+      - step: "Get bundled aspect teeth"
+        action: "ref"
+        xml_id: "ssi_school_health_examination.school_health_aspect_teeth"
+        save_as: "aspect_teeth"
+      - step: "Get bundled aspect height"
+        action: "ref"
+        xml_id: "ssi_school_health_examination.school_health_aspect_height"
+        save_as: "aspect_height"
+      - step: "Create user user_u"
+        action: "create"
+        model: "res.users"
+        save_as: "user_u"
+        values:
+          name: "Exam User m1"
+          login: "exam_user_m1"
+          password: "Sch00l-Health-Exam-2026!"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_user_group"
+      - step: "Create user user_v"
+        action: "create"
+        model: "res.users"
+        save_as: "user_v"
+        values:
+          name: "Exam Validator m1"
+          login: "exam_validator_m1"
+          password: "Sch00l-Health-Exam-2026!"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_validator_group"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_all_group"
+      - step: "Get value good of aspect teeth"
+        action: "ref"
+        xml_id: "ssi_school_health_examination.school_health_aspect_teeth_good"
+        save_as: "teeth_good"
+      - step: "The User creates the examination that will be done"
+        action: "create"
+        model: "school_health_examination"
+        save_as: "exam_done"
+        values:
+          date: "2026-06-01"
+          student_id: "REC: student_a.id"
+          score_ids:
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_teeth.id"
+                value_id: "REC: teeth_good.id"
+        as_user: "user_u"
+      - step: "The User creates a draft examination holding a height score"
+        action: "create"
+        model: "school_health_examination"
+        save_as: "exam_draft"
+        values:
+          date: "2026-06-01"
+          student_id: "REC: student_a.id"
+          score_ids:
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_height.id"
+                value_numeric: 150.0
+        as_user: "user_u"
+      - step: "Confirm the examination as the User"
+        action: "call"
+        target: "exam_done"
+        method: "action_confirm"
+        as_user: "user_u"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Assert the examination is confirm before approve (forces refresh)"
+        action: "assert"
+        target: "exam_done"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the examination as the Validator"
+        action: "call"
+        target: "exam_done"
+        method: "action_approve_approval"
+        as_user: "user_v"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Find the score of the draft examination"
+        action: "search"
+        model: "school_health_examination_score"
+        domain:
+          - - "examination_id"
+            - "="
+            - "REC: exam_draft.id"
+        save_as: "score_draft"
+        expect_count: 1
+      - step: "Moving a score into a done examination is rejected"
+        action: "write"
+        target: "score_draft"
+        as_user: "user_u"
+        values:
+          examination_id: "REC: exam_done.id"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only change while the examination is a draft"
+      - step: "A score given the done examination through a context default is rejected"
+        action: "create"
+        model: "school_health_examination_score"
+        values:
+          aspect_id: "REC: aspect_height.id"
+          value_numeric: 151.0
+        as_user: "user_u"
+        context:
+          default_examination_id: "REC: exam_done.id"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only change while the examination is a draft"
+      - step: "A score created directly on the done examination is rejected"
+        action: "create"
+        model: "school_health_examination_score"
+        values:
+          examination_id: "REC: exam_done.id"
+          aspect_id: "REC: aspect_height.id"
+          value_numeric: 151.0
+        as_user: "user_u"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only change while the examination is a draft"
+      - step: "The done examination still holds one score"
+        action: "assert"
+        target: "exam_done"
+        asserts:
+          score_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "The draft examination still holds its score"
+        action: "assert"
+        target: "exam_draft"
+        asserts:
+          score_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+  - name: "Reserved Fields Cannot Be Written Directly"
+    steps:
+      - step: "Create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "GT Exam P1"
+          code: "GTEP1"
+          sequence: 10
+      - step: "Create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "AY Exam P1"
+          code: "AYEP1"
+          date_start: "2026-01-01"
+          date_end: "2026-12-31"
+      - step: "Create academic term open for enrollment"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Term Exam P1"
+          code: "TMEP1"
+          date_start: "2026-01-01"
+          date_end: "2026-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+      - step: "Create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School Exam P1"
+          code: "SCEP1"
+          grade_type_id: "REC: grade_type.id"
+      - step: "Create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade Exam P1"
+          code: "GREP1"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+      - step: "Create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class"
+        values:
+          name: "Class Exam P1"
+          code: "CLEP1"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+      - step: "Create contact of student a"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_a"
+        values:
+          name: "Contact Exam P1 a"
+      - step: "Create student a"
+        action: "create"
+        model: "school_student"
+        save_as: "student_a"
+        values:
+          name: "Student Exam P1 a"
+          code: "STEP1A"
+          contact_id: "REC: contact_a.id"
+          school_id: "REC: school.id"
+      - step: "Create enrollment of student a"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_a"
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          student_id: "REC: student_a.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: "Open the enrollment of student a so it becomes the active one"
+        action: "write"
+        target: "enrollment_a"
+        values:
+          state: "open"
+      - step: "Create contact of student b"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_b"
+        values:
+          name: "Contact Exam P1 b"
+      - step: "Create student b"
+        action: "create"
+        model: "school_student"
+        save_as: "student_b"
+        values:
+          name: "Student Exam P1 b"
+          code: "STEP1B"
+          contact_id: "REC: contact_b.id"
+          school_id: "REC: school.id"
+      - step: "Create enrollment of student b"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_b"
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          student_id: "REC: student_b.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: "Open the enrollment of student b so it becomes the active one"
+        action: "write"
+        target: "enrollment_b"
+        values:
+          state: "open"
+      - step: "Get bundled aspect height"
+        action: "ref"
+        xml_id: "ssi_school_health_examination.school_health_aspect_height"
+        save_as: "aspect_height"
+      - step: "Create user user_u"
+        action: "create"
+        model: "res.users"
+        save_as: "user_u"
+        values:
+          name: "Exam User p1"
+          login: "exam_user_p1"
+          password: "Sch00l-Health-Exam-2026!"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_user_group"
+      - step: "Create user user_v"
+        action: "create"
+        model: "res.users"
+        save_as: "user_v"
+        values:
+          name: "Exam Validator p1"
+          login: "exam_validator_p1"
+          password: "Sch00l-Health-Exam-2026!"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_validator_group"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_all_group"
+      - step: "The User creates the examination"
+        action: "create"
+        model: "school_health_examination"
+        save_as: "exam"
+        values:
+          date: "2026-06-01"
+          student_id: "REC: student_a.id"
+          score_ids:
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_height.id"
+                value_numeric: 150.0
+        as_user: "user_u"
+      - step: "The User cannot mark the document applied"
+        action: "write"
+        target: "exam"
+        values:
+          applied: true
+        as_user: "user_u"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be set by the system"
+      - step: "The User cannot change the enrollment"
+        action: "write"
+        target: "exam"
+        values:
+          enrollment_id: "REC: enrollment_b.id"
+        as_user: "user_u"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be set by the system"
+      - step: "The User cannot create a document that is already applied"
+        action: "create"
+        model: "school_health_examination"
+        values:
+          date: "2026-06-01"
+          student_id: "REC: student_a.id"
+          applied: true
+        as_user: "user_u"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be set by the system"
+      - step: "The User cannot create a document with another enrollment"
+        action: "create"
+        model: "school_health_examination"
+        values:
+          date: "2026-06-01"
+          student_id: "REC: student_a.id"
+          enrollment_id: "REC: enrollment_b.id"
+        as_user: "user_u"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be set by the system"
+      - step: "The document is untouched"
+        action: "assert"
+        target: "exam"
+        asserts:
+          applied:
+            type: "value"
+            expected: false
+          enrollment_id:
+            type: "m2o"
+            expected: "REC: enrollment_a"
+      - step: "Copying a document is not refused"
+        action: "call"
+        target: "exam"
+        method: "copy"
+        as_user: "user_u"
+      - step: "Changing the student recomputes the enrollment"
+        action: "write"
+        target: "exam"
+        values:
+          student_id: "REC: student_b.id"
+        as_user: "user_u"
+      - step: "The enrollment follows the student"
+        action: "assert"
+        target: "exam"
+        asserts:
+          enrollment_id:
+            type: "m2o"
+            expected: "REC: enrollment_b"
+      - step: "Confirm the examination as the User"
+        action: "call"
+        target: "exam"
+        method: "action_confirm"
+        as_user: "user_u"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Assert the examination is confirm before approve (forces refresh)"
+        action: "assert"
+        target: "exam"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the examination as the Validator"
+        action: "call"
+        target: "exam"
+        method: "action_approve_approval"
+        as_user: "user_v"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "The document is applied (forces refresh)"
+        action: "assert"
+        target: "exam"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+          applied:
+            type: "value"
+            expected: true
+      - step: "Nobody can un-apply the document, not even the system"
+        action: "write"
+        target: "exam"
+        values:
+          applied: false
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be set by the system"
+      - step: "The Validator cannot un-apply it either"
+        action: "write"
+        target: "exam"
+        values:
+          applied: false
+        as_user: "user_v"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be set by the system"
+      - step: "The document stays applied"
+        action: "assert"
+        target: "exam"
+        asserts:
+          applied:
+            type: "value"
+            expected: true
+  - name: "Confirm Is Refused With Two Values For One Measurement"
+    steps:
+      - step: "Create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "GT Exam T1"
+          code: "GTET1"
+          sequence: 10
+      - step: "Create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "AY Exam T1"
+          code: "AYET1"
+          date_start: "2026-01-01"
+          date_end: "2026-12-31"
+      - step: "Create academic term open for enrollment"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Term Exam T1"
+          code: "TMET1"
+          date_start: "2026-01-01"
+          date_end: "2026-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+      - step: "Create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School Exam T1"
+          code: "SCET1"
+          grade_type_id: "REC: grade_type.id"
+      - step: "Create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade Exam T1"
+          code: "GRET1"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+      - step: "Create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class"
+        values:
+          name: "Class Exam T1"
+          code: "CLET1"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+      - step: "Create contact of student a"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_a"
+        values:
+          name: "Contact Exam T1 a"
+      - step: "Create student a"
+        action: "create"
+        model: "school_student"
+        save_as: "student_a"
+        values:
+          name: "Student Exam T1 a"
+          code: "STET1A"
+          contact_id: "REC: contact_a.id"
+          school_id: "REC: school.id"
+      - step: "Create enrollment of student a"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_a"
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          student_id: "REC: student_a.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: "Open the enrollment of student a so it becomes the active one"
+        action: "write"
+        target: "enrollment_a"
+        values:
+          state: "open"
+      - step: "Get bundled aspect height"
+        action: "ref"
+        xml_id: "ssi_school_health_examination.school_health_aspect_height"
+        save_as: "aspect_height"
+      - step: "Create user user_u"
+        action: "create"
+        model: "res.users"
+        save_as: "user_u"
+        values:
+          name: "Exam User t1"
+          login: "exam_user_t1"
+          password: "Sch00l-Health-Exam-2026!"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_user_group"
+      - step: "Create user user_v"
+        action: "create"
+        model: "res.users"
+        save_as: "user_v"
+        values:
+          name: "Exam Validator t1"
+          login: "exam_validator_t1"
+          password: "Sch00l-Health-Exam-2026!"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_validator_group"
+                - "REF:
+                  ssi_school_health_examination.school_health_examination_all_group"
+      - step: "Create an archived second aspect for the height"
+        action: "create"
+        model: "school_health_aspect"
+        save_as: "height_old"
+        values:
+          name: "Height Old Aspect"
+          code: "HOLDT1"
+          value_type: "numeric"
+          body_measurement: "height"
+          active: false
+      - step: "The User creates an examination with two heights"
+        action: "create"
+        model: "school_health_examination"
+        save_as: "exam"
+        values:
+          date: "2026-06-01"
+          student_id: "REC: student_a.id"
+          score_ids:
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_height.id"
+                value_numeric: 150.0
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_height_old.id"
+                value_numeric: 151.0
+        as_user: "user_u"
+      - step: "Confirm is refused"
+        action: "call"
+        target: "exam"
+        method: "action_confirm"
+        as_user: "user_u"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "More than one value is filled in"
+      - step: "The examination stays draft"
+        action: "assert"
+        target: "exam"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Find the second height score"
+        action: "search"
+        model: "school_health_examination_score"
+        domain:
+          - - "examination_id"
+            - "="
+            - "REC: exam.id"
+          - - "aspect_id"
+            - "="
+            - "REC: height_old.id"
+        save_as: "score_old"
+        expect_count: 1
+      - step: "The second height is cleared"
+        action: "write"
+        target: "score_old"
+        values:
+          value_numeric: 0.0
+        as_user: "user_u"
+      - step: "Confirm is accepted with a single height"
+        action: "call"
+        target: "exam"
+        method: "action_confirm"
+        as_user: "user_u"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+  - name: "Load Aspects Skips An Archived Aspect"
+    steps:
+      - step: "Create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "GT Exam A1"
+          code: "GTEA1"
+          sequence: 10
+      - step: "Create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "AY Exam A1"
+          code: "AYEA1"
+          date_start: "2026-01-01"
+          date_end: "2026-12-31"
+      - step: "Create academic term open for enrollment"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Term Exam A1"
+          code: "TMEA1"
+          date_start: "2026-01-01"
+          date_end: "2026-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+      - step: "Create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School Exam A1"
+          code: "SCEA1"
+          grade_type_id: "REC: grade_type.id"
+      - step: "Create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade Exam A1"
+          code: "GREA1"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+      - step: "Create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class"
+        values:
+          name: "Class Exam A1"
+          code: "CLEA1"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+      - step: "Create contact of student a"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_a"
+        values:
+          name: "Contact Exam A1 a"
+      - step: "Create student a"
+        action: "create"
+        model: "school_student"
+        save_as: "student_a"
+        values:
+          name: "Student Exam A1 a"
+          code: "STEA1A"
+          contact_id: "REC: contact_a.id"
+          school_id: "REC: school.id"
+      - step: "Create enrollment of student a"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_a"
+        values:
+          date: "2026-01-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          student_id: "REC: student_a.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: "Open the enrollment of student a so it becomes the active one"
+        action: "write"
+        target: "enrollment_a"
+        values:
+          state: "open"
+      - step: "Create an active aspect"
+        action: "create"
+        model: "school_health_aspect"
+        save_as: "active_aspect"
+        values:
+          name: "Hearing Active A1"
+          code: "HACTA1"
+          value_type: "choice"
+      - step: "Create an archived aspect"
+        action: "create"
+        model: "school_health_aspect"
+        save_as: "archived_aspect"
+        values:
+          name: "Hearing Archived A1"
+          code: "HARCA1"
+          value_type: "choice"
+          active: false
+      - step: "Create an empty draft examination"
+        action: "create"
+        model: "school_health_examination"
+        save_as: "exam"
+        values:
+          date: "2026-06-01"
+          student_id: "REC: student_a.id"
+      - step: "Load aspects"
+        action: "call"
+        target: "exam"
+        method: "action_load_aspects"
+      - step: "The active aspect is loaded"
+        action: "search"
+        model: "school_health_examination_score"
+        domain:
+          - - "examination_id"
+            - "="
+            - "REC: exam.id"
+          - - "aspect_id"
+            - "="
+            - "REC: active_aspect.id"
+        save_as: "loaded"
+        expect_count: 1
+      - step: "The archived aspect is not loaded"
+        action: "search"
+        model: "school_health_examination_score"
+        domain:
+          - - "examination_id"
+            - "="
+            - "REC: exam.id"
+          - - "aspect_id"
+            - "="
+            - "REC: archived_aspect.id"
+        save_as: "skipped"
+        expect_count: 0

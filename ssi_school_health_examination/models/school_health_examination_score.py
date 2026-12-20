@@ -56,6 +56,7 @@ class SchoolHealthExaminationScore(models.Model):
         string="Value",
         comodel_name="school_health_aspect_value",
         domain="[('aspect_id', '=', aspect_id)]",
+        ondelete="restrict",
         help="Value picked for a choice aspect.",
     )
     value_numeric = fields.Float(
@@ -68,25 +69,35 @@ class SchoolHealthExaminationScore(models.Model):
     def create(self, vals_list):
         """Create scores, only on draft examinations.
 
+        The examination is checked after the creation, so that one given
+        through a context default is checked as well.
+
         :param list vals_list: values of the scores to create.
         :return: the created scores.
         :raises UserError: an examination is not a draft.
         """
-        for vals in vals_list:
-            examination = self.env["school_health_examination"].browse(
-                vals.get("examination_id")
-            )
-            self._check_examination_draft(examination.sudo())
-        return super().create(vals_list)
+        records = super().create(vals_list)
+        self._check_examination_draft(records.sudo().mapped("examination_id"))
+        return records
 
     def write(self, vals):
         """Write scores, only on draft examinations.
+
+        Both the examination the scores belong to and the one they move
+        to are checked.
 
         :param dict vals: values to write.
         :return: result of the underlying ``write``.
         :raises UserError: an examination is not a draft.
         """
-        self._check_examination_draft(self.sudo().mapped("examination_id"))
+        examinations = self.sudo().mapped("examination_id")
+        if vals.get("examination_id"):
+            examinations |= (
+                self.env["school_health_examination"]
+                .sudo()
+                .browse(vals["examination_id"])
+            )
+        self._check_examination_draft(examinations)
         return super().write(vals)
 
     def unlink(self):
