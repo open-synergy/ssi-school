@@ -17,4 +17,9 @@
         />
 </record>
 
+<record id="school_student_health_homeroom_teacher_group" model="res.groups">
+    <field name="name">Student Health - Homeroom Teacher</field>
+    <field name="category_id" ref="ssi_school.school_configurator_module_category" />
+</record>
+
 </odoo>

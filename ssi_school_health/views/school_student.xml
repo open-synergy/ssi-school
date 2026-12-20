@@ -14,13 +14,14 @@
                 <page
                         name="health"
                         string="Health"
-                        groups="ssi_school_health.school_student_health_group"
+                        groups="ssi_school_health.school_student_health_group,ssi_school_health.school_student_health_homeroom_teacher_group"
                     >
                     <group
                             name="health_latest_measurement"
                             string="Latest Measurements"
                             colspan="4"
                             col="2"
+                            groups="ssi_school_health.school_student_health_group"
                         >
                         <field name="height" />
                         <field name="weight" />
@@ -134,6 +135,7 @@
                             string="Health Provider Summary"
                             colspan="4"
                             col="2"
+                            groups="ssi_school_health.school_student_health_group"
                         >
                         <field name="family_doctor_id" />
                         <field name="health_facility_id" />

@@ -1,0 +1,482 @@
+scenarios:
+  - name: "Homeroom Teacher Reads Health Data Of Own Homeroom Only"
+    steps:
+      - step: "Create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "Grade Type School Health Homeroom"
+          code: "GTSHHR"
+          sequence: 10
+      - step: "Create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "2024/2025 School Health Homeroom"
+          code: "AYSHHR"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+      - step: "Create academic term open for enrollment"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Semester 1 School Health Homeroom"
+          code: "TMSHHR"
+          date_start: "2024-07-01"
+          date_end: "2024-12-31"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+      - step: "Create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School Health Homeroom"
+          code: "SCHSHHR"
+          grade_type_id: "REC: grade_type.id"
+      - step: "Create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade School Health Homeroom"
+          code: "GRSHHR"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+      - step: "Create grade class A"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class_a"
+        values:
+          name: "Class A School Health Homeroom"
+          code: "CASHHR"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+      - step: "Create grade class B"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class_b"
+        values:
+          name: "Class B School Health Homeroom"
+          code: "CBSHHR"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+      - step: "Create user with only the Homeroom Teacher health group"
+        action: "create"
+        model: "res.users"
+        save_as: "user_teacher"
+        values:
+          name: "School Health Homeroom Teacher User"
+          login: "school_health_homeroom_teacher"
+          password: "Sch00l-Health-Access-2026!"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school_health.school_student_health_homeroom_teacher_group"
+      - step: "Create user in both Student Health and Homeroom Teacher groups"
+        action: "create"
+        model: "res.users"
+        save_as: "user_officer"
+        values:
+          name: "School Health Officer Teacher User"
+          login: "school_health_homeroom_officer"
+          password: "Sch00l-Health-Access-2026!"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school_health.school_student_health_group"
+                - "REF: ssi_school_health.school_student_health_homeroom_teacher_group"
+      - step: "Create user without any health group"
+        action: "create"
+        model: "res.users"
+        save_as: "user_plain"
+        values:
+          name: "School Health Plain User"
+          login: "school_health_homeroom_plain"
+          password: "Sch00l-Health-Access-2026!"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+      - step: "Create employee of the teacher user"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee_teacher"
+        values:
+          name: "School Health Homeroom Employee Teacher"
+          user_id: "REC: user_teacher.id"
+      - step: "Create teacher record of the teacher user"
+        action: "create"
+        model: "school_teacher"
+        save_as: "teacher_teacher"
+        values:
+          name: "School Health Homeroom Teacher Teacher"
+          code: "TCSHHRT"
+          employee_id: "REC: employee_teacher.id"
+      - step: "Create employee of the officer user"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee_officer"
+        values:
+          name: "School Health Homeroom Employee Officer"
+          user_id: "REC: user_officer.id"
+      - step: "Create teacher record of the officer user"
+        action: "create"
+        model: "school_teacher"
+        save_as: "teacher_officer"
+        values:
+          name: "School Health Homeroom Teacher Officer"
+          code: "TCSHHRO"
+          employee_id: "REC: employee_officer.id"
+      - step: "Create homeroom A led by the teacher user"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_a"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class_a.id"
+          capacity: 30
+          teacher_id: "REC: teacher_teacher.id"
+      - step: "Create contact of student A"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_a"
+        values:
+          name: "School Health Homeroom Contact A"
+      - step: "Create student A"
+        action: "create"
+        model: "school_student"
+        save_as: "student_a"
+        values:
+          name: "School Health Homeroom Student A"
+          code: "STSHHRA"
+          contact_id: "REC: contact_a.id"
+          school_id: "REC: school.id"
+      - step: "Create enrollment of student A in homeroom A"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_a"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class_a.id"
+          homeroom_id: "REC: homeroom_a.id"
+          student_id: "REC: student_a.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: "Open the enrollment of student A so it becomes the active one"
+        action: "write"
+        target: "enrollment_a"
+        values:
+          state: "open"
+      - step: "Create homeroom B led by the officer user"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_b"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class_b.id"
+          capacity: 30
+          teacher_id: "REC: teacher_officer.id"
+      - step: "Create contact of student B"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_b"
+        values:
+          name: "School Health Homeroom Contact B"
+      - step: "Create student B"
+        action: "create"
+        model: "school_student"
+        save_as: "student_b"
+        values:
+          name: "School Health Homeroom Student B"
+          code: "STSHHRB"
+          contact_id: "REC: contact_b.id"
+          school_id: "REC: school.id"
+      - step: "Create enrollment of student B in homeroom B"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment_b"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class_b.id"
+          homeroom_id: "REC: homeroom_b.id"
+          student_id: "REC: student_b.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: "Open the enrollment of student B so it becomes the active one"
+        action: "write"
+        target: "enrollment_b"
+        values:
+          state: "open"
+      - step: "Create allergen category"
+        action: "create"
+        model: "health.allergen_category"
+        save_as: "allergen_category"
+        values:
+          name: "School Health Homeroom Allergen Category"
+          code: "HACSHHR"
+      - step: "Create allergen"
+        action: "create"
+        model: "health.allergen"
+        save_as: "allergen"
+        values:
+          name: "School Health Homeroom Allergen"
+          code: "HALSHHR"
+          category_id: "REC: allergen_category.id"
+      - step: "Create allergy line of student A"
+        action: "create"
+        model: "partner.allergy"
+        save_as: "allergy_a"
+        values:
+          partner_id: "REC: contact_a.id"
+          allergen_id: "REC: allergen.id"
+          severity: "moderate"
+      - step: "Create height line of student A"
+        action: "create"
+        model: "partner.height"
+        save_as: "height_a"
+        values:
+          partner_id: "REC: contact_a.id"
+          date: 2026-01-01
+          value: 150.0
+      - step: "Create allergy line of student B"
+        action: "create"
+        model: "partner.allergy"
+        save_as: "allergy_b"
+        values:
+          partner_id: "REC: contact_b.id"
+          allergen_id: "REC: allergen.id"
+          severity: "moderate"
+      - step: "Create height line of student B"
+        action: "create"
+        model: "partner.height"
+        save_as: "height_b"
+        values:
+          partner_id: "REC: contact_b.id"
+          date: 2026-01-01
+          value: 160.0
+      - step: "Teacher reads the own homeroom contact lists through the rule"
+        action: "assert"
+        target: "contact_a"
+        as_user: "user_teacher"
+        refresh: true
+        asserts:
+          height_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+          allergy_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Teacher reads the heights of the own homeroom student"
+        action: "assert"
+        target: "student_a"
+        as_user: "user_teacher"
+        refresh: true
+        asserts:
+          height_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Teacher reads the allergies of the own homeroom student"
+        action: "assert"
+        target: "student_a"
+        as_user: "user_teacher"
+        refresh: true
+        asserts:
+          allergy_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Teacher finds the height line of the own homeroom student"
+        action: "search"
+        model: "partner.height"
+        domain:
+          - ["partner_id", "=", "REC: contact_a.id"]
+        save_as: "teacher_found_own"
+        as_user: "user_teacher"
+        expect_count: 1
+      - step: "Teacher finds no height line of the other homeroom student"
+        action: "search"
+        model: "partner.height"
+        domain:
+          - ["partner_id", "=", "REC: contact_b.id"]
+        save_as: "teacher_found_other"
+        as_user: "user_teacher"
+        expect_count: 0
+      - step: "Teacher cannot read the height line of the other homeroom student"
+        action: "call"
+        target: "height_b"
+        method: "read"
+        args:
+          - ["value"]
+        as_user: "user_teacher"
+        expect_error:
+          type: "AccessError"
+      - step: "Teacher reads no list on the other homeroom contact"
+        action: "assert"
+        target: "contact_b"
+        as_user: "user_teacher"
+        refresh: true
+        asserts:
+          height_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
+          allergy_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
+      - step: "Teacher sees an empty height list on the other homeroom student"
+        action: "assert"
+        target: "student_b"
+        as_user: "user_teacher"
+        refresh: true
+        asserts:
+          height_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
+      - step: "Teacher sees an empty allergy list on the other homeroom student"
+        action: "assert"
+        target: "student_b"
+        as_user: "user_teacher"
+        refresh: true
+        asserts:
+          allergy_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
+      - step: "Teacher cannot create an allergy line"
+        action: "create"
+        model: "partner.allergy"
+        as_user: "user_teacher"
+        expect_error:
+          type: "AccessError"
+        values:
+          partner_id: "REC: contact_a.id"
+          allergen_id: "REC: allergen.id"
+          severity: "severe"
+      - step: "Teacher cannot write an allergy line of the own homeroom student"
+        action: "write"
+        target: "allergy_a"
+        as_user: "user_teacher"
+        expect_error:
+          type: "AccessError"
+        values:
+          severity: "severe"
+      - step: "Officer teacher reads the other homeroom contact allergies"
+        action: "assert"
+        target: "contact_a"
+        as_user: "user_officer"
+        refresh: true
+        asserts:
+          allergy_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Officer teacher reads the allergies of the other homeroom student"
+        action: "assert"
+        target: "student_a"
+        as_user: "user_officer"
+        refresh: true
+        asserts:
+          allergy_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Officer teacher edits the allergy of the other homeroom student"
+        action: "write"
+        target: "allergy_a"
+        as_user: "user_officer"
+        values:
+          severity: "severe"
+      - step: "Assert the allergy severity was updated by the officer teacher"
+        action: "assert"
+        target: "allergy_a"
+        asserts:
+          severity:
+            type: "value"
+            expected: "severe"
+      - step: "User without health group cannot read height"
+        action: "call"
+        target: "student_a"
+        method: "read"
+        args:
+          - ["height"]
+        as_user: "user_plain"
+        expect_error:
+          type: "AccessError"
+      - step: "User without health group cannot read weight"
+        action: "call"
+        target: "student_a"
+        method: "read"
+        args:
+          - ["weight"]
+        as_user: "user_plain"
+        expect_error:
+          type: "AccessError"
+      - step: "User without health group cannot read head_circumference"
+        action: "call"
+        target: "student_a"
+        method: "read"
+        args:
+          - ["head_circumference"]
+        as_user: "user_plain"
+        expect_error:
+          type: "AccessError"
+      - step: "User without health group cannot read family_doctor_id"
+        action: "call"
+        target: "student_a"
+        method: "read"
+        args:
+          - ["family_doctor_id"]
+        as_user: "user_plain"
+        expect_error:
+          type: "AccessError"
+      - step: "User without health group cannot read health_facility_id"
+        action: "call"
+        target: "student_a"
+        method: "read"
+        args:
+          - ["health_facility_id"]
+        as_user: "user_plain"
+        expect_error:
+          type: "AccessError"
+
+  - name: "Homeroom Teacher Health Group Definition"
+    steps:
+      - step: "Get Homeroom Teacher health group"
+        action: "ref"
+        xml_id: "ssi_school_health.school_student_health_homeroom_teacher_group"
+        save_as: "teacher_group"
+      - step: "Assert the group implies no other group"
+        action: "assert"
+        target: "teacher_group"
+        asserts:
+          implied_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 0

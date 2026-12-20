@@ -16,11 +16,25 @@ history (height, weight, head circumference), allergies, and disease history
 without leaving the student form. No health data is duplicated: every field is
 related to the student's contact, which remains the single source of truth.
 
-The *Health* page is visible only to members of the *Student Health* group
-(``school_student_health_group``). That group implies the *Student* group and
+The *Health* page is visible to members of the *Student Health* group
+(``school_student_health_group``) and of the *Student Health - Homeroom Teacher*
+group (``school_student_health_homeroom_teacher_group``). That group implies the *Student* group and
 the *Partner Health* group, so granting it alone opens the student menu and
 the health data. Users who only belong to the *Student* group can still open
 the student form, without the *Health* page.
+
+The *Student Health - Homeroom Teacher* group is read-only and implies no other
+group. It reads the seven health histories (heights, weights, head
+circumferences, allergies, disease history, medications, and health providers)
+only of the students enrolled in a homeroom whose teacher is the user. The
+histories of other students stay empty. The *Latest Measurements* and *Health
+Provider Summary* groups remain exclusive to the *Student Health* group, because
+a field cannot be filtered per homeroom. A *Student Health* member who is also a
+homeroom teacher keeps full access to every student, because the *Partner
+Health* group has its own unrestricted record rule.
+
+Height, weight, and head circumference lines can be added, changed, and deleted
+directly through the student by the *Student Health* group.
 
 Because the health fields are related to the student's contact, the
 *Student Health* group is also granted read and write access (no create, no

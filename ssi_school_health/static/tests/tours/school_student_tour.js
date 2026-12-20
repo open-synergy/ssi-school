@@ -40,10 +40,13 @@ odoo.define("ssi_school_health.school_student_tour", function (require) {
     // Assertion block shared by both tours below -- the five history
     // widgets added by the Health tab (docs/school_student/01-create.md and
     // 02-edit.md, E1 delta of ssi_school_health). Each pair of steps proves
-    // one widget from "## Additional Fields" is rendered and ready to
-    // accept a line: the group separator (always has text, so it is never
-    // a zero-pixel readonly box -- patterns.md §O) and the widget's own
-    // "Add a line" control. Delta-only: no line is filled and no value is
+    // one widget from "## Additional Fields" is rendered: the group
+    // separator (always has text, so it is never a zero-pixel readonly
+    // box -- patterns.md §O) and the widget itself. The three measurement
+    // histories (height, weight, head circumference) check only that the
+    // list is displayed, not its "Add a line" control, so the tour stays
+    // valid when another module locks the measurements against direct
+    // entry. Delta-only: no line is filled and no value is
     // asserted -- the Additional Post-Condition (Height/Weight/Head
     // Circumference recomputed) is a computed-value fact and belongs to
     // odoo-development-unit-test, not this tour.
@@ -57,9 +60,8 @@ odoo.define("ssi_school_health.school_student_tour", function (require) {
                 },
             },
             {
-                content: "Heights 'Add a line' control is displayed",
-                trigger:
-                    ".o_field_widget[name='height_ids'] .o_field_x2many_list_row_add a",
+                content: "Heights list is displayed",
+                trigger: ".o_field_widget[name='height_ids']",
                 run: function () {
                     // Assertion only.
                 },
@@ -72,9 +74,8 @@ odoo.define("ssi_school_health.school_student_tour", function (require) {
                 },
             },
             {
-                content: "Weights 'Add a line' control is displayed",
-                trigger:
-                    ".o_field_widget[name='weight_ids'] .o_field_x2many_list_row_add a",
+                content: "Weights list is displayed",
+                trigger: ".o_field_widget[name='weight_ids']",
                 run: function () {
                     // Assertion only.
                 },
@@ -87,9 +88,8 @@ odoo.define("ssi_school_health.school_student_tour", function (require) {
                 },
             },
             {
-                content: "Head Circumferences 'Add a line' control is displayed",
-                trigger:
-                    ".o_field_widget[name='head_circumference_ids'] .o_field_x2many_list_row_add a",
+                content: "Head Circumferences list is displayed",
+                trigger: ".o_field_widget[name='head_circumference_ids']",
                 run: function () {
                     // Assertion only.
                 },
