@@ -1,0 +1,1448 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_school_health_examination
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: id\n"
+
+#. module: ssi_school_health_examination
+#: code:addons/ssi_school_health_examination/models/school_health_examination.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Cancel health examination\n"
+"Database ID: %s\n"
+"Problem: The measurement of student '%s' has changed since this\n"
+"examination was done\n"
+"Solution: Cancel is refused; add a new examination to correct it\n"
+msgstr ""
+"\n"
+"Konteks: Batalkan pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Pengukuran siswa '%s' telah berubah sejak\n"
+"pemeriksaan ini dilakukan\n"
+"Solusi: Pembatalan ditolak; tambahkan pemeriksaan baru untuk mengoreksinya\n"
+
+#. module: ssi_school_health_examination
+#: code:addons/ssi_school_health_examination/models/partner_body_measurement_mixin.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change body measurement\n"
+"Database ID: not applicable\n"
+"Problem: Body measurements can only be changed through a health examination\n"
+"Solution: Create a Student Health Examination and get it approved\n"
+msgstr ""
+"\n"
+"Konteks: Ubah ukuran tubuh\n"
+"ID Basis Data: tidak berlaku\n"
+"Masalah: Ukuran tubuh hanya dapat diubah melalui pemeriksaan kesehatan\n"
+"Solusi: Buat Pemeriksaan Kesehatan Siswa dan minta persetujuannya\n"
+
+#. module: ssi_school_health_examination
+#: code:addons/ssi_school_health_examination/models/school_health_examination.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change health examination\n"
+"Database ID: %s\n"
+"Problem: The content of an examination can only change in draft\n"
+"Solution: Restart the document to change it\n"
+msgstr ""
+"\n"
+"Konteks: Ubah pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Isi pemeriksaan hanya dapat diubah saat berstatus draf\n"
+"Solusi: Mulai ulang dokumen untuk mengubahnya\n"
+
+#. module: ssi_school_health_examination
+#: code:addons/ssi_school_health_examination/models/school_health_examination.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change health examination\n"
+"Database ID: not applicable\n"
+"Problem: Field(s) %s can only be set by the system\n"
+"Solution: Use the document workflow instead of writing the field\n"
+msgstr ""
+"\n"
+"Konteks: Ubah pemeriksaan kesehatan\n"
+"ID Basis Data: tidak berlaku\n"
+"Masalah: Field %s hanya dapat diatur oleh sistem\n"
+"Solusi: Gunakan alur kerja dokumen, jangan menulis field secara langsung\n"
+
+#. module: ssi_school_health_examination
+#: code:addons/ssi_school_health_examination/models/school_health_examination_score.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change health examination score\n"
+"Database ID: %s\n"
+"Problem: Scores can only change while the examination is a draft\n"
+"Solution: Restart the document to change its scores\n"
+msgstr ""
+"\n"
+"Konteks: Ubah skor pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Skor hanya dapat diubah saat pemeriksaan berstatus draf\n"
+"Solusi: Mulai ulang dokumen untuk mengubah skornya\n"
+
+#. module: ssi_school_health_examination
+#: code:addons/ssi_school_health_examination/models/school_health_examination.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm health examination\n"
+"Database ID: %s\n"
+"Problem: More than one value is filled in for the measurement '%s' of\n"
+"student '%s'\n"
+"Solution: Keep a single value per measurement\n"
+msgstr ""
+"\n"
+"Konteks: Konfirmasi pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Lebih dari satu nilai diisi untuk pengukuran '%s' pada\n"
+"siswa '%s'\n"
+"Solusi: Isi satu nilai saja untuk setiap pengukuran\n"
+
+#. module: ssi_school_health_examination
+#: code:addons/ssi_school_health_examination/models/school_health_examination.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm health examination\n"
+"Database ID: %s\n"
+"Problem: No value is filled in for student '%s'\n"
+"Solution: Fill in at least one value before confirming\n"
+msgstr ""
+"\n"
+"Konteks: Konfirmasi pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Tidak ada nilai yang diisi untuk siswa '%s'\n"
+"Solusi: Isi setidaknya satu nilai sebelum mengonfirmasi\n"
+
+#. module: ssi_school_health_examination
+#: code:addons/ssi_school_health_examination/models/school_health_examination.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Finish health examination\n"
+"Database ID: %s\n"
+"Problem: The document can only be finished after all its approvals\n"
+"Solution: Confirm the document and have it approved\n"
+msgstr ""
+"\n"
+"Konteks: Selesaikan pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Dokumen hanya dapat diselesaikan setelah semua persetujuannya selesai\n"
+"Solusi: Konfirmasi dokumen dan minta persetujuannya\n"
+
+#. module: ssi_school_health_examination
+#: code:addons/ssi_school_health_examination/models/school_health_examination.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Load health aspects\n"
+"Database ID: %s\n"
+"Problem: Aspects can only be loaded in draft\n"
+"Solution: Restart the document first\n"
+msgstr ""
+"\n"
+"Konteks: Muat aspek kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Aspek hanya dapat dimuat saat berstatus draf\n"
+"Solusi: Mulai ulang dokumen terlebih dahulu\n"
+
+#. module: ssi_school_health_examination
+#: code:addons/ssi_school_health_examination/models/school_health_aspect.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set health aspect body measurement\n"
+"Database ID: %s\n"
+"Problem: Another active aspect already feeds the measurement of '%s'\n"
+"Solution: Archive the other aspect or clear the body measurement\n"
+msgstr ""
+"\n"
+"Konteks: Atur ukuran tubuh aspek kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Aspek aktif lain sudah mengisi pengukuran '%s'\n"
+"Solusi: Arsipkan aspek lain tersebut atau kosongkan ukuran tubuhnya\n"
+
+#. module: ssi_school_health_examination
+#: code:addons/ssi_school_health_examination/models/school_health_aspect.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set health aspect body measurement\n"
+"Database ID: %s\n"
+"Problem: Choice aspect '%s' is linked to a body measurement\n"
+"Solution: Clear the body measurement or set the value type to Numeric\n"
+msgstr ""
+"\n"
+"Konteks: Atur ukuran tubuh aspek kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Aspek pilihan '%s' tertaut ke ukuran tubuh\n"
+"Solusi: Kosongkan ukuran tubuh atau ubah jenis nilai menjadi Numerik\n"
+
+#. module: ssi_school_health_examination
+#: code:addons/ssi_school_health_examination/models/school_health_aspect_value.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set health aspect value\n"
+"Database ID: %s\n"
+"Problem: Value '%s' already exists on the aspect\n"
+"Solution: Use a different name for the value\n"
+msgstr ""
+"\n"
+"Konteks: Atur nilai aspek kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Nilai '%s' sudah ada pada aspek\n"
+"Solusi: Gunakan nama nilai yang berbeda\n"
+
+#. module: ssi_school_health_examination
+#: code:addons/ssi_school_health_examination/models/school_health_aspect.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set health aspect value type\n"
+"Database ID: %s\n"
+"Problem: Numeric aspect '%s' has values\n"
+"Solution: Remove the values or set the value type to Choice\n"
+msgstr ""
+"\n"
+"Konteks: Atur jenis nilai aspek kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Aspek numerik '%s' memiliki nilai\n"
+"Solusi: Hapus nilainya atau ubah jenis nilai menjadi Pilihan\n"
+
+#. module: ssi_school_health_examination
+#: code:addons/ssi_school_health_examination/models/school_health_examination_score.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set health examination score\n"
+"Database ID: %s\n"
+"Problem: Aspect '%s' is already scored on this examination\n"
+"Solution: Keep a single score per aspect\n"
+msgstr ""
+"\n"
+"Konteks: Atur skor pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Aspek '%s' sudah diberi skor pada pemeriksaan ini\n"
+"Solusi: Pertahankan satu skor per aspek\n"
+
+#. module: ssi_school_health_examination
+#: code:addons/ssi_school_health_examination/models/school_health_examination_score.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set health examination score\n"
+"Database ID: %s\n"
+"Problem: The number of aspect '%s' is negative\n"
+"Solution: Enter zero or a positive number\n"
+msgstr ""
+"\n"
+"Konteks: Atur skor pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Angka pada aspek '%s' bernilai negatif\n"
+"Solusi: Isi nol atau angka positif\n"
+
+#. module: ssi_school_health_examination
+#: code:addons/ssi_school_health_examination/models/school_health_examination_score.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set health examination score\n"
+"Database ID: %s\n"
+"Problem: The value does not suit the value type of aspect '%s'\n"
+"Solution: Use a choice value for a choice aspect, and a number for a\n"
+"numeric aspect\n"
+msgstr ""
+"\n"
+"Konteks: Atur skor pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Nilai tidak sesuai dengan jenis nilai aspek '%s'\n"
+"Solusi: Gunakan nilai pilihan untuk aspek pilihan, dan angka untuk aspek\n"
+"numerik\n"
+
+#. module: ssi_school_health_examination
+#: code:addons/ssi_school_health_examination/models/school_health_examination_score.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set health examination score\n"
+"Database ID: %s\n"
+"Problem: Value '%s' does not belong to aspect '%s'\n"
+"Solution: Pick a value of the scored aspect\n"
+msgstr ""
+"\n"
+"Konteks: Atur skor pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Nilai '%s' bukan milik aspek '%s'\n"
+"Solusi: Pilih nilai dari aspek yang diberi skor\n"
+
+#. module: ssi_school_health_examination
+#: code:addons/ssi_school_health_examination/models/school_health_examination.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set health examination student\n"
+"Database ID: %s\n"
+"Problem: Student '%s' has no active enrollment\n"
+"Solution: Select a student with an open enrollment\n"
+msgstr ""
+"\n"
+"Konteks: Atur siswa pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Siswa '%s' tidak memiliki pendaftaran aktif\n"
+"Solusi: Pilih siswa yang memiliki pendaftaran terbuka\n"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__name
+msgid "# Document"
+msgstr "No. Dokumen"
+
+#. module: ssi_school_health_examination
+#: model:ir.model,name:ssi_school_health_examination.model_partner_body_measurement_mixin
+msgid "Abstract Class for Partner Body Measurement"
+msgstr "Kelas Abstrak untuk Ukuran Tubuh Mitra"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__academic_term_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_health_examination_view_search
+msgid "Academic Term"
+msgstr "Periode Akademik"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__academic_year_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_health_examination_view_search
+msgid "Academic Year"
+msgstr "Tahun Ajaran"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__message_needaction
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__message_needaction
+msgid "Action Needed"
+msgstr "Perlu Tindakan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__active_approval_ids
+msgid "Active Approvals"
+msgstr "Persetujuan Aktif"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__active_approver_partner_ids
+msgid "Active Partners"
+msgstr "Mitra Aktif"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__active_approver_user_ids
+msgid "Active Users"
+msgstr "Pengguna Aktif"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__activity_ids
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__activity_ids
+msgid "Activities"
+msgstr "Aktivitas"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekorasi Pengecualian Aktivitas"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__activity_state
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__activity_state
+msgid "Activity State"
+msgstr "Status Aktivitas"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikon Jenis Aktivitas"
+
+#. module: ssi_school_health_examination
+#: model:res.groups,name:ssi_school_health_examination.school_health_examination_all_group
+msgid "All"
+msgstr "Semua"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__allowed_policy_template_ids
+msgid "Allowed Policy Templates"
+msgstr "Templat Kebijakan yang Diizinkan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__applied
+msgid "Applied"
+msgstr "Diterapkan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__approval_template_id
+msgid "Approval Configuration"
+msgstr "Konfigurasi Persetujuan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__approval_template_id
+msgid "Approval Template"
+msgstr "Templat Persetujuan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__approval_ids
+msgid "Approvals"
+msgstr "Persetujuan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__approve_ok
+msgid ""
+"Approve policy\n"
+"\n"
+"* If active user can see and execute 'Approve' button"
+msgstr ""
+"Kebijakan persetujuan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Setujui'"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__approved
+msgid "Approved"
+msgstr "Disetujui"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect_value__aspect_id
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination_score__aspect_id
+msgid "Aspect"
+msgstr "Aspek"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination_score__aspect_id
+msgid "Aspect that is scored."
+msgstr "Aspek yang diberi skor."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect_value__aspect_id
+msgid "Aspect this value belongs to."
+msgstr "Aspek tempat nilai ini berada."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__message_attachment_count
+msgid "Attachment Count"
+msgstr "Jumlah Lampiran"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__body_measurement
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination_score__body_measurement
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_health_aspect_view_search
+msgid "Body Measurement"
+msgstr "Ukuran Tubuh"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__approve_ok
+msgid "Can Approve"
+msgstr "Dapat Menyetujui"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__cancel_ok
+msgid "Can Cancel"
+msgstr "Dapat Membatalkan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__confirm_ok
+msgid "Can Confirm"
+msgstr "Dapat Mengonfirmasi"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__done_ok
+msgid "Can Finished"
+msgstr "Dapat Diselesaikan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__manual_number_ok
+msgid "Can Input Manual Document Number"
+msgstr "Dapat Mengisi Nomor Dokumen Manual"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__reject_ok
+msgid "Can Reject"
+msgstr "Dapat Menolak"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__restart_ok
+msgid "Can Restart"
+msgstr "Dapat Memulai Ulang"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__restart_approval_ok
+msgid "Can Restart Approval"
+msgstr "Dapat Memulai Ulang Persetujuan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__cancel_reason_id
+msgid "Cancel Reason"
+msgstr "Alasan Pembatalan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__cancel_ok
+msgid ""
+"Cancel policy\n"
+"\n"
+"* If active user can see and execute 'Cancel' button"
+msgstr ""
+"Kebijakan pembatalan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Batal'"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields.selection,name:ssi_school_health_examination.selection__school_health_aspect__value_type__choice
+msgid "Choice"
+msgstr "Pilihan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__code
+msgid "Code"
+msgstr "Kode"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__company_id
+#: model:res.groups,name:ssi_school_health_examination.school_health_examination_company_group
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__company_partner_id
+msgid "Company Partner"
+msgstr "Mitra Perusahaan"
+
+#. module: ssi_school_health_examination
+#: model:res.groups,name:ssi_school_health_examination.school_health_examination_company_child_group
+msgid "Company and All Child Companies"
+msgstr "Perusahaan dan Semua Anak Perusahaan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__company_id
+msgid ""
+"Company that own the document\n"
+"\n"
+"* Automatically filled with user's company.\n"
+"  Default company can be changed"
+msgstr ""
+"Perusahaan pemilik dokumen\n"
+"\n"
+"* Otomatis diisi dengan perusahaan pengguna.\n"
+"  Perusahaan default dapat diubah"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__confirm_ok
+msgid ""
+"Confirm policy\n"
+"\n"
+"* If active user can see and execute 'Confirm' button"
+msgstr ""
+"Kebijakan konfirmasi\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Konfirmasi'"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__create_uid
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect_value__create_uid
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__create_uid
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination_score__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__create_date
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect_value__create_date
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__create_date
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination_score__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__date
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_partner_body_measurement_mixin__display_name
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__display_name
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect_value__display_name
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__display_name
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination_score__display_name
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_student__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__sequence
+msgid "Display order of the aspect. Lower values appear first."
+msgstr "Urutan tampilan aspek. Nilai yang lebih kecil tampil lebih dulu."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect_value__sequence
+msgid "Display order of the value. Lower values appear first."
+msgstr "Urutan tampilan nilai. Nilai yang lebih kecil tampil lebih dulu."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__done_ok
+msgid ""
+"Done policy\n"
+"\n"
+"* If active user can see and execute 'Done' button"
+msgstr ""
+"Kebijakan selesai\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Selesai'"
+
+#. module: ssi_school_health_examination
+#: model:school_health_aspect,name:ssi_school_health_examination.school_health_aspect_ears
+msgid "Ears"
+msgstr "Telinga"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__enrollment_id
+msgid "Enrollment"
+msgstr "Pendaftaran"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination_score__examination_id
+msgid "Examination"
+msgstr "Pemeriksaan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination_score__examination_id
+msgid "Examination this score belongs to."
+msgstr "Pemeriksaan tempat skor ini berada."
+
+#. module: ssi_school_health_examination
+#: model:school_health_aspect,name:ssi_school_health_examination.school_health_aspect_eyes
+msgid "Eyes"
+msgstr "Mata"
+
+#. module: ssi_school_health_examination
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_ears_fair
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_eyes_fair
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_limbs_fair
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_mouth_fair
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_nose_fair
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_skin_fair
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_teeth_fair
+msgid "Fair"
+msgstr "Cukup"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__message_follower_ids
+msgid "Followers"
+msgstr "Pengikut"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__message_channel_ids
+msgid "Followers (Channels)"
+msgstr "Pengikut (Saluran)"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pengikut (Mitra)"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__activity_type_icon
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Ikon Font Awesome mis. fa-tasks"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__note
+msgid "Free remarks about the examination of this student."
+msgstr "Catatan bebas tentang pemeriksaan siswa ini."
+
+#. module: ssi_school_health_examination
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_ears_good
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_eyes_good
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_limbs_good
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_mouth_good
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_nose_good
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_skin_good
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_teeth_good
+msgid "Good"
+msgstr "Baik"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__grade_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_health_examination_view_search
+msgid "Grade"
+msgstr "Tingkat"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__grade_class_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_health_examination_view_search
+msgid "Grade Class"
+msgstr "Kelas Tingkat"
+
+#. module: ssi_school_health_examination
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_health_aspect_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_health_examination_view_search
+msgid "Group By"
+msgstr "Kelompokkan Berdasarkan"
+
+#. module: ssi_school_health_examination
+#: model:school_health_aspect,name:ssi_school_health_examination.school_health_aspect_head_circumference
+msgid "Head Circumference"
+msgstr "Lingkar Kepala"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields.selection,name:ssi_school_health_examination.selection__school_health_aspect__body_measurement__head_circumference
+msgid "Head Circumference (cm)"
+msgstr "Lingkar Kepala (cm)"
+
+#. module: ssi_school_health_examination
+#: model:ir.ui.menu,name:ssi_school_health_examination.menu_school_health_configuration
+msgid "Health"
+msgstr "Kesehatan"
+
+#. module: ssi_school_health_examination
+#: model:res.groups,name:ssi_school_health_examination.school_health_aspect_group
+msgid "Health Aspect"
+msgstr "Aspek Kesehatan"
+
+#. module: ssi_school_health_examination
+#: model:ir.ui.menu,name:ssi_school_health_examination.school_health_aspect_menu
+msgid "Health Aspects"
+msgstr "Aspek Kesehatan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_partner_body_measurement_mixin__health_examination_score_id
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_partner_head_circumference__health_examination_score_id
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_partner_height__health_examination_score_id
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_partner_weight__health_examination_score_id
+msgid "Health Examination Score"
+msgstr "Skor Pemeriksaan Kesehatan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_student__health_examination_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_student_view_form_health_examination
+msgid "Health Examinations"
+msgstr "Pemeriksaan Kesehatan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_student__health_examination_ids
+msgid ""
+"Health examinations of the student. Read-only: examinations are created from the Student Health Examinations menu."
+msgstr ""
+"Pemeriksaan kesehatan siswa. Hanya baca: pemeriksaan dibuat dari menu Pemeriksaan Kesehatan Siswa."
+
+#. module: ssi_school_health_examination
+#: model:school_health_aspect,name:ssi_school_health_examination.school_health_aspect_height
+msgid "Height"
+msgstr "Tinggi Badan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields.selection,name:ssi_school_health_examination.selection__school_health_aspect__body_measurement__height
+msgid "Height (cm)"
+msgstr "Tinggi Badan (cm)"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__homeroom_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_health_examination_view_search
+msgid "Homeroom"
+msgstr "Rombel"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__value_type
+msgid ""
+"How the aspect is scored. Choice: pick one of the values listed on the aspect. Numeric: enter a number."
+msgstr ""
+"Cara aspek diberi skor. Pilihan: pilih salah satu nilai yang terdaftar pada aspek. Numerik: masukkan angka."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination_score__value_type
+msgid "How the aspect is scored: a choice or a number."
+msgstr "Cara aspek diberi skor: pilihan atau angka."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_partner_body_measurement_mixin__id
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__id
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect_value__id
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__id
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination_score__id
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_student__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__activity_exception_icon
+msgid "Icon"
+msgstr "Ikon"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__activity_exception_icon
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikon untuk menunjukkan aktivitas pengecualian."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__message_needaction
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__message_unread
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__message_needaction
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__message_unread
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__message_has_error
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, beberapa pesan mengalami kesalahan pengiriman."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__message_is_follower
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__message_is_follower
+msgid "Is Follower"
+msgstr "Adalah Pengikut"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect_value__name
+msgid "Label of the value, shown when a student is scored."
+msgstr "Label nilai, ditampilkan saat siswa diberi skor."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_partner_body_measurement_mixin____last_update
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect____last_update
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect_value____last_update
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination____last_update
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination_score____last_update
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_student____last_update
+msgid "Last Modified on"
+msgstr "Terakhir Diubah pada"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__write_uid
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect_value__write_uid
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__write_uid
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination_score__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__write_date
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect_value__write_date
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__write_date
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination_score__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: ssi_school_health_examination
+#: model:school_health_aspect,name:ssi_school_health_examination.school_health_aspect_limbs
+msgid "Limbs"
+msgstr "Anggota Badan"
+
+#. module: ssi_school_health_examination
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_health_examination_view_form
+msgid "Load Aspects"
+msgstr "Muat Aspek"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Lampiran Utama"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__manual_number_ok
+msgid ""
+"Manual number assignment policy\n"
+"\n"
+"* If active user can edit document number"
+msgstr ""
+"Kebijakan penetapan nomor manual\n"
+"\n"
+"* Jika aktif, pengguna dapat mengedit nomor dokumen"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__active
+msgid ""
+"Master data status\n"
+"\n"
+"* Inactive data can not be selected when creating new transaction\n"
+"* Transaction with inactive master data can still be viewed\n"
+"* Set master data as inactive if master data no longger needed,\n"
+"but master data already used on transaction"
+msgstr ""
+"Status data master\n"
+"\n"
+"* Data tidak aktif tidak dapat dipilih saat membuat transaksi baru\n"
+"* Transaksi dengan data master tidak aktif masih dapat dilihat\n"
+"* Setel data master menjadi tidak aktif jika data master tidak lagi diperlukan,\n"
+"tetapi data master sudah digunakan pada transaksi"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__code
+msgid ""
+"Master data unique identifier.\n"
+"\n"
+"* Fill with '/' if You do not need unique identifier\n"
+"* Click 'Generate Code' button to automatically assign code.\n"
+"  Sequence template mush be set to perform this action\n"
+"  Only master data with '/' code will be assign automatic code"
+msgstr ""
+"Pengidentifikasi unik data master.\n"
+"\n"
+"* Isi dengan '/' jika Anda tidak memerlukan pengidentifikasi unik\n"
+"* Klik tombol 'Buat Kode' untuk menetapkan kode secara otomatis.\n"
+"  Template penomoran harus disetel untuk melakukan tindakan ini\n"
+"  Hanya data master dengan kode '/' yang akan diberi kode otomatis"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__body_measurement
+msgid ""
+"Measurement history that receives the number scored on this aspect when the examination is done. Only for numeric aspects, and at most one active aspect per measurement."
+msgstr ""
+"Riwayat pengukuran yang menerima angka skor aspek ini saat pemeriksaan selesai. Hanya untuk aspek numerik, dan paling banyak satu aspek aktif per pengukuran."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination_score__body_measurement
+msgid ""
+"Measurement history that receives the number when the examination is done."
+msgstr "Riwayat pengukuran yang menerima angka saat pemeriksaan selesai."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__message_has_error
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__message_has_error
+msgid "Message Delivery error"
+msgstr "Kesalahan Pengiriman Pesan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__message_ids
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: ssi_school_health_examination
+#: model:school_health_aspect,name:ssi_school_health_examination.school_health_aspect_mouth
+msgid "Mouth"
+msgstr "Mulut"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Batas Waktu Aktivitas Saya"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__name
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect_value__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__need_validation
+msgid "Need Validation"
+msgstr "Perlu Validasi"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Batas Waktu Aktivitas Berikutnya"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__activity_summary
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__activity_summary
+msgid "Next Activity Summary"
+msgstr "Ringkasan Aktivitas Berikutnya"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__activity_type_id
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__activity_type_id
+msgid "Next Activity Type"
+msgstr "Jenis Aktivitas Berikutnya"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__next_approval_ids
+msgid "Next Approvals"
+msgstr "Persetujuan Berikutnya"
+
+#. module: ssi_school_health_examination
+#: model:school_health_aspect,name:ssi_school_health_examination.school_health_aspect_nose
+msgid "Nose"
+msgstr "Hidung"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__note
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__note
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_health_examination_view_form
+msgid "Note"
+msgstr "Catatan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination_score__value_numeric
+msgid "Number"
+msgstr "Angka"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination_score__value_numeric
+msgid ""
+"Number entered for a numeric aspect. Zero means the aspect was not measured."
+msgstr ""
+"Angka yang dimasukkan untuk aspek numerik. Nol berarti aspek tidak diukur."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Tindakan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah kesalahan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__message_needaction_counter
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr "Jumlah pesan yang memerlukan tindakan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__message_has_error_counter
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan dengan kesalahan pengiriman"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__message_unread_counter
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__message_unread_counter
+msgid "Number of unread messages"
+msgstr "Jumlah pesan yang belum dibaca"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields.selection,name:ssi_school_health_examination.selection__school_health_aspect__value_type__numeric
+msgid "Numeric"
+msgstr "Numerik"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+"Mitra (res.partner) yang terhubung dengan perusahaan dokumen\n"
+"\n"
+"* Otomatis mengikuti 'company_id.partner_id'.\n"
+"* Digunakan untuk pelaporan/pencetakan dokumen yang memerlukan mitra tingkat\n"
+"  perusahaan, bukan mitra pengguna penanggung jawab."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__policy_template_id
+msgid "Policy Template"
+msgstr "Templat Kebijakan"
+
+#. module: ssi_school_health_examination
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_ears_poor
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_eyes_poor
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_limbs_poor
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_mouth_poor
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_nose_poor
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_skin_poor
+#: model:school_health_aspect_value,name:ssi_school_health_examination.school_health_aspect_teeth_poor
+msgid "Poor"
+msgstr "Kurang"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__reject_ok
+msgid ""
+"Reject policy\n"
+"\n"
+"* If active user can see and execute 'Reject' button"
+msgstr ""
+"Kebijakan penolakan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Tolak'"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__rejected
+msgid "Rejected"
+msgstr "Ditolak"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__user_id
+msgid "Responsible"
+msgstr "Penanggung Jawab"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__activity_user_id
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__activity_user_id
+msgid "Responsible User"
+msgstr "Pengguna Penanggung Jawab"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__restart_approval_ok
+msgid ""
+"Restart approval policy\n"
+"\n"
+"* If active user can see and execute 'Restart Approval' button"
+msgstr ""
+"Kebijakan mulai ulang persetujuan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang Persetujuan'"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__restart_ok
+msgid ""
+"Restart policy\n"
+"\n"
+"* If active user can see and execute 'Restart' button"
+msgstr ""
+"Kebijakan mulai ulang\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang'"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__reviewer_id
+msgid "Reviewer"
+msgstr "Pemeriksa"
+
+#. module: ssi_school_health_examination
+#: model:ir.model,name:ssi_school_health_examination.model_school_health_aspect
+msgid "School Health Aspect"
+msgstr "Aspek Kesehatan Sekolah"
+
+#. module: ssi_school_health_examination
+#: model:ir.model,name:ssi_school_health_examination.model_school_health_aspect_value
+msgid "School Health Aspect Value"
+msgstr "Nilai Aspek Kesehatan Sekolah"
+
+#. module: ssi_school_health_examination
+#: model:ir.actions.act_window,name:ssi_school_health_examination.school_health_aspect_action
+msgid "School Health Aspects"
+msgstr "Aspek Kesehatan Sekolah"
+
+#. module: ssi_school_health_examination
+#: model:ir.module.category,name:ssi_school_health_examination.school_health_examination_data_ownership_module_category
+#: model:ir.module.category,name:ssi_school_health_examination.school_health_examination_workflow_module_category
+msgid "School Health Examination"
+msgstr "Pemeriksaan Kesehatan Sekolah"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__score_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_health_examination_view_form
+msgid "Scores"
+msgstr "Skor"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__sequence
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect_value__sequence
+msgid "Sequence"
+msgstr "Urutan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__applied
+msgid ""
+"Set when the document has been done and added its measurements to the history. A document that has been applied can never be deleted."
+msgstr ""
+"Terisi saat dokumen selesai dan pengukurannya telah ditambahkan ke riwayat. Dokumen yang telah diterapkan tidak dapat dihapus."
+
+#. module: ssi_school_health_examination
+#: model:school_health_aspect,name:ssi_school_health_examination.school_health_aspect_skin
+msgid "Skin"
+msgstr "Kulit"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__state
+msgid "State"
+msgstr "Status"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__activity_state
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: Tanggal jatuh tempo telah berlalu\n"
+"Hari ini: Tanggal aktivitas adalah hari ini\n"
+"Direncanakan: Aktivitas di masa depan."
+
+#. module: ssi_school_health_examination
+#: model:ir.model,name:ssi_school_health_examination.model_school_student
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__student_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_health_examination_view_search
+msgid "Student"
+msgstr "Siswa"
+
+#. module: ssi_school_health_examination
+#: model:ir.model,name:ssi_school_health_examination.model_school_health_examination
+msgid "Student Health Examination"
+msgstr "Pemeriksaan Kesehatan Siswa"
+
+#. module: ssi_school_health_examination
+#: model:ir.model,name:ssi_school_health_examination.model_school_health_examination_score
+msgid "Student Health Examination Score"
+msgstr "Skor Pemeriksaan Kesehatan Siswa"
+
+#. module: ssi_school_health_examination
+#: model:ir.actions.act_window,name:ssi_school_health_examination.school_health_examination_action
+#: model:ir.ui.menu,name:ssi_school_health_examination.school_health_examination_menu
+msgid "Student Health Examinations"
+msgstr "Pemeriksaan Kesehatan Siswa"
+
+#. module: ssi_school_health_examination
+#: model:school_health_aspect,name:ssi_school_health_examination.school_health_aspect_teeth
+msgid "Teeth"
+msgstr "Gigi"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__academic_term_id
+msgid "The academic term of the enrollment."
+msgstr "Periode akademik dari pendaftaran."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__academic_year_id
+msgid "The academic year of the enrollment."
+msgstr "Tahun ajaran dari pendaftaran."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__date
+msgid ""
+"The date the examination was carried out. It becomes the date of the measurement lines added when the document is done."
+msgstr ""
+"Tanggal pemeriksaan dilakukan. Tanggal ini menjadi tanggal baris pengukuran yang ditambahkan saat dokumen selesai."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__grade_class_id
+msgid "The grade class of the enrollment."
+msgstr "Kelas tingkat pada pendaftaran."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__grade_id
+msgid "The grade of the enrollment."
+msgstr "Tingkat pada pendaftaran."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_partner_body_measurement_mixin__health_examination_score_id
+#: model:ir.model.fields,help:ssi_school_health_examination.field_partner_head_circumference__health_examination_score_id
+#: model:ir.model.fields,help:ssi_school_health_examination.field_partner_height__health_examination_score_id
+#: model:ir.model.fields,help:ssi_school_health_examination.field_partner_weight__health_examination_score_id
+msgid ""
+"The health examination score that created this line. Empty for a line recorded before the examination existed."
+msgstr ""
+"Skor pemeriksaan kesehatan yang membuat baris ini. Kosong untuk baris yang tercatat sebelum pemeriksaan ada."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__homeroom_id
+msgid "The homeroom of the enrollment."
+msgstr "Rombel pada pendaftaran."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__enrollment_id
+msgid ""
+"The open enrollment of the student at the time the student was chosen. It does not follow later changes of the enrollment."
+msgstr ""
+"Pendaftaran terbuka siswa saat siswa dipilih. Tidak mengikuti perubahan pendaftaran berikutnya."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__student_id
+msgid "The student who is examined."
+msgstr "Siswa yang diperiksa."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__score_ids
+msgid "The value scored on each assessed aspect."
+msgstr "Nilai yang diberikan pada setiap aspek yang dinilai."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__name
+msgid ""
+"Transaction/document number\n"
+"\n"
+"* Unique indentifer of transaction\n"
+"* Leave '/' to automatically generate number\n"
+"* Change '/' into any number/identifier to manually assign number.\n"
+"  Manual number assignment can be done in 'Draft' state\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
+"* Transaction with number other than '/' can not be deleted."
+msgstr ""
+"Nomor transaksi/dokumen\n"
+"\n"
+"* Pengenal unik transaksi\n"
+"* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"  Penetapan nomor manual dapat dilakukan pada status 'Draft'\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Menetapkan Nomor Manual' yang dapat menetapkan nomor secara manual.\n"
+"* Transaksi dengan nomor selain '/' tidak dapat dihapus."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Jenis aktivitas pengecualian pada catatan."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__uom_label
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination_score__uom_label
+msgid "Unit Label"
+msgstr "Label Satuan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination_score__uom_label
+msgid "Unit of the number, for example cm or kg."
+msgstr "Satuan angka, misalnya cm atau kg."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__uom_label
+msgid "Unit shown next to a numeric value, for example cm or kg."
+msgstr ""
+"Satuan yang ditampilkan di samping nilai numerik, misalnya cm atau kg."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__message_unread
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__message_unread
+msgid "Unread Messages"
+msgstr "Pesan yang Belum Dibaca"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr "Penghitung Pesan yang Belum Dibaca"
+
+#. module: ssi_school_health_examination
+#: model:res.groups,name:ssi_school_health_examination.school_health_examination_user_group
+msgid "User"
+msgstr "Pengguna"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__user_id
+msgid ""
+"User that responsible for document\n"
+"\n"
+"* Create user can be different with responsible user\n"
+"* Automatically filled with user that initiate document creation.\n"
+"  Default responsible can be changed."
+msgstr ""
+"Pengguna yang bertanggung jawab atas dokumen\n"
+"\n"
+"* Pembuat dapat berbeda dengan penanggung jawab\n"
+"* Otomatis diisi dengan pengguna yang memulai pembuatan dokumen.\n"
+"  Penanggung jawab default dapat diubah."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__reviewer_id
+msgid ""
+"User that responsible to review document\n"
+"\n"
+"* Unless it configured to approve reviewer does not equal to approver"
+msgstr ""
+"Pengguna yang bertanggung jawab memeriksa dokumen\n"
+"\n"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__active_approver_user_ids
+msgid "Users that can approve/reject document"
+msgstr "Pengguna yang dapat menyetujui/menolak dokumen"
+
+#. module: ssi_school_health_examination
+#: model:res.groups,name:ssi_school_health_examination.school_health_examination_validator_group
+msgid "Validator"
+msgstr "Validator"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination_score__value_id
+msgid "Value"
+msgstr "Nilai"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__value_type
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination_score__value_type
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_health_aspect_view_search
+msgid "Value Type"
+msgstr "Jenis Nilai"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination_score__value_id
+msgid "Value picked for a choice aspect."
+msgstr "Nilai yang dipilih untuk aspek pilihan."
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__value_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_health_aspect_view_form
+msgid "Values"
+msgstr "Nilai"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__value_ids
+msgid "Values a choice aspect can be scored with."
+msgstr "Nilai yang dapat diberikan pada aspek pilihan."
+
+#. module: ssi_school_health_examination
+#: model:res.groups,name:ssi_school_health_examination.school_health_examination_viewer_group
+msgid "Viewer"
+msgstr "Penampil"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__website_message_ids
+#: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__website_message_ids
+msgid "Website Messages"
+msgstr "Pesan Situs Web"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__website_message_ids
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__website_message_ids
+msgid "Website communication history"
+msgstr "Riwayat komunikasi situs web"
+
+#. module: ssi_school_health_examination
+#: model:school_health_aspect,name:ssi_school_health_examination.school_health_aspect_weight
+msgid "Weight"
+msgstr "Berat Badan"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields.selection,name:ssi_school_health_examination.selection__school_health_aspect__body_measurement__weight
+msgid "Weight (kg)"
+msgstr "Berat Badan (kg)"
+
+#. module: ssi_school_health_examination
+#: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
+"Status alur kerja dokumen\n"
+"\n"
+"* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
+"* Status lain (mis. confirmed, done, cancel) ditambahkan oleh modul mixin\n"
+"  turunan (seperti mixin confirm/done/cancel) melalui 'selection_add'."
