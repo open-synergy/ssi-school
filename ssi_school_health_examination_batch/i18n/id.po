@@ -6,7 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: \"Claude (MCP Weblate)\" <claude-tutur@tutur.undagi.io>\n"
+"Last-Translator: \"Weblate Sync (skrip penyelaras)\" <weblate-"
+"sync@tutur.undagi.io>\n"
 "Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-school-14/"
 "ssi_school_health_examination_batch/id/>\n"
 "MIME-Version: 1.0\n"
@@ -27,6 +28,11 @@ msgid ""
 "Problem: The measurement of these students has changed: %s\n"
 "Solution: Cancel is refused; add a new examination to correct it\n"
 msgstr ""
+"\n"
+"Konteks: Batalkan batch pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Pengukuran siswa berikut telah berubah: %s\n"
+"Solusi: Pembatalan ditolak; tambahkan pemeriksaan baru untuk mengoreksinya\n"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
@@ -38,6 +44,11 @@ msgid ""
 "Problem: Field(s) %s are driven by the examination batch\n"
 "Solution: Use the examination batch instead of writing the field\n"
 msgstr ""
+"\n"
+"Konteks: Ubah pemeriksaan kesehatan\n"
+"ID Basis Data: tidak berlaku\n"
+"Masalah: Field %s diatur oleh batch pemeriksaan\n"
+"Solusi: Gunakan batch pemeriksaan, jangan mengisi field secara langsung\n"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
@@ -49,6 +60,11 @@ msgid ""
 "Problem: The homeroom cannot change once examinations exist\n"
 "Solution: Remove the examinations first, or create a new batch\n"
 msgstr ""
+"\n"
+"Konteks: Ubah batch pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Rombel tidak dapat diubah setelah ada pemeriksaan\n"
+"Solusi: Hapus pemeriksaannya terlebih dahulu, atau buat batch baru\n"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
@@ -60,6 +76,11 @@ msgid ""
 "Problem: Field(s) %s can only change while the batch is draft\n"
 "Solution: Restart the batch first, or create a new batch\n"
 msgstr ""
+"\n"
+"Konteks: Ubah batch pemeriksaan kesehatan\n"
+"ID Basis Data: tidak berlaku\n"
+"Masalah: Field %s hanya dapat diubah selama batch berstatus draf\n"
+"Solusi: Mulai ulang batch terlebih dahulu, atau buat batch baru\n"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
@@ -71,6 +92,11 @@ msgid ""
 "Problem: The state of a batch only changes through its workflow actions\n"
 "Solution: Use the Confirm, Approve, Reject, Cancel or Restart button\n"
 msgstr ""
+"\n"
+"Konteks: Ubah batch pemeriksaan kesehatan\n"
+"ID Basis Data: tidak berlaku\n"
+"Masalah: Status batch hanya berubah melalui tindakan alur kerjanya\n"
+"Solusi: Gunakan tombol Konfirmasi, Setujui, Tolak, Batal, atau Mulai Ulang\n"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
@@ -98,6 +124,11 @@ msgid ""
 "Problem: These students have no usable value: %s\n"
 "Solution: Fill in the values, or remove the students not examined\n"
 msgstr ""
+"\n"
+"Konteks: Konfirmasi batch pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Siswa berikut tidak memiliki nilai yang dapat dipakai: %s\n"
+"Solusi: Isi nilainya, atau hapus siswa yang tidak diperiksa\n"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
@@ -110,6 +141,12 @@ msgid ""
 "and the examination are drafts\n"
 "Solution: Cancel the examination instead\n"
 msgstr ""
+"\n"
+"Konteks: Hapus pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Pemeriksaan dalam batch hanya dapat dihapus selama batch\n"
+"dan pemeriksaannya berstatus draf\n"
+"Solusi: Batalkan pemeriksaannya sebagai gantinya\n"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
@@ -121,6 +158,11 @@ msgid ""
 "Problem: The batch still has examinations\n"
 "Solution: Delete its examinations first\n"
 msgstr ""
+"\n"
+"Konteks: Hapus batch pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Batch masih memiliki pemeriksaan\n"
+"Solusi: Hapus pemeriksaannya terlebih dahulu\n"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
@@ -132,6 +174,11 @@ msgid ""
 "Problem: The examination can only be finished by its finished batch\n"
 "Solution: Approve the batch instead\n"
 msgstr ""
+"\n"
+"Konteks: Selesaikan pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Pemeriksaan hanya dapat diselesaikan oleh batch yang sudah selesai\n"
+"Solusi: Setujui batch-nya sebagai gantinya\n"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
@@ -143,6 +190,12 @@ msgid ""
 "Problem: The batch can only be finished after all its approvals\n"
 "Solution: Confirm the batch and have it approved\n"
 msgstr ""
+"\n"
+"Konteks: Selesaikan batch pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Batch hanya dapat diselesaikan setelah semua persetujuannya "
+"selesai\n"
+"Solusi: Konfirmasi batch dan minta persetujuannya\n"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
@@ -154,6 +207,11 @@ msgid ""
 "Problem: These students could not be finished: %s\n"
 "Solution: Check the examinations of these students\n"
 msgstr ""
+"\n"
+"Konteks: Selesaikan batch pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Siswa berikut tidak dapat diselesaikan: %s\n"
+"Solusi: Periksa pemeriksaan siswa tersebut\n"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
@@ -165,6 +223,11 @@ msgid ""
 "Problem: Document is not allowed to generate examinations\n"
 "Solution: Check generate examinations policy prerequisite\n"
 msgstr ""
+"\n"
+"Konteks: Buat pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Dokumen tidak diizinkan membuat pemeriksaan\n"
+"Solusi: Periksa prasyarat kebijakan buat pemeriksaan\n"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
@@ -176,6 +239,11 @@ msgid ""
 "Problem: Examinations can only be generated in draft\n"
 "Solution: Restart the batch first\n"
 msgstr ""
+"\n"
+"Konteks: Buat pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Pemeriksaan hanya dapat dibuat dalam status draf\n"
+"Solusi: Mulai ulang batch terlebih dahulu\n"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
@@ -187,6 +255,12 @@ msgid ""
 "Problem: This examination belongs to batch '%s' and cannot be processed alone\n"
 "Solution: Process the batch instead, or cancel this examination alone\n"
 msgstr ""
+"\n"
+"Konteks: Tindakan pemeriksaan kesehatan '%s'\n"
+"ID Basis Data: %s\n"
+"Masalah: Pemeriksaan ini termasuk dalam batch '%s' dan tidak dapat diproses "
+"sendiri\n"
+"Solusi: Proses batch-nya, atau batalkan pemeriksaan ini saja\n"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
@@ -198,94 +272,99 @@ msgid ""
 "Problem: Student '%s' already has an examination in this batch\n"
 "Solution: Use the existing examination of the student\n"
 msgstr ""
+"\n"
+"Konteks: Atur batch pemeriksaan kesehatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Siswa '%s' sudah memiliki pemeriksaan dalam batch ini\n"
+"Solusi: Gunakan pemeriksaan siswa yang sudah ada\n"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__name
 msgid "# Document"
-msgstr ""
+msgstr "No. Dokumen"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__academic_term_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_search
 msgid "Academic Term"
-msgstr ""
+msgstr "Periode Akademik"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__academic_year_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_search
 msgid "Academic Year"
-msgstr ""
+msgstr "Tahun Ajaran"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_needaction
 msgid "Action Needed"
-msgstr ""
+msgstr "Perlu Tindakan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__active_approval_ids
 msgid "Active Approvals"
-msgstr ""
+msgstr "Persetujuan Aktif"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__active_approver_partner_ids
 msgid "Active Partners"
-msgstr ""
+msgstr "Mitra Aktif"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__active_approver_user_ids
 msgid "Active Users"
-msgstr ""
+msgstr "Pengguna Aktif"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_ids
 msgid "Activities"
-msgstr ""
+msgstr "Aktivitas"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Dekorasi Pengecualian Aktivitas"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_state
 msgid "Activity State"
-msgstr ""
+msgstr "Status Aktivitas"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_type_icon
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Ikon Jenis Aktivitas"
 
 #. module: ssi_school_health_examination_batch
 #: model:res.groups,name:ssi_school_health_examination_batch.school_health_examination_batch_all_group
 msgid "All"
-msgstr ""
+msgstr "Semua"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__allowed_policy_template_ids
 msgid "Allowed Policy Templates"
-msgstr ""
+msgstr "Templat Kebijakan yang Diizinkan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__approval_template_id
 msgid "Approval Configuration"
-msgstr ""
+msgstr "Konfigurasi Persetujuan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__approval_template_id
 msgid "Approval Template"
-msgstr ""
+msgstr "Templat Persetujuan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__approval_ids
 msgid "Approvals"
-msgstr ""
+msgstr "Persetujuan"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
 #, python-format
 msgid "Approve"
-msgstr ""
+msgstr "Setujui"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__approve_ok
@@ -294,66 +373,69 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Approve' button"
 msgstr ""
+"Kebijakan setujui\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Setujui'"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__approved
 msgid "Approved"
-msgstr ""
+msgstr "Disetujui"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_attachment_count
 msgid "Attachment Count"
-msgstr ""
+msgstr "Jumlah Lampiran"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__approve_ok
 msgid "Can Approve"
-msgstr ""
+msgstr "Dapat Menyetujui"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__cancel_ok
 msgid "Can Cancel"
-msgstr ""
+msgstr "Dapat Membatalkan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__confirm_ok
 msgid "Can Confirm"
-msgstr ""
+msgstr "Dapat Mengonfirmasi"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__done_ok
 msgid "Can Finished"
-msgstr ""
+msgstr "Dapat Diselesaikan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__generate_examinations_ok
 msgid "Can Generate Examinations"
-msgstr ""
+msgstr "Dapat Membuat Pemeriksaan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__manual_number_ok
 msgid "Can Input Manual Document Number"
-msgstr ""
+msgstr "Dapat Memasukkan Nomor Dokumen Manual"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__reject_ok
 msgid "Can Reject"
-msgstr ""
+msgstr "Dapat Menolak"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__restart_ok
 msgid "Can Restart"
-msgstr ""
+msgstr "Dapat Memulai Ulang"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__restart_approval_ok
 msgid "Can Restart Approval"
-msgstr ""
+msgstr "Dapat Memulai Ulang Persetujuan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__cancel_reason_id
 msgid "Cancel Reason"
-msgstr ""
+msgstr "Alasan Pembatalan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__cancel_ok
@@ -362,27 +444,30 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Cancel' button"
 msgstr ""
+"Kebijakan batal\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Batal'"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination__batch_cancelled
 msgid "Cancelled By Batch"
-msgstr ""
+msgstr "Dibatalkan oleh Batch"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__company_id
 #: model:res.groups,name:ssi_school_health_examination_batch.school_health_examination_batch_company_group
 msgid "Company"
-msgstr ""
+msgstr "Perusahaan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__company_partner_id
 msgid "Company Partner"
-msgstr ""
+msgstr "Mitra Perusahaan"
 
 #. module: ssi_school_health_examination_batch
 #: model:res.groups,name:ssi_school_health_examination_batch.school_health_examination_batch_company_child_group
 msgid "Company and All Child Companies"
-msgstr ""
+msgstr "Perusahaan dan Semua Anak Perusahaan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__company_id
@@ -392,12 +477,16 @@ msgid ""
 "* Automatically filled with user's company.\n"
 "  Default company can be changed"
 msgstr ""
+"Perusahaan pemilik dokumen\n"
+"\n"
+"* Otomatis diisi dengan perusahaan pengguna.\n"
+"  Perusahaan default dapat diubah"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
 #, python-format
 msgid "Confirm"
-msgstr ""
+msgstr "Konfirmasi"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__confirm_ok
@@ -406,27 +495,30 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Confirm' button"
 msgstr ""
+"Kebijakan konfirmasi\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Konfirmasi'"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Dibuat oleh"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Dibuat pada"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__date
 msgid "Date"
-msgstr ""
+msgstr "Tanggal"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination__display_name
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Nama Tampilan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__done_ok
@@ -435,49 +527,52 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Done' button"
 msgstr ""
+"Kebijakan selesai\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Selesai'"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination__batch_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_view_search
 msgid "Examination Batch"
-msgstr ""
+msgstr "Batch Pemeriksaan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__examination_count
 msgid "Examination Count"
-msgstr ""
+msgstr "Jumlah Pemeriksaan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__examination_ids
 #: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_form
 msgid "Examinations"
-msgstr ""
+msgstr "Pemeriksaan"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
 #, python-format
 msgid "Finish"
-msgstr ""
+msgstr "Selesaikan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_follower_ids
 msgid "Followers"
-msgstr ""
+msgstr "Pengikut"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_channel_ids
 msgid "Followers (Channels)"
-msgstr ""
+msgstr "Pengikut (Saluran)"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_partner_ids
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Pengikut (Mitra)"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Ikon Font Awesome, misalnya fa-tasks"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__note
@@ -485,6 +580,8 @@ msgid ""
 "Free-form note attached to the document, used for any additional remarks or "
 "information related to the transaction."
 msgstr ""
+"Catatan bebas yang dilampirkan pada dokumen, digunakan untuk keterangan atau "
+"informasi tambahan terkait transaksi."
 
 #. module: ssi_school_health_examination_batch
 #: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_form
@@ -498,92 +595,95 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Generate Examinations' button"
 msgstr ""
+"Kebijakan buat pemeriksaan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Buat Pemeriksaan'"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__grade_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_search
 msgid "Grade"
-msgstr ""
+msgstr "Tingkat"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__grade_class_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_search
 msgid "Grade Class"
-msgstr ""
+msgstr "Kelas Tingkat"
 
 #. module: ssi_school_health_examination_batch
 #: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_search
 msgid "Group By"
-msgstr ""
+msgstr "Kelompokkan Berdasarkan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__homeroom_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_search
 msgid "Homeroom"
-msgstr ""
+msgstr "Rombel"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination__id
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_exception_icon
 msgid "Icon"
-msgstr ""
+msgstr "Ikon"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_exception_icon
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Ikon untuk menandai aktivitas pengecualian."
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__message_needaction
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__message_unread
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__message_has_error
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Jika dicentang, beberapa pesan mengalami kesalahan pengiriman."
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination__in_batch
 msgid "In Batch"
-msgstr ""
+msgstr "Dalam Batch"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_is_follower
 msgid "Is Follower"
-msgstr ""
+msgstr "Adalah Pengikut"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination____last_update
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch____last_update
 msgid "Last Modified on"
-msgstr ""
+msgstr "Terakhir Diubah pada"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Terakhir Diperbarui oleh"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Terakhir Diperbarui pada"
 
 #. module: ssi_school_health_examination_batch
 #: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_form
 msgid "Load Aspects"
-msgstr ""
+msgstr "Muat Aspek"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_main_attachment_id
 msgid "Main Attachment"
-msgstr ""
+msgstr "Lampiran Utama"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__manual_number_ok
@@ -592,82 +692,85 @@ msgid ""
 "\n"
 "* If active user can edit document number"
 msgstr ""
+"Kebijakan penomoran manual\n"
+"\n"
+"* Jika aktif, pengguna dapat mengubah nomor dokumen"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_has_error
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Kesalahan Pengiriman Pesan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_ids
 msgid "Messages"
-msgstr ""
+msgstr "Pesan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__my_activity_date_deadline
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Batas Waktu Aktivitas Saya"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__need_validation
 msgid "Need Validation"
-msgstr ""
+msgstr "Perlu Validasi"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_date_deadline
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Batas Waktu Aktivitas Berikutnya"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_summary
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Ringkasan Aktivitas Berikutnya"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_type_id
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Jenis Aktivitas Berikutnya"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__next_approval_ids
 msgid "Next Approvals"
-msgstr ""
+msgstr "Persetujuan Berikutnya"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__note
 #: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_form
 msgid "Note"
-msgstr ""
+msgstr "Catatan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_needaction_counter
 msgid "Number of Actions"
-msgstr ""
+msgstr "Jumlah Tindakan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_has_error_counter
 msgid "Number of errors"
-msgstr ""
+msgstr "Jumlah galat"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__examination_count
 msgid "Number of examinations of the batch, whatever their state."
-msgstr ""
+msgstr "Jumlah pemeriksaan dalam batch, apa pun statusnya."
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__message_needaction_counter
 msgid "Number of messages which requires an action"
-msgstr ""
+msgstr "Jumlah pesan yang memerlukan tindakan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__message_has_error_counter
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Jumlah pesan dengan kesalahan pengiriman"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__message_unread_counter
 msgid "Number of unread messages"
-msgstr ""
+msgstr "Jumlah pesan yang belum dibaca"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__company_partner_id
@@ -678,17 +781,22 @@ msgid ""
 "* Used for reporting/printing documents that require the company-level\n"
 "  partner instead of the responsible user's partner."
 msgstr ""
+"Mitra (res.partner) yang tertaut ke perusahaan dokumen\n"
+"\n"
+"* Otomatis mengikuti 'company_id.partner_id'.\n"
+"* Digunakan untuk pelaporan/pencetakan dokumen yang memerlukan mitra\n"
+"  tingkat perusahaan, bukan mitra milik pengguna penanggung jawab."
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__policy_template_id
 msgid "Policy Template"
-msgstr ""
+msgstr "Templat Kebijakan"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
 #, python-format
 msgid "Reject"
-msgstr ""
+msgstr "Tolak"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__reject_ok
@@ -697,45 +805,48 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Reject' button"
 msgstr ""
+"Kebijakan tolak\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Tolak'"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__rejected
 msgid "Rejected"
-msgstr ""
+msgstr "Ditolak"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
 #, python-format
 msgid "Reload Approval"
-msgstr ""
+msgstr "Muat Ulang Persetujuan"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
 #, python-format
 msgid "Reset Document Number"
-msgstr ""
+msgstr "Atur Ulang Nomor Dokumen"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__user_id
 msgid "Responsible"
-msgstr ""
+msgstr "Penanggung Jawab"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_user_id
 msgid "Responsible User"
-msgstr ""
+msgstr "Pengguna Penanggung Jawab"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
 #, python-format
 msgid "Restart"
-msgstr ""
+msgstr "Mulai Ulang"
 
 #. module: ssi_school_health_examination_batch
 #: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
 #, python-format
 msgid "Restart Approval Process"
-msgstr ""
+msgstr "Mulai Ulang Proses Persetujuan"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__restart_approval_ok
@@ -744,6 +855,10 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Restart Approval' button"
 msgstr ""
+"Kebijakan mulai ulang persetujuan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang "
+"Persetujuan'"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__restart_ok
@@ -752,22 +867,25 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Restart' button"
 msgstr ""
+"Kebijakan mulai ulang\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang'"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__reviewer_id
 msgid "Reviewer"
-msgstr ""
+msgstr "Pemeriksa"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.module.category,name:ssi_school_health_examination_batch.school_health_examination_batch_data_ownership_module_category
 #: model:ir.module.category,name:ssi_school_health_examination_batch.school_health_examination_batch_workflow_module_category
 msgid "School Health Examination Batch"
-msgstr ""
+msgstr "Batch Pemeriksaan Kesehatan Sekolah"
 
 #. module: ssi_school_health_examination_batch
 #: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_form
 msgid "Scores"
-msgstr ""
+msgstr "Skor"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination__batch_cancelled
@@ -775,11 +893,14 @@ msgid ""
 "Set when the batch cancelled this examination, so that a restart of the "
 "batch revives it. An examination cancelled alone is not revived."
 msgstr ""
+"Terisi saat batch membatalkan pemeriksaan ini, sehingga memulai ulang batch "
+"akan mengaktifkannya kembali. Pemeriksaan yang dibatalkan sendiri tidak "
+"diaktifkan kembali."
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__state
 msgid "State"
-msgstr ""
+msgstr "Status"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_state
@@ -789,11 +910,15 @@ msgid ""
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: Batas waktu sudah lewat\n"
+"Hari Ini: Tanggal aktivitas hari ini\n"
+"Terjadwal: Aktivitas mendatang."
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model,name:ssi_school_health_examination_batch.model_school_health_examination
 msgid "Student Health Examination"
-msgstr ""
+msgstr "Pemeriksaan Kesehatan Siswa"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model,name:ssi_school_health_examination_batch.model_school_health_examination_batch
@@ -809,12 +934,12 @@ msgstr "Batch Pemeriksaan Kesehatan Siswa"
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__academic_term_id
 msgid "The academic term of the homeroom."
-msgstr ""
+msgstr "Periode akademik rombel."
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__academic_year_id
 msgid "The academic year of the homeroom."
-msgstr ""
+msgstr "Tahun ajaran rombel."
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination__batch_id
@@ -823,6 +948,8 @@ msgid ""
 " batch is driven from the batch; only the cancel stays available on the "
 "examination."
 msgstr ""
+"Batch yang membuat pemeriksaan ini. Alur kerja pemeriksaan dalam batch "
+"dijalankan dari batch; hanya pembatalan yang tetap tersedia pada pemeriksaan."
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__date
@@ -830,21 +957,23 @@ msgid ""
 "The date the examinations were carried out. It is copied to the draft "
 "examinations of the batch whenever it changes."
 msgstr ""
+"Tanggal pemeriksaan dilakukan. Tanggal ini disalin ke pemeriksaan draf dalam "
+"batch setiap kali berubah."
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__examination_ids
 msgid "The examinations of the students of the homeroom."
-msgstr ""
+msgstr "Pemeriksaan siswa dalam rombel."
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__grade_class_id
 msgid "The grade class of the homeroom."
-msgstr ""
+msgstr "Kelas tingkat rombel."
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__grade_id
 msgid "The grade of the homeroom."
-msgstr ""
+msgstr "Tingkat rombel."
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__homeroom_id
@@ -852,6 +981,8 @@ msgid ""
 "The homeroom whose students are examined. It cannot be changed once the "
 "batch has examinations."
 msgstr ""
+"Rombel yang siswanya diperiksa. Tidak dapat diubah setelah batch memiliki "
+"pemeriksaan."
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__name
@@ -865,6 +996,16 @@ msgid ""
 "  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
 "* Transaction with number other than '/' can not be deleted."
 msgstr ""
+"Nomor transaksi/dokumen\n"
+"\n"
+"* Pengenal unik transaksi\n"
+"* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara "
+"manual.\n"
+"  Penetapan nomor manual dapat dilakukan dalam status 'Draf'\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' "
+"yang dapat menetapkan nomor secara manual.\n"
+"* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination__in_batch
@@ -873,26 +1014,29 @@ msgid ""
 "of the examination, so that the form can lock fields without showing the "
 "batch itself."
 msgstr ""
+"Benar bila pemeriksaan termasuk dalam suatu batch. Dapat dibaca setiap "
+"pengguna pemeriksaan, sehingga formulir dapat mengunci field tanpa "
+"menampilkan batch-nya."
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_exception_decoration
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Jenis aktivitas pengecualian yang tercatat."
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_unread
 msgid "Unread Messages"
-msgstr ""
+msgstr "Pesan yang Belum Dibaca"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_unread_counter
 msgid "Unread Messages Counter"
-msgstr ""
+msgstr "Penghitung Pesan yang Belum Dibaca"
 
 #. module: ssi_school_health_examination_batch
 #: model:res.groups,name:ssi_school_health_examination_batch.school_health_examination_batch_user_group
 msgid "User"
-msgstr ""
+msgstr "Pengguna"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__user_id
@@ -903,6 +1047,11 @@ msgid ""
 "* Automatically filled with user that initiate document creation.\n"
 "  Default responsible can be changed."
 msgstr ""
+"Pengguna yang bertanggung jawab atas dokumen\n"
+"\n"
+"* Pengguna pembuat dapat berbeda dengan pengguna penanggung jawab\n"
+"* Otomatis diisi dengan pengguna yang memulai pembuatan dokumen.\n"
+"  Penanggung jawab bawaan dapat diubah."
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__reviewer_id
@@ -911,31 +1060,35 @@ msgid ""
 "\n"
 "* Unless it configured to approve reviewer does not equal to approver"
 msgstr ""
+"Pengguna yang bertanggung jawab memeriksa dokumen\n"
+"\n"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan "
+"penyetuju"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__active_approver_user_ids
 msgid "Users that can approve/reject document"
-msgstr ""
+msgstr "Pengguna yang dapat menyetujui/menolak dokumen"
 
 #. module: ssi_school_health_examination_batch
 #: model:res.groups,name:ssi_school_health_examination_batch.school_health_examination_batch_validator_group
 msgid "Validator"
-msgstr ""
+msgstr "Validator"
 
 #. module: ssi_school_health_examination_batch
 #: model:res.groups,name:ssi_school_health_examination_batch.school_health_examination_batch_viewer_group
 msgid "Viewer"
-msgstr ""
+msgstr "Penampil"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__website_message_ids
 msgid "Website Messages"
-msgstr ""
+msgstr "Pesan Situs Web"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__website_message_ids
 msgid "Website communication history"
-msgstr ""
+msgstr "Riwayat komunikasi situs web"
 
 #. module: ssi_school_health_examination_batch
 #: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__state
@@ -946,3 +1099,9 @@ msgid ""
 "* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
 "  modules (such as confirm/done/cancel mixins) via 'selection_add'."
 msgstr ""
+"Status alur kerja dokumen\n"
+"\n"
+"* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
+"* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul "
+"mixin\n"
+"  turunan (seperti mixin konfirmasi/selesai/batal) melalui 'selection_add'."
