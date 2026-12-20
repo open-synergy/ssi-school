@@ -2986,6 +2986,30 @@ scenarios:
         expect_error:
           type: "UserError"
           message_contains: "can only be set by the system"
+      - step: "The User cannot set applied through a context default"
+        action: "create"
+        model: "school_health_examination"
+        values:
+          date: "2026-06-01"
+          student_id: "REC: student_a.id"
+        as_user: "user_u"
+        context:
+          default_applied: true
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be set by the system"
+      - step: "The User cannot set the enrollment through a context default"
+        action: "create"
+        model: "school_health_examination"
+        values:
+          date: "2026-06-01"
+          student_id: "REC: student_a.id"
+        as_user: "user_u"
+        context:
+          default_enrollment_id: "REC: enrollment_b.id"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be set by the system"
       - step: "The document is untouched"
         action: "assert"
         target: "exam"

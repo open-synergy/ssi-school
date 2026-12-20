@@ -246,9 +246,18 @@ Solution: Select a student with an open enrollment
         :param list vals_list: values of the documents to create.
         :return: the created documents.
         :raises UserError: ``applied`` or ``enrollment_id`` is given by a
-            user that is not the superuser.
+            user that is not the superuser, in the values or through a
+            ``default_<field>`` key of the context.
         """
         self._check_protected_vals(vals_list)
+        if not self.env.su:
+            defaults = [
+                name
+                for name in PROTECTED_FIELDS
+                if "default_%s" % name in self.env.context
+            ]
+            if defaults:
+                self._raise_protected_error(defaults)
         return super().create(vals_list)
 
     def _check_protected_vals(self, vals_list):
