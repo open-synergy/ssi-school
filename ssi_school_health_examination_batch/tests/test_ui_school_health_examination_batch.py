@@ -93,9 +93,16 @@ class UiBatchFixtureMixin(object):
             }
         )
         homeroom.write({"name": "TOURHEB-%s" % suffix})
-        homeroom.action_confirm()
+        homeroom.with_user(cls.admin).action_confirm()
         homeroom.invalidate_cache()
-        homeroom.with_context(bypass_policy_check=True).action_approve_approval()
+        homeroom.with_user(cls.admin).action_approve_approval()
+        homeroom.invalidate_cache()
+        # A silent approve leaves the homeroom in confirm and empties the
+        # dropdown of the batch form: fail here, at the source.
+        if homeroom.state != "open":
+            raise AssertionError(
+                "Homeroom %s is %s, not open" % (homeroom.name, homeroom.state)
+            )
         return homeroom
 
     @classmethod
