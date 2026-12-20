@@ -276,10 +276,25 @@ scenarios:
           partner_id: "REC: contact_b.id"
           date: 2026-01-01
           value: 160.0
+      - step: "Teacher reads the own homeroom contact lists through the rule"
+        action: "assert"
+        target: "contact_a"
+        as_user: "user_teacher"
+        refresh: true
+        asserts:
+          height_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+          allergy_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
       - step: "Teacher reads the heights of the own homeroom student"
         action: "assert"
         target: "student_a"
         as_user: "user_teacher"
+        refresh: true
         asserts:
           height_ids:
             type: "o2m"
@@ -289,6 +304,7 @@ scenarios:
         action: "assert"
         target: "student_a"
         as_user: "user_teacher"
+        refresh: true
         asserts:
           allergy_ids:
             type: "o2m"
@@ -311,19 +327,33 @@ scenarios:
         as_user: "user_teacher"
         expect_count: 0
       - step: "Teacher cannot read the height line of the other homeroom student"
-        action: "assert"
+        action: "call"
         target: "height_b"
+        method: "read"
+        args:
+          - ["value"]
         as_user: "user_teacher"
         expect_error:
           type: "AccessError"
+      - step: "Teacher reads no list on the other homeroom contact"
+        action: "assert"
+        target: "contact_b"
+        as_user: "user_teacher"
+        refresh: true
         asserts:
-          value:
-            type: "value"
-            expected: 160.0
+          height_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
+          allergy_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
       - step: "Teacher sees an empty height list on the other homeroom student"
         action: "assert"
         target: "student_b"
         as_user: "user_teacher"
+        refresh: true
         asserts:
           height_ids:
             type: "o2m"
@@ -333,6 +363,7 @@ scenarios:
         action: "assert"
         target: "student_b"
         as_user: "user_teacher"
+        refresh: true
         asserts:
           allergy_ids:
             type: "o2m"
@@ -356,10 +387,21 @@ scenarios:
           type: "AccessError"
         values:
           severity: "severe"
+      - step: "Officer teacher reads the other homeroom contact allergies"
+        action: "assert"
+        target: "contact_a"
+        as_user: "user_officer"
+        refresh: true
+        asserts:
+          allergy_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
       - step: "Officer teacher reads the allergies of the other homeroom student"
         action: "assert"
         target: "student_a"
         as_user: "user_officer"
+        refresh: true
         asserts:
           allergy_ids:
             type: "o2m"
@@ -378,56 +420,51 @@ scenarios:
           severity:
             type: "value"
             expected: "severe"
-      - step: "User without health group cannot read the height summary"
-        action: "assert"
+      - step: "User without health group cannot read height"
+        action: "call"
         target: "student_a"
+        method: "read"
+        args:
+          - ["height"]
         as_user: "user_plain"
         expect_error:
           type: "AccessError"
-        asserts:
-          height:
-            type: "value"
-            expected: 0.0
-      - step: "User without health group cannot read the weight summary"
-        action: "assert"
+      - step: "User without health group cannot read weight"
+        action: "call"
         target: "student_a"
+        method: "read"
+        args:
+          - ["weight"]
         as_user: "user_plain"
         expect_error:
           type: "AccessError"
-        asserts:
-          weight:
-            type: "value"
-            expected: 0.0
-      - step: "User without health group cannot read the head_circumference summary"
-        action: "assert"
+      - step: "User without health group cannot read head_circumference"
+        action: "call"
         target: "student_a"
+        method: "read"
+        args:
+          - ["head_circumference"]
         as_user: "user_plain"
         expect_error:
           type: "AccessError"
-        asserts:
-          head_circumference:
-            type: "value"
-            expected: 0.0
       - step: "User without health group cannot read family_doctor_id"
-        action: "assert"
+        action: "call"
         target: "student_a"
+        method: "read"
+        args:
+          - ["family_doctor_id"]
         as_user: "user_plain"
         expect_error:
           type: "AccessError"
-        asserts:
-          family_doctor_id:
-            type: "value"
-            operator: "is_falsy"
       - step: "User without health group cannot read health_facility_id"
-        action: "assert"
+        action: "call"
         target: "student_a"
+        method: "read"
+        args:
+          - ["health_facility_id"]
         as_user: "user_plain"
         expect_error:
           type: "AccessError"
-        asserts:
-          health_facility_id:
-            type: "value"
-            operator: "is_falsy"
 
   - name: "Homeroom Teacher Health Group Definition"
     steps:
