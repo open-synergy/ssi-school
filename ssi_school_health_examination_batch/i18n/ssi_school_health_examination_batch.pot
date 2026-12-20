@@ -1,0 +1,939 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_school_health_examination_batch
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Cancel health examination batch\n"
+"Database ID: %s\n"
+"Problem: The measurement of these students has changed: %s\n"
+"Solution: Cancel is refused; add a new examination to correct it\n"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change health examination\n"
+"Database ID: not applicable\n"
+"Problem: Field(s) %s are driven by the examination batch\n"
+"Solution: Use the examination batch instead of writing the field\n"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change health examination batch\n"
+"Database ID: %s\n"
+"Problem: The homeroom cannot change once examinations exist\n"
+"Solution: Remove the examinations first, or create a new batch\n"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change health examination batch\n"
+"Database ID: not applicable\n"
+"Problem: Field(s) %s can only change while the batch is draft\n"
+"Solution: Restart the batch first, or create a new batch\n"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change health examination batch\n"
+"Database ID: not applicable\n"
+"Problem: The state of a batch only changes through its workflow actions\n"
+"Solution: Use the Confirm, Approve, Reject, Cancel or Restart button\n"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm health examination batch\n"
+"Database ID: %s\n"
+"Problem: The batch has no examination to confirm\n"
+"Solution: Generate the examinations first\n"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm health examination batch\n"
+"Database ID: %s\n"
+"Problem: These students have no usable value: %s\n"
+"Solution: Fill in the values, or remove the students not examined\n"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Delete health examination\n"
+"Database ID: %s\n"
+"Problem: An examination of a batch can only be deleted while the batch\n"
+"and the examination are drafts\n"
+"Solution: Cancel the examination instead\n"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Delete health examination batch\n"
+"Database ID: %s\n"
+"Problem: The batch still has examinations\n"
+"Solution: Delete its examinations first\n"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Finish health examination\n"
+"Database ID: %s\n"
+"Problem: The examination can only be finished by its finished batch\n"
+"Solution: Approve the batch instead\n"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Finish health examination batch\n"
+"Database ID: %s\n"
+"Problem: The batch can only be finished after all its approvals\n"
+"Solution: Confirm the batch and have it approved\n"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Finish health examination batch\n"
+"Database ID: %s\n"
+"Problem: These students could not be finished: %s\n"
+"Solution: Check the examinations of these students\n"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Generate health examinations\n"
+"Database ID: %s\n"
+"Problem: Document is not allowed to generate examinations\n"
+"Solution: Check generate examinations policy prerequisite\n"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Generate health examinations\n"
+"Database ID: %s\n"
+"Problem: Examinations can only be generated in draft\n"
+"Solution: Restart the batch first\n"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Health examination action '%s'\n"
+"Database ID: %s\n"
+"Problem: This examination belongs to batch '%s' and cannot be processed alone\n"
+"Solution: Process the batch instead, or cancel this examination alone\n"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set health examination batch\n"
+"Database ID: %s\n"
+"Problem: Student '%s' already has an examination in this batch\n"
+"Solution: Use the existing examination of the student\n"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__name
+msgid "# Document"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__academic_term_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_search
+msgid "Academic Term"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__academic_year_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_search
+msgid "Academic Year"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__active_approval_ids
+msgid "Active Approvals"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__active_approver_partner_ids
+msgid "Active Partners"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__active_approver_user_ids
+msgid "Active Users"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:res.groups,name:ssi_school_health_examination_batch.school_health_examination_batch_all_group
+msgid "All"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__allowed_policy_template_ids
+msgid "Allowed Policy Templates"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__approval_template_id
+msgid "Approval Configuration"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__approval_template_id
+msgid "Approval Template"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__approval_ids
+msgid "Approvals"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
+#, python-format
+msgid "Approve"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__approve_ok
+msgid ""
+"Approve policy\n"
+"\n"
+"* If active user can see and execute 'Approve' button"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__approved
+msgid "Approved"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__approve_ok
+msgid "Can Approve"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__cancel_ok
+msgid "Can Cancel"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__confirm_ok
+msgid "Can Confirm"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__done_ok
+msgid "Can Finished"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__generate_examinations_ok
+msgid "Can Generate Examinations"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__manual_number_ok
+msgid "Can Input Manual Document Number"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__reject_ok
+msgid "Can Reject"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__restart_ok
+msgid "Can Restart"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__restart_approval_ok
+msgid "Can Restart Approval"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__cancel_reason_id
+msgid "Cancel Reason"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__cancel_ok
+msgid ""
+"Cancel policy\n"
+"\n"
+"* If active user can see and execute 'Cancel' button"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination__batch_cancelled
+msgid "Cancelled By Batch"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__company_id
+#: model:res.groups,name:ssi_school_health_examination_batch.school_health_examination_batch_company_group
+msgid "Company"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__company_partner_id
+msgid "Company Partner"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:res.groups,name:ssi_school_health_examination_batch.school_health_examination_batch_company_child_group
+msgid "Company and All Child Companies"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__company_id
+msgid ""
+"Company that own the document\n"
+"\n"
+"* Automatically filled with user's company.\n"
+"  Default company can be changed"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
+#, python-format
+msgid "Confirm"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__confirm_ok
+msgid ""
+"Confirm policy\n"
+"\n"
+"* If active user can see and execute 'Confirm' button"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__date
+msgid "Date"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination__display_name
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__done_ok
+msgid ""
+"Done policy\n"
+"\n"
+"* If active user can see and execute 'Done' button"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination__batch_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_view_search
+msgid "Examination Batch"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__examination_count
+msgid "Examination Count"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__examination_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_form
+msgid "Examinations"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
+#, python-format
+msgid "Finish"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_channel_ids
+msgid "Followers (Channels)"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_form
+msgid "Generate Examinations"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__generate_examinations_ok
+msgid ""
+"Generate examinations policy\n"
+"\n"
+"* If active user can see and execute 'Generate Examinations' button"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__grade_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_search
+msgid "Grade"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__grade_class_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_search
+msgid "Grade Class"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__homeroom_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_search
+msgid "Homeroom"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination__id
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__message_needaction
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__message_unread
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination__in_batch
+msgid "In Batch"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination____last_update
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_form
+msgid "Load Aspects"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_main_attachment_id
+msgid "Main Attachment"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__manual_number_ok
+msgid ""
+"Manual number assignment policy\n"
+"\n"
+"* If active user can edit document number"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__need_validation
+msgid "Need Validation"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__next_approval_ids
+msgid "Next Approvals"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__note
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_form
+msgid "Note"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__examination_count
+msgid "Number of examinations of the batch, whatever their state."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__message_unread_counter
+msgid "Number of unread messages"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__policy_template_id
+msgid "Policy Template"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
+#, python-format
+msgid "Reject"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__reject_ok
+msgid ""
+"Reject policy\n"
+"\n"
+"* If active user can see and execute 'Reject' button"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__rejected
+msgid "Rejected"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
+#, python-format
+msgid "Reload Approval"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
+#, python-format
+msgid "Reset Document Number"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__user_id
+msgid "Responsible"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
+#, python-format
+msgid "Restart"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: code:addons/ssi_school_health_examination_batch/models/school_health_examination.py:0
+#, python-format
+msgid "Restart Approval Process"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__restart_approval_ok
+msgid ""
+"Restart approval policy\n"
+"\n"
+"* If active user can see and execute 'Restart Approval' button"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__restart_ok
+msgid ""
+"Restart policy\n"
+"\n"
+"* If active user can see and execute 'Restart' button"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__reviewer_id
+msgid "Reviewer"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.module.category,name:ssi_school_health_examination_batch.school_health_examination_batch_data_ownership_module_category
+#: model:ir.module.category,name:ssi_school_health_examination_batch.school_health_examination_batch_workflow_module_category
+msgid "School Health Examination Batch"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination_batch.school_health_examination_batch_view_form
+msgid "Scores"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination__batch_cancelled
+msgid ""
+"Set when the batch cancelled this examination, so that a restart of the "
+"batch revives it. An examination cancelled alone is not revived."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__state
+msgid "State"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model,name:ssi_school_health_examination_batch.model_school_health_examination
+msgid "Student Health Examination"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model,name:ssi_school_health_examination_batch.model_school_health_examination_batch
+msgid "Student Health Examination Batch"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.actions.act_window,name:ssi_school_health_examination_batch.school_health_examination_batch_action
+#: model:ir.ui.menu,name:ssi_school_health_examination_batch.school_health_examination_batch_menu
+msgid "Student Health Examination Batches"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__academic_term_id
+msgid "The academic term of the homeroom."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__academic_year_id
+msgid "The academic year of the homeroom."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination__batch_id
+msgid ""
+"The batch that created this examination. The workflow of an examination of a"
+" batch is driven from the batch; only the cancel stays available on the "
+"examination."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__date
+msgid ""
+"The date the examinations were carried out. It is copied to the draft "
+"examinations of the batch whenever it changes."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__examination_ids
+msgid "The examinations of the students of the homeroom."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__grade_class_id
+msgid "The grade class of the homeroom."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__grade_id
+msgid "The grade of the homeroom."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__homeroom_id
+msgid ""
+"The homeroom whose students are examined. It cannot be changed once the "
+"batch has examinations."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__name
+msgid ""
+"Transaction/document number\n"
+"\n"
+"* Unique indentifer of transaction\n"
+"* Leave '/' to automatically generate number\n"
+"* Change '/' into any number/identifier to manually assign number.\n"
+"  Manual number assignment can be done in 'Draft' state\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
+"* Transaction with number other than '/' can not be deleted."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination__in_batch
+msgid ""
+"True when the examination belongs to a batch. It is readable by every user "
+"of the examination, so that the form can lock fields without showing the "
+"batch itself."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_unread
+msgid "Unread Messages"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:res.groups,name:ssi_school_health_examination_batch.school_health_examination_batch_user_group
+msgid "User"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__user_id
+msgid ""
+"User that responsible for document\n"
+"\n"
+"* Create user can be different with responsible user\n"
+"* Automatically filled with user that initiate document creation.\n"
+"  Default responsible can be changed."
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__reviewer_id
+msgid ""
+"User that responsible to review document\n"
+"\n"
+"* Unless it configured to approve reviewer does not equal to approver"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__active_approver_user_ids
+msgid "Users that can approve/reject document"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:res.groups,name:ssi_school_health_examination_batch.school_health_examination_batch_validator_group
+msgid "Validator"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:res.groups,name:ssi_school_health_examination_batch.school_health_examination_batch_viewer_group
+msgid "Viewer"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,field_description:ssi_school_health_examination_batch.field_school_health_examination_batch__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: ssi_school_health_examination_batch
+#: model:ir.model.fields,help:ssi_school_health_examination_batch.field_school_health_examination_batch__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
