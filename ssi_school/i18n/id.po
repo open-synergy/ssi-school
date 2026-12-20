@@ -6,13 +6,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Last-Translator: \"Claude (MCP Weblate)\" <claude-tutur@tutur.undagi.io>\n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-school-14/"
+"ssi_school/id/>\n"
 "Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"PO-Revision-Date: 2026-12-20 10:43+0000\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/models/customer_invoice.py:0
@@ -1278,9 +1281,9 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Approve' button"
 msgstr ""
-"Kebijakan setujui\n"
+"Kebijakan persetujuan\n"
 "\n"
-"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Setujui'"
+"* Jika pengguna aktif dapat melihat dan menekan tombol 'Setujui'"
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__approved
@@ -1517,7 +1520,7 @@ msgstr "Dapat Membuat Pendaftaran"
 #: model:ir.model.fields,field_description:ssi_school.field_school_homeroom_teacher_change__manual_number_ok
 #: model:ir.model.fields,field_description:ssi_school.field_school_student_mutation__manual_number_ok
 msgid "Can Input Manual Document Number"
-msgstr "Dapat Memasukkan Nomor Dokumen Manual"
+msgstr "Dapat Mengisi Nomor Dokumen Manual"
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__reject_ok
@@ -1574,9 +1577,9 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Cancel' button"
 msgstr ""
-"Kebijakan batal\n"
+"Kebijakan pembatalan\n"
 "\n"
-"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Batal'"
+"* Jika pengguna aktif dapat melihat dan menekan tombol 'Batal'"
 
 #. module: ssi_school
 #: model:ir.model.fields.selection,name:ssi_school.selection__school_enrollment_fee_analysis__enrollment_state__cancel
@@ -1771,7 +1774,7 @@ msgstr ""
 "Perusahaan pemilik dokumen\n"
 "\n"
 "* Otomatis diisi dengan perusahaan pengguna.\n"
-"  Perusahaan default dapat diubah"
+"  Perusahaan bawaan dapat diubah"
 
 #. module: ssi_school
 #: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
@@ -1800,7 +1803,7 @@ msgid ""
 msgstr ""
 "Kebijakan konfirmasi\n"
 "\n"
-"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Konfirmasi'"
+"* Jika pengguna aktif dapat melihat dan menekan tombol 'Konfirmasi'"
 
 #. module: ssi_school
 #: model:ir.model,name:ssi_school.model_res_partner
@@ -2243,7 +2246,7 @@ msgid ""
 msgstr ""
 "Kebijakan selesai\n"
 "\n"
-"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Selesai'"
+"* Jika pengguna aktif dapat melihat dan menekan tombol 'Selesai'"
 
 #. module: ssi_school
 #: model:ir.model.fields.selection,name:ssi_school.selection__school_enrollment_fee_analysis__enrollment_state__draft
@@ -2668,7 +2671,7 @@ msgstr "Pengikut (Mitra)"
 #: model:ir.model.fields,help:ssi_school.field_school_student_mutation__activity_type_icon
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr "Ikon Font Awesome, misalnya fa-tasks"
+msgstr "Ikon Font Awesome mis. fa-tasks"
 
 #. module: ssi_school
 #: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_payment_term_view_form_embedded
@@ -3025,7 +3028,7 @@ msgstr "Ikon"
 #: model:ir.model.fields,help:ssi_school.field_school_student_mutation__activity_exception_icon
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__activity_exception_icon
 msgid "Icon to indicate an exception activity."
-msgstr "Ikon untuk menandai aktivitas pengecualian."
+msgstr "Ikon untuk menunjukkan aktivitas pengecualian."
 
 #. module: ssi_school
 #: model_terms:ir.ui.view,arch_db:ssi_school.school_student_view_form
@@ -3419,9 +3422,9 @@ msgid ""
 "\n"
 "* If active user can edit document number"
 msgstr ""
-"Kebijakan penomoran manual\n"
+"Kebijakan penetapan nomor manual\n"
 "\n"
-"* Jika aktif, pengguna dapat mengubah nomor dokumen"
+"* Jika pengguna aktif dapat mengubah nomor dokumen"
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__manually_control
@@ -3479,9 +3482,10 @@ msgid ""
 msgstr ""
 "Status data master\n"
 "\n"
-"* Data nonaktif tidak dapat dipilih saat membuat transaksi baru\n"
-"* Transaksi dengan data master nonaktif tetap dapat dilihat\n"
-"* Atur data master sebagai nonaktif jika data master tidak lagi diperlukan,\n"
+"* Data tidak aktif tidak dapat dipilih saat membuat transaksi baru\n"
+"* Transaksi dengan data master tidak aktif masih dapat dilihat\n"
+"* Setel data master menjadi tidak aktif jika data master tidak lagi "
+"diperlukan,\n"
 "tetapi data master sudah digunakan pada transaksi"
 
 #. module: ssi_school
@@ -3504,11 +3508,11 @@ msgid ""
 "  Sequence template mush be set to perform this action\n"
 "  Only master data with '/' code will be assign automatic code"
 msgstr ""
-"Pengenal unik data master.\n"
+"Pengidentifikasi unik data master.\n"
 "\n"
-"* Isi dengan '/' jika Anda tidak memerlukan pengenal unik\n"
+"* Isi dengan '/' jika Anda tidak memerlukan pengidentifikasi unik\n"
 "* Klik tombol 'Buat Kode' untuk menetapkan kode secara otomatis.\n"
-"  Templat urutan harus diatur untuk menjalankan tindakan ini\n"
+"  Templat penomoran harus disetel untuk melakukan tindakan ini\n"
 "  Hanya data master dengan kode '/' yang akan diberi kode otomatis"
 
 #. module: ssi_school
@@ -3882,7 +3886,7 @@ msgstr "Jumlah pendaftaran yang saat ini ditautkan ke batch Rombel ini."
 #: model:ir.model.fields,field_description:ssi_school.field_school_student_mutation__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_school.field_school_teacher__message_has_error_counter
 msgid "Number of errors"
-msgstr "Jumlah galat"
+msgstr "Jumlah kesalahan"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school__message_needaction_counter
@@ -4091,11 +4095,12 @@ msgid ""
 "* Used for reporting/printing documents that require the company-level\n"
 "  partner instead of the responsible user's partner."
 msgstr ""
-"Mitra (res.partner) yang tertaut ke perusahaan dokumen\n"
+"Mitra (res.partner) yang terhubung dengan perusahaan dokumen\n"
 "\n"
 "* Otomatis mengikuti 'company_id.partner_id'.\n"
-"* Digunakan untuk pelaporan/pencetakan dokumen yang memerlukan mitra\n"
-"  tingkat perusahaan, bukan mitra milik pengguna penanggung jawab."
+"* Digunakan untuk pelaporan/pencetakan dokumen yang memerlukan mitra "
+"tingkat\n"
+"  perusahaan, bukan mitra pengguna penanggung jawab."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_revenue_recognition_line__partner_id
@@ -4446,9 +4451,9 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Reject' button"
 msgstr ""
-"Kebijakan tolak\n"
+"Kebijakan penolakan\n"
 "\n"
-"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Tolak'"
+"* Jika pengguna aktif dapat melihat dan menekan tombol 'Tolak'"
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__rejected
@@ -4564,7 +4569,8 @@ msgid ""
 msgstr ""
 "Kebijakan mulai ulang persetujuan\n"
 "\n"
-"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang Persetujuan'"
+"* Jika pengguna aktif dapat melihat dan menekan tombol 'Mulai Ulang "
+"Persetujuan'"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__restart_ok
@@ -4578,7 +4584,7 @@ msgid ""
 msgstr ""
 "Kebijakan mulai ulang\n"
 "\n"
-"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang'"
+"* Jika pengguna aktif dapat melihat dan menekan tombol 'Mulai Ulang'"
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__revenue_recognition
@@ -5027,9 +5033,9 @@ msgid ""
 "Planned: Future activities."
 msgstr ""
 "Status berdasarkan aktivitas\n"
-"Terlambat: Batas waktu sudah lewat\n"
-"Hari Ini: Tanggal aktivitas hari ini\n"
-"Terjadwal: Aktivitas mendatang."
+"Terlambat: Tanggal jatuh tempo telah berlalu\n"
+"Hari ini: Tanggal aktivitas adalah hari ini\n"
+"Direncanakan: Aktivitas di masa depan."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__enrollment_state
@@ -5959,9 +5965,11 @@ msgstr ""
 "\n"
 "* Pengenal unik transaksi\n"
 "* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
-"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
-"  Penetapan nomor manual dapat dilakukan dalam status 'Draf'\n"
-"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' yang dapat menetapkan nomor secara manual.\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara "
+"manual.\n"
+"  Penetapan nomor manual dapat dilakukan pada status 'Draf'\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Menetapkan Nomor Manual' yang dapat "
+"menetapkan nomor secara manual.\n"
 "* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_school
@@ -6012,7 +6020,7 @@ msgstr "Jenis"
 #: model:ir.model.fields,help:ssi_school.field_school_student_mutation__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__activity_exception_decoration
 msgid "Type of the exception activity on record."
-msgstr "Jenis aktivitas pengecualian yang tercatat."
+msgstr "Jenis aktivitas pengecualian pada catatan."
 
 #. module: ssi_school
 #: model:ir.model.fields.selection,name:ssi_school.selection__school_enrollment_fee_analysis__term_state__uninvoiced
@@ -6342,8 +6350,8 @@ msgstr ""
 "Status alur kerja dokumen\n"
 "\n"
 "* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
-"* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul mixin\n"
-"  turunan (seperti mixin konfirmasi/selesai/batal) melalui 'selection_add'."
+"* Status lain (mis. confirmed, done, cancel) ditambahkan oleh modul mixin\n"
+"  turunan (seperti mixin confirm/done/cancel) melalui 'selection_add'."
 
 #. module: ssi_school
 #: model:school_grade_class,name:ssi_school.school_grade_class28
