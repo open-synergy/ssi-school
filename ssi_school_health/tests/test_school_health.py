@@ -62,6 +62,13 @@ class TestSchoolHealthAccess(YamlTransactionCase):
             "py_health_health",
             base_user + self.env.ref("ssi_school_health.school_student_health_group"),
         )
+        self.user_homeroom = self._create_user(
+            "py_health_homeroom",
+            base_user
+            + self.env.ref(
+                "ssi_school_health.school_student_health_homeroom_teacher_group"
+            ),
+        )
 
     def _create_user(self, login, groups):
         """Create an internal user that belongs to exactly ``groups``.
@@ -97,6 +104,10 @@ class TestSchoolHealthAccess(YamlTransactionCase):
         """Run the Student Health group access scenario."""
         self.run_yaml_scenario("test_data_school_health_access.yaml")
 
+    def test_homeroom_access(self):
+        """Run the Homeroom Teacher group access scenario."""
+        self.run_yaml_scenario("test_data_school_health_homeroom_access.yaml")
+
     def test_health_page_hidden_for_student_user(self):
         """Assert the Health page is invisible for a Student-only user.
 
@@ -123,6 +134,21 @@ class TestSchoolHealthAccess(YamlTransactionCase):
         self.assertNotIn('"invisible": true', pages[0].get("modifiers") or "")
         self.assertTrue(arch.xpath("//field[@name='allergy_ids']"))
         self.student.with_user(self.user_health).read(list(fields))
+
+    def test_health_page_for_homeroom_teacher_user(self):
+        """Assert the Health page shows histories but no summary groups.
+
+        Pure Python -- trigger P1 (L-01: the ``call`` action discards the
+        return value of ``fields_view_get``, so YAML cannot assert it).
+        """
+        arch, fields = self._get_form_arch(self.user_homeroom)
+        pages = arch.xpath("//page[@name='health']")
+        self.assertEqual(len(pages), 1)
+        self.assertNotIn('"invisible": true', pages[0].get("modifiers") or "")
+        self.assertTrue(arch.xpath("//field[@name='allergy_ids']"))
+        self.assertFalse(arch.xpath("//field[@name='height']"))
+        self.assertFalse(arch.xpath("//field[@name='family_doctor_id']"))
+        self.student.with_user(self.user_homeroom).read(list(fields))
 
     def test_contacts_menu_hidden_for_health_user(self):
         """Assert the Contacts menu stays hidden for a Student Health user.

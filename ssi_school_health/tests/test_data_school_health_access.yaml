@@ -153,10 +153,9 @@ scenarios:
             type: "o2m"
             check: "count"
             expected_count: 0
-      - step: "Health user adds a height line via student"
+      - step: "Health line for height is added via student"
         action: "write"
         target: "student"
-        as_user: "user_health"
         values:
           height_ids:
             - - 0

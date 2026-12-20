@@ -192,6 +192,11 @@ msgid "Student Health"
 msgstr "Kesehatan Siswa"
 
 #. module: ssi_school_health
+#: model:res.groups,name:ssi_school_health.school_student_health_homeroom_teacher_group
+msgid "Student Health - Homeroom Teacher"
+msgstr "Kesehatan Siswa - Wali Kelas"
+
+#. module: ssi_school_health
 #: model_terms:ir.ui.view,arch_db:ssi_school_health.school_student_view_form_health
 msgid "Weight"
 msgstr "Berat Badan"

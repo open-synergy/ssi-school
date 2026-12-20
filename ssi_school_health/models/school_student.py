@@ -20,6 +20,7 @@ class SchoolStudent(models.Model):
     height_ids = fields.One2many(
         string="Heights",
         related="contact_id.height_ids",
+        related_sudo=False,
         readonly=False,
         help="Height measurement history of the student, "
         "managed through the linked contact.",
@@ -27,6 +28,7 @@ class SchoolStudent(models.Model):
     weight_ids = fields.One2many(
         string="Weights",
         related="contact_id.weight_ids",
+        related_sudo=False,
         readonly=False,
         help="Weight measurement history of the student, "
         "managed through the linked contact.",
@@ -34,6 +36,7 @@ class SchoolStudent(models.Model):
     head_circumference_ids = fields.One2many(
         string="Head Circumferences",
         related="contact_id.head_circumference_ids",
+        related_sudo=False,
         readonly=False,
         help="Head circumference measurement history of the student, "
         "managed through the linked contact.",
@@ -41,6 +44,7 @@ class SchoolStudent(models.Model):
     allergy_ids = fields.One2many(
         string="Allergies",
         related="contact_id.allergy_ids",
+        related_sudo=False,
         readonly=False,
         help="Allergies recorded for the student, "
         "managed through the linked contact.",
@@ -48,6 +52,7 @@ class SchoolStudent(models.Model):
     disease_history_ids = fields.One2many(
         string="Disease History",
         related="contact_id.disease_history_ids",
+        related_sudo=False,
         readonly=False,
         help="Disease history recorded for the student, "
         "managed through the linked contact.",
@@ -55,6 +60,7 @@ class SchoolStudent(models.Model):
     medication_ids = fields.One2many(
         string="Medications",
         related="contact_id.medication_ids",
+        related_sudo=False,
         readonly=False,
         help="Medications recorded for the student, "
         "managed through the linked contact.",
@@ -62,6 +68,7 @@ class SchoolStudent(models.Model):
     health_provider_ids = fields.One2many(
         string="Health Providers",
         related="contact_id.health_provider_ids",
+        related_sudo=False,
         readonly=False,
         help="Health care providers recorded for the student, "
         "managed through the linked contact.",

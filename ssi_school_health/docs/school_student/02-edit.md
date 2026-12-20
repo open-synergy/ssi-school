@@ -5,8 +5,13 @@
 
 ## Additional Pre-Condition
 
-- **Access:** User is in group `Student Health`. Users who are only in group `Student`
-  can still edit a student but do not see the **Health** tab.
+- **Access:** User is in group `Student Health` or group
+  `Student Health - Homeroom Teacher`. Users who are only in group `Student` can still
+  edit a student but do not see the **Health** tab. The **Latest Measurements** and
+  **Health Provider Summary** groups, and every action that adds, changes, or removes a
+  history line, are limited to group `Student Health`; group
+  `Student Health - Homeroom Teacher` only reads the histories of students in the
+  homeroom the user teaches.
 
 ## Additional Fields
 
