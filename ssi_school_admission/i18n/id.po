@@ -15,7 +15,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "Language: id\n"
-"PO-Revision-Date: 2026-12-20 10:45+0000\n"
+"PO-Revision-Date: 2026-12-20 10:46+0000\n"
 "X-Generator: Weblate 2026.12.2\n"
 
 #. module: ssi_school_admission
@@ -2754,7 +2754,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__state
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_test__state
 msgid "State"
-msgstr "Provinsi"
+msgstr "Status"
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__activity_state
