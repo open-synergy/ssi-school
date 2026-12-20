@@ -7,11 +7,11 @@
 # Changes: the stored copies of ``height``, ``weight`` and
 #          ``head_circumference`` on ``school_student`` may hold values
 #          that were computed wrongly on the contact before the fix in
-#          ``ssi_partner_health`` 14.0.1.3.3. Updating a module does not
+#          ``ssi_partner_health`` 14.0.1.3.2. Updating a module does not
 #          recompute stored related fields whose columns already exist,
 #          so the copies are synchronised with the contact here.
 #
-# Prerequisite: ``ssi_partner_health`` with the fix (14.0.1.3.3 or
+# Prerequisite: ``ssi_partner_health`` with the fix (14.0.1.3.2 or
 #          later) must be installed before, or together with, this
 #          update. Otherwise the values copied here are the old ones.
 
@@ -29,6 +29,10 @@ def migrate(env, version):
     table. Only students with at least one differing value are
     written, every student is covered (archived ones too), and
     ``write_date`` is left untouched. Running it again changes nothing.
+
+    Prerequisite: ``ssi_partner_health`` 14.0.1.3.2 or later must be
+    installed before, or together with, this update. Otherwise the
+    values copied here are the old ones.
 
     :param env: the migration environment
     :param version: the version being migrated to (unused)
