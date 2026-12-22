@@ -14,6 +14,11 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_school_health
+#: model:ir.model.fields,help:ssi_school_health.field_school_student__blood_type
+msgid "ABO blood type of the student, synchronized from the contact."
+msgstr ""
+
+#. module: ssi_school_health
 #: model:ir.model.fields,field_description:ssi_school_health.field_res_partner__allergy_ids
 #: model:ir.model.fields,field_description:ssi_school_health.field_res_users__allergy_ids
 #: model:ir.model.fields,field_description:ssi_school_health.field_school_student__allergy_ids
@@ -31,6 +36,16 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_health.field_res_partner__allergy_ids
 #: model:ir.model.fields,help:ssi_school_health.field_res_users__allergy_ids
 msgid "Allergies recorded for this contact."
+msgstr ""
+
+#. module: ssi_school_health
+#: model:ir.model.fields,field_description:ssi_school_health.field_school_student__blood_type
+msgid "Blood Type (ABO)"
+msgstr ""
+
+#. module: ssi_school_health
+#: model:ir.model.fields,field_description:ssi_school_health.field_school_student__blood_type_rhesus
+msgid "Blood Type (Rh)"
 msgstr ""
 
 #. module: ssi_school_health
@@ -236,6 +251,11 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_health.field_res_partner__medication_ids
 #: model:ir.model.fields,help:ssi_school_health.field_res_users__medication_ids
 msgid "Medications recorded for this contact."
+msgstr ""
+
+#. module: ssi_school_health
+#: model:ir.model.fields,help:ssi_school_health.field_school_student__blood_type_rhesus
+msgid "Rhesus blood type of the student, synchronized from the contact."
 msgstr ""
 
 #. module: ssi_school_health
