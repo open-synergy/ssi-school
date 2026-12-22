@@ -7,14 +7,26 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
-"Language-Team: \n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-school-14/"
+"ssi_school_health/id/>\n"
+"Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Language: id\n"
 
 #. module: ssi_school_health
+#: model:ir.model.fields,help:ssi_school_health.field_school_student__blood_type
+#, fuzzy
+#| msgid ""
+#| "Allergies recorded for the student, managed through the linked contact."
+msgid "ABO blood type of the student, synchronized from the contact."
+msgstr ""
+"Alergi yang tercatat untuk siswa, dikelola melalui kontak yang tertaut."
+
+#. module: ssi_school_health
+#: model:ir.model.fields,field_description:ssi_school_health.field_res_partner__allergy_ids
+#: model:ir.model.fields,field_description:ssi_school_health.field_res_users__allergy_ids
 #: model:ir.model.fields,field_description:ssi_school_health.field_school_student__allergy_ids
 #: model_terms:ir.ui.view,arch_db:ssi_school_health.school_student_view_form_health
 msgid "Allergies"
@@ -23,9 +35,37 @@ msgstr "Alergi"
 #. module: ssi_school_health
 #: model:ir.model.fields,help:ssi_school_health.field_school_student__allergy_ids
 msgid "Allergies recorded for the student, managed through the linked contact."
-msgstr "Alergi yang tercatat untuk siswa, dikelola melalui kontak yang tertaut."
+msgstr ""
+"Alergi yang tercatat untuk siswa, dikelola melalui kontak yang tertaut."
 
 #. module: ssi_school_health
+#: model:ir.model.fields,help:ssi_school_health.field_res_partner__allergy_ids
+#: model:ir.model.fields,help:ssi_school_health.field_res_users__allergy_ids
+#, fuzzy
+#| msgid ""
+#| "Allergies recorded for the student, managed through the linked contact."
+msgid "Allergies recorded for this contact."
+msgstr ""
+"Alergi yang tercatat untuk siswa, dikelola melalui kontak yang tertaut."
+
+#. module: ssi_school_health
+#: model:ir.model.fields,field_description:ssi_school_health.field_school_student__blood_type
+msgid "Blood Type (ABO)"
+msgstr ""
+
+#. module: ssi_school_health
+#: model:ir.model.fields,field_description:ssi_school_health.field_school_student__blood_type_rhesus
+msgid "Blood Type (Rh)"
+msgstr ""
+
+#. module: ssi_school_health
+#: model:ir.model,name:ssi_school_health.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: ssi_school_health
+#: model:ir.model.fields,field_description:ssi_school_health.field_res_partner__disease_history_ids
+#: model:ir.model.fields,field_description:ssi_school_health.field_res_users__disease_history_ids
 #: model:ir.model.fields,field_description:ssi_school_health.field_school_student__disease_history_ids
 #: model_terms:ir.ui.view,arch_db:ssi_school_health.school_student_view_form_health
 msgid "Disease History"
@@ -35,9 +75,24 @@ msgstr "Riwayat Penyakit"
 #: model:ir.model.fields,help:ssi_school_health.field_school_student__disease_history_ids
 msgid ""
 "Disease history recorded for the student, managed through the linked contact."
-msgstr "Riwayat penyakit yang tercatat untuk siswa, dikelola melalui kontak yang tertaut."
+msgstr ""
+"Riwayat penyakit yang tercatat untuk siswa, dikelola melalui kontak yang "
+"tertaut."
 
 #. module: ssi_school_health
+#: model:ir.model.fields,help:ssi_school_health.field_res_partner__disease_history_ids
+#: model:ir.model.fields,help:ssi_school_health.field_res_users__disease_history_ids
+#, fuzzy
+#| msgid ""
+#| "Disease history recorded for the student, managed through the linked "
+#| "contact."
+msgid "Disease history recorded for this contact."
+msgstr ""
+"Riwayat penyakit yang tercatat untuk siswa, dikelola melalui kontak yang "
+"tertaut."
+
+#. module: ssi_school_health
+#: model:ir.model.fields,field_description:ssi_school_health.field_res_partner__display_name
 #: model:ir.model.fields,field_description:ssi_school_health.field_school_student__display_name
 msgid "Display Name"
 msgstr "Nama Tampilan"
@@ -52,7 +107,9 @@ msgstr "Dokter Keluarga"
 msgid ""
 "Family doctor of the student, taken from the contact. Read-only: change it "
 "by adding or reordering a health provider."
-msgstr "Dokter keluarga siswa, diambil dari kontak. Hanya baca: ubah dengan menambah atau mengurutkan ulang penyedia layanan kesehatan."
+msgstr ""
+"Dokter keluarga siswa, diambil dari kontak. Hanya baca: ubah dengan menambah "
+"atau mengurutkan ulang penyedia layanan kesehatan."
 
 #. module: ssi_school_health
 #: model_terms:ir.ui.view,arch_db:ssi_school_health.school_student_view_form_health
@@ -65,6 +122,8 @@ msgid "Head Circumference (cm)"
 msgstr "Lingkar Kepala (cm)"
 
 #. module: ssi_school_health
+#: model:ir.model.fields,field_description:ssi_school_health.field_res_partner__head_circumference_ids
+#: model:ir.model.fields,field_description:ssi_school_health.field_res_users__head_circumference_ids
 #: model:ir.model.fields,field_description:ssi_school_health.field_school_student__head_circumference_ids
 msgid "Head Circumferences"
 msgstr "Riwayat Lingkar Kepala"
@@ -74,7 +133,21 @@ msgstr "Riwayat Lingkar Kepala"
 msgid ""
 "Head circumference measurement history of the student, managed through the "
 "linked contact."
-msgstr "Riwayat pengukuran lingkar kepala siswa, dikelola melalui kontak yang tertaut."
+msgstr ""
+"Riwayat pengukuran lingkar kepala siswa, dikelola melalui kontak yang "
+"tertaut."
+
+#. module: ssi_school_health
+#: model:ir.model.fields,help:ssi_school_health.field_res_partner__head_circumference_ids
+#: model:ir.model.fields,help:ssi_school_health.field_res_users__head_circumference_ids
+#, fuzzy
+#| msgid ""
+#| "Head circumference measurement history of the student, managed through "
+#| "the linked contact."
+msgid "Head circumference measurement history of this contact."
+msgstr ""
+"Riwayat pengukuran lingkar kepala siswa, dikelola melalui kontak yang "
+"tertaut."
 
 #. module: ssi_school_health
 #: model_terms:ir.ui.view,arch_db:ssi_school_health.school_student_view_form_health
@@ -92,6 +165,8 @@ msgid "Health Provider Summary"
 msgstr "Ringkasan Penyedia Layanan Kesehatan"
 
 #. module: ssi_school_health
+#: model:ir.model.fields,field_description:ssi_school_health.field_res_partner__health_provider_ids
+#: model:ir.model.fields,field_description:ssi_school_health.field_res_users__health_provider_ids
 #: model:ir.model.fields,field_description:ssi_school_health.field_school_student__health_provider_ids
 #: model_terms:ir.ui.view,arch_db:ssi_school_health.school_student_view_form_health
 msgid "Health Providers"
@@ -102,14 +177,30 @@ msgstr "Penyedia Layanan Kesehatan"
 msgid ""
 "Health care providers recorded for the student, managed through the linked "
 "contact."
-msgstr "Penyedia layanan kesehatan yang tercatat untuk siswa, dikelola melalui kontak yang tertaut."
+msgstr ""
+"Penyedia layanan kesehatan yang tercatat untuk siswa, dikelola melalui "
+"kontak yang tertaut."
+
+#. module: ssi_school_health
+#: model:ir.model.fields,help:ssi_school_health.field_res_partner__health_provider_ids
+#: model:ir.model.fields,help:ssi_school_health.field_res_users__health_provider_ids
+#, fuzzy
+#| msgid ""
+#| "Health care providers recorded for the student, managed through the "
+#| "linked contact."
+msgid "Health care providers recorded for this contact."
+msgstr ""
+"Penyedia layanan kesehatan yang tercatat untuk siswa, dikelola melalui "
+"kontak yang tertaut."
 
 #. module: ssi_school_health
 #: model:ir.model.fields,help:ssi_school_health.field_school_student__health_facility_id
 msgid ""
 "Health facility of the student, taken from the contact. Read-only: change it "
 "by adding or reordering a health provider."
-msgstr "Fasilitas kesehatan siswa, diambil dari kontak. Hanya baca: ubah dengan menambah atau mengurutkan ulang penyedia layanan kesehatan."
+msgstr ""
+"Fasilitas kesehatan siswa, diambil dari kontak. Hanya baca: ubah dengan "
+"menambah atau mengurutkan ulang penyedia layanan kesehatan."
 
 #. module: ssi_school_health
 #: model_terms:ir.ui.view,arch_db:ssi_school_health.school_student_view_form_health
@@ -126,19 +217,35 @@ msgstr "Tinggi Badan (cm)"
 msgid ""
 "Height measurement history of the student, managed through the linked "
 "contact."
-msgstr "Riwayat pengukuran tinggi badan siswa, dikelola melalui kontak yang tertaut."
+msgstr ""
+"Riwayat pengukuran tinggi badan siswa, dikelola melalui kontak yang tertaut."
 
 #. module: ssi_school_health
+#: model:ir.model.fields,help:ssi_school_health.field_res_partner__height_ids
+#: model:ir.model.fields,help:ssi_school_health.field_res_users__height_ids
+#, fuzzy
+#| msgid ""
+#| "Height measurement history of the student, managed through the linked "
+#| "contact."
+msgid "Height measurement history of this contact."
+msgstr ""
+"Riwayat pengukuran tinggi badan siswa, dikelola melalui kontak yang tertaut."
+
+#. module: ssi_school_health
+#: model:ir.model.fields,field_description:ssi_school_health.field_res_partner__height_ids
+#: model:ir.model.fields,field_description:ssi_school_health.field_res_users__height_ids
 #: model:ir.model.fields,field_description:ssi_school_health.field_school_student__height_ids
 msgid "Heights"
 msgstr "Riwayat Tinggi Badan"
 
 #. module: ssi_school_health
+#: model:ir.model.fields,field_description:ssi_school_health.field_res_partner__id
 #: model:ir.model.fields,field_description:ssi_school_health.field_school_student__id
 msgid "ID"
 msgstr "ID"
 
 #. module: ssi_school_health
+#: model:ir.model.fields,field_description:ssi_school_health.field_res_partner____last_update
 #: model:ir.model.fields,field_description:ssi_school_health.field_school_student____last_update
 msgid "Last Modified on"
 msgstr "Terakhir Diubah pada"
@@ -153,23 +260,31 @@ msgstr "Pengukuran Terakhir"
 msgid ""
 "Latest recorded head circumference (cm) of the student, taken from the "
 "contact. Read-only: change it by adding a head circumference measurement."
-msgstr "Lingkar kepala (cm) terakhir yang tercatat untuk siswa, diambil dari kontak. Hanya baca: ubah dengan menambah pengukuran lingkar kepala."
+msgstr ""
+"Lingkar kepala (cm) terakhir yang tercatat untuk siswa, diambil dari kontak. "
+"Hanya baca: ubah dengan menambah pengukuran lingkar kepala."
 
 #. module: ssi_school_health
 #: model:ir.model.fields,help:ssi_school_health.field_school_student__height
 msgid ""
 "Latest recorded height (cm) of the student, taken from the contact. Read-"
 "only: change it by adding a height measurement."
-msgstr "Tinggi badan (cm) terakhir yang tercatat untuk siswa, diambil dari kontak. Hanya baca: ubah dengan menambah pengukuran tinggi badan."
+msgstr ""
+"Tinggi badan (cm) terakhir yang tercatat untuk siswa, diambil dari kontak. "
+"Hanya baca: ubah dengan menambah pengukuran tinggi badan."
 
 #. module: ssi_school_health
 #: model:ir.model.fields,help:ssi_school_health.field_school_student__weight
 msgid ""
 "Latest recorded weight (kg) of the student, taken from the contact. Read-"
 "only: change it by adding a weight measurement."
-msgstr "Berat badan (kg) terakhir yang tercatat untuk siswa, diambil dari kontak. Hanya baca: ubah dengan menambah pengukuran berat badan."
+msgstr ""
+"Berat badan (kg) terakhir yang tercatat untuk siswa, diambil dari kontak. "
+"Hanya baca: ubah dengan menambah pengukuran berat badan."
 
 #. module: ssi_school_health
+#: model:ir.model.fields,field_description:ssi_school_health.field_res_partner__medication_ids
+#: model:ir.model.fields,field_description:ssi_school_health.field_res_users__medication_ids
 #: model:ir.model.fields,field_description:ssi_school_health.field_school_student__medication_ids
 #: model_terms:ir.ui.view,arch_db:ssi_school_health.school_student_view_form_health
 msgid "Medications"
@@ -179,7 +294,27 @@ msgstr "Obat-obatan"
 #: model:ir.model.fields,help:ssi_school_health.field_school_student__medication_ids
 msgid ""
 "Medications recorded for the student, managed through the linked contact."
-msgstr "Obat-obatan yang tercatat untuk siswa, dikelola melalui kontak yang tertaut."
+msgstr ""
+"Obat-obatan yang tercatat untuk siswa, dikelola melalui kontak yang tertaut."
+
+#. module: ssi_school_health
+#: model:ir.model.fields,help:ssi_school_health.field_res_partner__medication_ids
+#: model:ir.model.fields,help:ssi_school_health.field_res_users__medication_ids
+#, fuzzy
+#| msgid ""
+#| "Medications recorded for the student, managed through the linked contact."
+msgid "Medications recorded for this contact."
+msgstr ""
+"Obat-obatan yang tercatat untuk siswa, dikelola melalui kontak yang tertaut."
+
+#. module: ssi_school_health
+#: model:ir.model.fields,help:ssi_school_health.field_school_student__blood_type_rhesus
+#, fuzzy
+#| msgid ""
+#| "Allergies recorded for the student, managed through the linked contact."
+msgid "Rhesus blood type of the student, synchronized from the contact."
+msgstr ""
+"Alergi yang tercatat untuk siswa, dikelola melalui kontak yang tertaut."
 
 #. module: ssi_school_health
 #: model:ir.model,name:ssi_school_health.model_school_student
@@ -197,6 +332,20 @@ msgid "Student Health - Homeroom Teacher"
 msgstr "Kesehatan Siswa - Wali Kelas"
 
 #. module: ssi_school_health
+#: model:ir.model.fields,field_description:ssi_school_health.field_res_partner__school_student_ids
+#: model:ir.model.fields,field_description:ssi_school_health.field_res_users__school_student_ids
+#, fuzzy
+#| msgid "Student"
+msgid "Students"
+msgstr "Siswa"
+
+#. module: ssi_school_health
+#: model:ir.model.fields,help:ssi_school_health.field_res_partner__school_student_ids
+#: model:ir.model.fields,help:ssi_school_health.field_res_users__school_student_ids
+msgid "Students whose personal data is held by this contact."
+msgstr ""
+
+#. module: ssi_school_health
 #: model_terms:ir.ui.view,arch_db:ssi_school_health.school_student_view_form_health
 msgid "Weight"
 msgstr "Berat Badan"
@@ -211,9 +360,23 @@ msgstr "Berat Badan (kg)"
 msgid ""
 "Weight measurement history of the student, managed through the linked "
 "contact."
-msgstr "Riwayat pengukuran berat badan siswa, dikelola melalui kontak yang tertaut."
+msgstr ""
+"Riwayat pengukuran berat badan siswa, dikelola melalui kontak yang tertaut."
 
 #. module: ssi_school_health
+#: model:ir.model.fields,help:ssi_school_health.field_res_partner__weight_ids
+#: model:ir.model.fields,help:ssi_school_health.field_res_users__weight_ids
+#, fuzzy
+#| msgid ""
+#| "Weight measurement history of the student, managed through the linked "
+#| "contact."
+msgid "Weight measurement history of this contact."
+msgstr ""
+"Riwayat pengukuran berat badan siswa, dikelola melalui kontak yang tertaut."
+
+#. module: ssi_school_health
+#: model:ir.model.fields,field_description:ssi_school_health.field_res_partner__weight_ids
+#: model:ir.model.fields,field_description:ssi_school_health.field_res_users__weight_ids
 #: model:ir.model.fields,field_description:ssi_school_health.field_school_student__weight_ids
 msgid "Weights"
 msgstr "Riwayat Berat Badan"
