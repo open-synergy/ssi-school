@@ -118,3 +118,12 @@ class SchoolStudent(models.Model):
         "Read-only: change it by adding or reordering a health "
         "provider.",
     )
+    # Blood type is health data as well: restrict the two related fields
+    # declared by ssi_school to the Student Health group. Only ``groups``
+    # is added, every other attribute is inherited.
+    blood_type = fields.Selection(
+        groups="ssi_school_health.school_student_health_group",
+    )
+    blood_type_rhesus = fields.Selection(
+        groups="ssi_school_health.school_student_health_group",
+    )

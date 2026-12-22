@@ -1,0 +1,273 @@
+scenarios:
+  - name: "Blood Type Is Restricted To The Student Health Group"
+    steps:
+      - step: "Create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "Grade Type School Health Blood Type"
+          code: "GTSHBT"
+          sequence: 10
+      - step: "Create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "2024/2025 School Health Blood Type"
+          code: "AYSHBT"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+      - step: "Create academic term open for enrollment"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Semester 1 School Health Blood Type"
+          code: "TMSHBT"
+          date_start: "2024-07-01"
+          date_end: "2024-12-31"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+      - step: "Create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School School Health Blood Type"
+          code: "SCHSHBT"
+          grade_type_id: "REC: grade_type.id"
+      - step: "Create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade School Health Blood Type"
+          code: "GRSHBT"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+      - step: "Create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class"
+        values:
+          name: "Class School Health Blood Type"
+          code: "CLSHBT"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          capacity: 30
+      - step: "Create Blood Type Health Officer"
+        action: "create"
+        model: "res.users"
+        save_as: "user_health"
+        values:
+          name: "Blood Type Health Officer"
+          login: "school_health_blood_officer"
+          password: "Sch00l-Health-Access-2026!"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school_health.school_student_health_group"
+      - step: "Create Blood Type Student Staff"
+        action: "create"
+        model: "res.users"
+        save_as: "user_student"
+        values:
+          name: "Blood Type Student Staff"
+          login: "school_health_blood_student"
+          password: "Sch00l-Health-Access-2026!"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: base.group_partner_manager"
+                - "REF: ssi_school.school_student_group"
+      - step: "Create Blood Type Homeroom Teacher"
+        action: "create"
+        model: "res.users"
+        save_as: "user_teacher"
+        values:
+          name: "Blood Type Homeroom Teacher"
+          login: "school_health_blood_teacher"
+          password: "Sch00l-Health-Access-2026!"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school_health.school_student_health_homeroom_teacher_group"
+      - step: "Create employee of the teacher user"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee_teacher"
+        values:
+          name: "Blood Type Homeroom Employee"
+          user_id: "REC: user_teacher.id"
+      - step: "Create teacher record of the teacher user"
+        action: "create"
+        model: "school_teacher"
+        save_as: "teacher"
+        values:
+          name: "Blood Type Homeroom Teacher Record"
+          code: "TCSHBT"
+          employee_id: "REC: employee_teacher.id"
+      - step: "Create homeroom led by the teacher user"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          capacity: 30
+          teacher_id: "REC: teacher.id"
+      - step: "Create contact of the student"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact"
+        values:
+          name: "Blood Type Student Contact"
+          blood_type: "B"
+          blood_type_rhesus: "negative"
+      - step: "Create student"
+        action: "create"
+        model: "school_student"
+        save_as: "student"
+        values:
+          name: "Blood Type Student"
+          code: "STSHBT"
+          contact_id: "REC: contact.id"
+          school_id: "REC: school.id"
+      - step: "Create enrollment of the student in the homeroom"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          homeroom_id: "REC: homeroom.id"
+          student_id: "REC: student.id"
+          currency_id: "REC: company.currency_id.id"
+      - step: "Open the enrollment so it becomes the active one"
+        action: "write"
+        target: "enrollment"
+        values:
+          state: "open"
+      - step: "Health officer writes the blood type"
+        action: "write"
+        target: "student"
+        as_user: "user_health"
+        values:
+          blood_type: "AB"
+          blood_type_rhesus: "positive"
+      - step: "Health officer reads the blood type"
+        action: "assert"
+        target: "student"
+        as_user: "user_health"
+        refresh: true
+        asserts:
+          blood_type:
+            type: "value"
+            expected: "AB"
+          blood_type_rhesus:
+            type: "value"
+            expected: "positive"
+      - step: "Assert the blood type is written through to the contact"
+        action: "assert"
+        target: "contact"
+        refresh: true
+        asserts:
+          blood_type:
+            type: "value"
+            expected: "AB"
+          blood_type_rhesus:
+            type: "value"
+            expected: "positive"
+      - step: "Student staff still reads the other student data"
+        action: "assert"
+        target: "student"
+        as_user: "user_student"
+        refresh: true
+        asserts:
+          name:
+            type: "value"
+            expected: "Blood Type Student"
+      - step: "Student staff cannot read blood_type"
+        action: "call"
+        target: "student"
+        method: "read"
+        args:
+          - ["blood_type"]
+        as_user: "user_student"
+        expect_error:
+          type: "AccessError"
+      - step: "Student staff cannot read blood_type_rhesus"
+        action: "call"
+        target: "student"
+        method: "read"
+        args:
+          - ["blood_type_rhesus"]
+        as_user: "user_student"
+        expect_error:
+          type: "AccessError"
+      - step: "Student staff cannot write blood_type"
+        action: "write"
+        target: "student"
+        as_user: "user_student"
+        expect_error:
+          type: "AccessError"
+        values:
+          blood_type: "A"
+      - step: "Student staff cannot write blood_type_rhesus"
+        action: "write"
+        target: "student"
+        as_user: "user_student"
+        expect_error:
+          type: "AccessError"
+        values:
+          blood_type_rhesus: "negative"
+      - step: "Homeroom teacher still reads the own student"
+        action: "assert"
+        target: "student"
+        as_user: "user_teacher"
+        refresh: true
+        asserts:
+          name:
+            type: "value"
+            expected: "Blood Type Student"
+      - step: "Homeroom teacher cannot read blood_type"
+        action: "call"
+        target: "student"
+        method: "read"
+        args:
+          - ["blood_type"]
+        as_user: "user_teacher"
+        expect_error:
+          type: "AccessError"
+      - step: "Homeroom teacher cannot read blood_type_rhesus"
+        action: "call"
+        target: "student"
+        method: "read"
+        args:
+          - ["blood_type_rhesus"]
+        as_user: "user_teacher"
+        expect_error:
+          type: "AccessError"
+      - step: "Assert the blood type is unchanged after the refused writes"
+        action: "assert"
+        target: "contact"
+        refresh: true
+        asserts:
+          blood_type:
+            type: "value"
+            expected: "AB"
+          blood_type_rhesus:
+            type: "value"
+            expected: "positive"

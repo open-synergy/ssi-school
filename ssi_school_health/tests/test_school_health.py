@@ -108,6 +108,10 @@ class TestSchoolHealthAccess(YamlTransactionCase):
         """Run the Homeroom Teacher group access scenario."""
         self.run_yaml_scenario("test_data_school_health_homeroom_access.yaml")
 
+    def test_blood_type_access(self):
+        """Run the blood type access scenario."""
+        self.run_yaml_scenario("test_data_school_health_blood_type_access.yaml")
+
     def test_health_page_hidden_for_student_user(self):
         """Assert the Health page is invisible for a Student-only user.
 
@@ -119,6 +123,8 @@ class TestSchoolHealthAccess(YamlTransactionCase):
         self.assertEqual(len(pages), 1)
         self.assertIn('"invisible": true', pages[0].get("modifiers"))
         self.assertFalse(arch.xpath("//field[@name='allergy_ids']"))
+        self.assertFalse(arch.xpath("//field[@name='blood_type']"))
+        self.assertFalse(arch.xpath("//field[@name='blood_type_rhesus']"))
         # Reading every field of the arch must not raise AccessError.
         self.student.with_user(self.user_student).read(list(fields))
 
@@ -133,6 +139,8 @@ class TestSchoolHealthAccess(YamlTransactionCase):
         self.assertEqual(len(pages), 1)
         self.assertNotIn('"invisible": true', pages[0].get("modifiers") or "")
         self.assertTrue(arch.xpath("//field[@name='allergy_ids']"))
+        self.assertTrue(arch.xpath("//field[@name='blood_type']"))
+        self.assertTrue(arch.xpath("//field[@name='blood_type_rhesus']"))
         self.student.with_user(self.user_health).read(list(fields))
 
     def test_health_page_for_homeroom_teacher_user(self):
@@ -148,6 +156,8 @@ class TestSchoolHealthAccess(YamlTransactionCase):
         self.assertTrue(arch.xpath("//field[@name='allergy_ids']"))
         self.assertFalse(arch.xpath("//field[@name='height']"))
         self.assertFalse(arch.xpath("//field[@name='family_doctor_id']"))
+        self.assertFalse(arch.xpath("//field[@name='blood_type']"))
+        self.assertFalse(arch.xpath("//field[@name='blood_type_rhesus']"))
         self.student.with_user(self.user_homeroom).read(list(fields))
 
     def test_contacts_menu_hidden_for_health_user(self):
