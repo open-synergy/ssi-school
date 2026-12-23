@@ -13,6 +13,8 @@ class TestUiSchoolStudentHealthExamination(HttpSavepointCase):
     def setUpClass(cls):
         """Create the student opened by the edit tour.
 
+        The student has an open enrollment and one draft health examination
+        with one score and a note, which the tour opens from the Health tab.
         ``base.user_admin`` belongs to the ``Student Health`` group, so the
         Health tab is visible without an extra grant.
         """
@@ -34,6 +36,78 @@ class TestUiSchoolStudentHealthExamination(HttpSavepointCase):
                 "code": "/",
                 "contact_id": contact.id,
                 "school_id": school.id,
+            }
+        )
+        grade = cls.env["school_grade"].create(
+            {
+                "name": "TOUR SE Grade",
+                "code": "TOURSEGR",
+                "sequence": 10,
+                "type_id": grade_type.id,
+            }
+        )
+        grade_class = cls.env["school_grade_class"].create(
+            {
+                "name": "TOUR SE Class",
+                "code": "TOURSECL",
+                "school_id": school.id,
+                "grade_id": grade.id,
+                "capacity": 30,
+            }
+        )
+        year = cls.env["school_academic_year"].create(
+            {
+                "name": "TOUR SE Year",
+                "code": "TOURSEAY",
+                "date_start": "2026-01-01",
+                "date_end": "2026-12-31",
+            }
+        )
+        term = cls.env["school_academic_term"].create(
+            {
+                "name": "TOUR SE Term",
+                "code": "TOURSETM",
+                "date_start": "2026-01-01",
+                "date_end": "2026-06-30",
+                "year_id": year.id,
+                "enrollment_state": "open",
+            }
+        )
+        enrollment = cls.env["school_enrollment"].create(
+            {
+                "date": "2026-01-01",
+                "academic_year_id": year.id,
+                "academic_term_id": term.id,
+                "school_id": school.id,
+                "grade_id": grade.id,
+                "grade_class_id": grade_class.id,
+                "student_id": cls.student.id,
+                "currency_id": cls.env.company.currency_id.id,
+            }
+        )
+        enrollment.write({"state": "open"})
+        cls.env["school_health_examination"].create(
+            {
+                "date": "2026-02-01",
+                "student_id": cls.student.id,
+                "user_id": cls.env.ref("base.user_admin").id,
+                "note": "TOUR SE Examination Note",
+                "score_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "aspect_id": cls.env.ref(
+                                "ssi_school_health_examination."
+                                "school_health_aspect_teeth"
+                            ).id,
+                            "value_id": cls.env.ref(
+                                "ssi_school_health_examination."
+                                "school_health_aspect_teeth_good"
+                            ).id,
+                        },
+                    )
+                ],
             }
         )
 

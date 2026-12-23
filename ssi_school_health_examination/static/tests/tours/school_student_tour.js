@@ -109,6 +109,49 @@ odoo.define("ssi_school_health_examination.school_student_tour", function (requi
                         // Assertion only.
                     },
                 },
+                // Modified Flow -- open a Health Examinations line. While the
+                // dialog is open, triggers are searched inside it.
+                {
+                    content: "Open the health examination",
+                    trigger:
+                        ".o_field_widget[name='health_examination_ids'] " +
+                        ".o_data_row .o_data_cell:first",
+                },
+                {
+                    content: "Scores are displayed read-only",
+                    trigger:
+                        ".o_field_widget[name='score_ids']:not(:has(.o_field_x2many_list_row_add)) .o_data_row",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                {
+                    content: "Note is displayed",
+                    trigger:
+                        ".o_field_widget[name='note']:contains(TOUR SE Examination Note)",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                {
+                    content: "Dialog is read-only, without a Save button",
+                    trigger: ".modal-footer:not(:has(.btn-primary))",
+                    extra_trigger: ".o_form_view.o_form_readonly",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                {
+                    content: "Close the dialog",
+                    trigger: ".modal-footer .o_form_button_cancel",
+                },
+                {
+                    content: "Student form is displayed again",
+                    trigger: ".o_form_view.o_form_editable",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
             ]
         )
     );
