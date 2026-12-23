@@ -870,6 +870,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__note
 #: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__note
 #: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_health_examination_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_student_view_form_health_examination
 msgid "Note"
 msgstr ""
 
@@ -1014,6 +1015,7 @@ msgstr ""
 #. module: ssi_school_health_examination
 #: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__score_ids
 #: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_health_examination_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_student_view_form_health_examination
 msgid "Scores"
 msgstr ""
 
