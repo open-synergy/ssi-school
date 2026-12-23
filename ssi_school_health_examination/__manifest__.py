@@ -4,7 +4,7 @@
 
 {
     "name": "School Health Examination",
-    "version": "14.0.1.0.2",
+    "version": "14.0.1.0.3",
     "website": "https://simetri-sinergi.id",
     "author": "OpenSynergy Indonesia, PT. Simetri Sinergi Indonesia",
     "license": "AGPL-3",
