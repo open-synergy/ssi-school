@@ -7,12 +7,13 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
-"Language-Team: \n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-school-14/"
+"ssi_school_health_examination/id/>\n"
+"Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Language: id\n"
 
 #. module: ssi_school_health_examination
 #: code:addons/ssi_school_health_examination/models/school_health_examination.py:0
@@ -143,7 +144,8 @@ msgstr ""
 "\n"
 "Konteks: Selesaikan pemeriksaan kesehatan\n"
 "ID Basis Data: %s\n"
-"Masalah: Dokumen hanya dapat diselesaikan setelah semua persetujuannya selesai\n"
+"Masalah: Dokumen hanya dapat diselesaikan setelah semua persetujuannya "
+"selesai\n"
 "Solusi: Konfirmasi dokumen dan minta persetujuannya\n"
 
 #. module: ssi_school_health_examination
@@ -749,9 +751,11 @@ msgstr "Pemeriksaan Kesehatan"
 #. module: ssi_school_health_examination
 #: model:ir.model.fields,help:ssi_school_health_examination.field_school_student__health_examination_ids
 msgid ""
-"Health examinations of the student. Read-only: examinations are created from the Student Health Examinations menu."
+"Health examinations of the student. Read-only: examinations are created from "
+"the Student Health Examinations menu."
 msgstr ""
-"Pemeriksaan kesehatan siswa. Hanya baca: pemeriksaan dibuat dari menu Pemeriksaan Kesehatan Siswa."
+"Pemeriksaan kesehatan siswa. Hanya baca: pemeriksaan dibuat dari menu "
+"Pemeriksaan Kesehatan Siswa."
 
 #. module: ssi_school_health_examination
 #: model:school_health_aspect,name:ssi_school_health_examination.school_health_aspect_height
@@ -772,9 +776,11 @@ msgstr "Rombel"
 #. module: ssi_school_health_examination
 #: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__value_type
 msgid ""
-"How the aspect is scored. Choice: pick one of the values listed on the aspect. Numeric: enter a number."
+"How the aspect is scored. Choice: pick one of the values listed on the "
+"aspect. Numeric: enter a number."
 msgstr ""
-"Cara aspek diberi skor. Pilihan: pilih salah satu nilai yang terdaftar pada aspek. Numerik: masukkan angka."
+"Cara aspek diberi skor. Pilihan: pilih salah satu nilai yang terdaftar pada "
+"aspek. Numerik: masukkan angka."
 
 #. module: ssi_school_health_examination
 #: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination_score__value_type
@@ -895,7 +901,8 @@ msgstr ""
 "\n"
 "* Data tidak aktif tidak dapat dipilih saat membuat transaksi baru\n"
 "* Transaksi dengan data master tidak aktif masih dapat dilihat\n"
-"* Setel data master menjadi tidak aktif jika data master tidak lagi diperlukan,\n"
+"* Setel data master menjadi tidak aktif jika data master tidak lagi "
+"diperlukan,\n"
 "tetapi data master sudah digunakan pada transaksi"
 
 #. module: ssi_school_health_examination
@@ -918,9 +925,13 @@ msgstr ""
 #. module: ssi_school_health_examination
 #: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__body_measurement
 msgid ""
-"Measurement history that receives the number scored on this aspect when the examination is done. Only for numeric aspects, and at most one active aspect per measurement."
+"Measurement history that receives the number scored on this aspect when the "
+"examination is done. Only for numeric aspects, and at most one active aspect "
+"per measurement."
 msgstr ""
-"Riwayat pengukuran yang menerima angka skor aspek ini saat pemeriksaan selesai. Hanya untuk aspek numerik, dan paling banyak satu aspek aktif per pengukuran."
+"Riwayat pengukuran yang menerima angka skor aspek ini saat pemeriksaan "
+"selesai. Hanya untuk aspek numerik, dan paling banyak satu aspek aktif per "
+"pengukuran."
 
 #. module: ssi_school_health_examination
 #: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination_score__body_measurement
@@ -994,6 +1005,7 @@ msgstr "Hidung"
 #: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__note
 #: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__note
 #: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_health_examination_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_student_view_form_health_examination
 msgid "Note"
 msgstr "Catatan"
 
@@ -1056,7 +1068,8 @@ msgstr ""
 "Mitra (res.partner) yang terhubung dengan perusahaan dokumen\n"
 "\n"
 "* Otomatis mengikuti 'company_id.partner_id'.\n"
-"* Digunakan untuk pelaporan/pencetakan dokumen yang memerlukan mitra tingkat\n"
+"* Digunakan untuk pelaporan/pencetakan dokumen yang memerlukan mitra "
+"tingkat\n"
 "  perusahaan, bukan mitra pengguna penanggung jawab."
 
 #. module: ssi_school_health_examination
@@ -1111,7 +1124,8 @@ msgid ""
 msgstr ""
 "Kebijakan mulai ulang persetujuan\n"
 "\n"
-"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang Persetujuan'"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang "
+"Persetujuan'"
 
 #. module: ssi_school_health_examination
 #: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__restart_ok
@@ -1153,6 +1167,7 @@ msgstr "Pemeriksaan Kesehatan Sekolah"
 #. module: ssi_school_health_examination
 #: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_examination__score_ids
 #: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_health_examination_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_school_health_examination.school_student_view_form_health_examination
 msgid "Scores"
 msgstr "Skor"
 
@@ -1165,9 +1180,11 @@ msgstr "Urutan"
 #. module: ssi_school_health_examination
 #: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__applied
 msgid ""
-"Set when the document has been done and added its measurements to the history. A document that has been applied can never be deleted."
+"Set when the document has been done and added its measurements to the "
+"history. A document that has been applied can never be deleted."
 msgstr ""
-"Terisi saat dokumen selesai dan pengukurannya telah ditambahkan ke riwayat. Dokumen yang telah diterapkan tidak dapat dihapus."
+"Terisi saat dokumen selesai dan pengukurannya telah ditambahkan ke riwayat. "
+"Dokumen yang telah diterapkan tidak dapat dihapus."
 
 #. module: ssi_school_health_examination
 #: model:school_health_aspect,name:ssi_school_health_examination.school_health_aspect_skin
@@ -1234,9 +1251,11 @@ msgstr "Tahun ajaran dari pendaftaran."
 #. module: ssi_school_health_examination
 #: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__date
 msgid ""
-"The date the examination was carried out. It becomes the date of the measurement lines added when the document is done."
+"The date the examination was carried out. It becomes the date of the "
+"measurement lines added when the document is done."
 msgstr ""
-"Tanggal pemeriksaan dilakukan. Tanggal ini menjadi tanggal baris pengukuran yang ditambahkan saat dokumen selesai."
+"Tanggal pemeriksaan dilakukan. Tanggal ini menjadi tanggal baris pengukuran "
+"yang ditambahkan saat dokumen selesai."
 
 #. module: ssi_school_health_examination
 #: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__grade_class_id
@@ -1254,9 +1273,11 @@ msgstr "Tingkat pada pendaftaran."
 #: model:ir.model.fields,help:ssi_school_health_examination.field_partner_height__health_examination_score_id
 #: model:ir.model.fields,help:ssi_school_health_examination.field_partner_weight__health_examination_score_id
 msgid ""
-"The health examination score that created this line. Empty for a line recorded before the examination existed."
+"The health examination score that created this line. Empty for a line "
+"recorded before the examination existed."
 msgstr ""
-"Skor pemeriksaan kesehatan yang membuat baris ini. Kosong untuk baris yang tercatat sebelum pemeriksaan ada."
+"Skor pemeriksaan kesehatan yang membuat baris ini. Kosong untuk baris yang "
+"tercatat sebelum pemeriksaan ada."
 
 #. module: ssi_school_health_examination
 #: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__homeroom_id
@@ -1266,9 +1287,11 @@ msgstr "Rombel pada pendaftaran."
 #. module: ssi_school_health_examination
 #: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__enrollment_id
 msgid ""
-"The open enrollment of the student at the time the student was chosen. It does not follow later changes of the enrollment."
+"The open enrollment of the student at the time the student was chosen. It "
+"does not follow later changes of the enrollment."
 msgstr ""
-"Pendaftaran terbuka siswa saat siswa dipilih. Tidak mengikuti perubahan pendaftaran berikutnya."
+"Pendaftaran terbuka siswa saat siswa dipilih. Tidak mengikuti perubahan "
+"pendaftaran berikutnya."
 
 #. module: ssi_school_health_examination
 #: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__student_id
@@ -1289,16 +1312,19 @@ msgid ""
 "* Leave '/' to automatically generate number\n"
 "* Change '/' into any number/identifier to manually assign number.\n"
 "  Manual number assignment can be done in 'Draft' state\n"
-"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign "
+"number.\n"
 "* Transaction with number other than '/' can not be deleted."
 msgstr ""
 "Nomor transaksi/dokumen\n"
 "\n"
 "* Pengenal unik transaksi\n"
 "* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
-"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara "
+"manual.\n"
 "  Penetapan nomor manual dapat dilakukan pada status 'Draft'\n"
-"  Hanya pengguna dengan kebijakan 'Dapat Menetapkan Nomor Manual' yang dapat menetapkan nomor secara manual.\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Menetapkan Nomor Manual' yang dapat "
+"menetapkan nomor secara manual.\n"
 "* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_school_health_examination
@@ -1321,8 +1347,7 @@ msgstr "Satuan angka, misalnya cm atau kg."
 #. module: ssi_school_health_examination
 #: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_aspect__uom_label
 msgid "Unit shown next to a numeric value, for example cm or kg."
-msgstr ""
-"Satuan yang ditampilkan di samping nilai numerik, misalnya cm atau kg."
+msgstr "Satuan yang ditampilkan di samping nilai numerik, misalnya cm atau kg."
 
 #. module: ssi_school_health_examination
 #: model:ir.model.fields,field_description:ssi_school_health_examination.field_school_health_aspect__message_unread
@@ -1365,7 +1390,8 @@ msgid ""
 msgstr ""
 "Pengguna yang bertanggung jawab memeriksa dokumen\n"
 "\n"
-"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan "
+"penyetuju"
 
 #. module: ssi_school_health_examination
 #: model:ir.model.fields,help:ssi_school_health_examination.field_school_health_examination__active_approver_user_ids
