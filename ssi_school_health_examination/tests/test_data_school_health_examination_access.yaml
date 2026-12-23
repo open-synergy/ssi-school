@@ -225,6 +225,7 @@ scenarios:
         values:
           date: "2026-06-01"
           student_id: "REC: student_a.id"
+          note: "Note of the examination of student A"
           score_ids:
             - - 0
               - 0
@@ -276,6 +277,27 @@ scenarios:
           value_numeric:
             type: "value"
             expected: 150.0
+        as_user: "user_teacher"
+        refresh: true
+      - step: "Teacher reads the note of the own homeroom examination"
+        action: "assert"
+        target: "exam_a"
+        asserts:
+          note:
+            type: "value"
+            expected: "Note of the examination of student A"
+        as_user: "user_teacher"
+        refresh: true
+      - step: "Teacher reads the aspect and unit of the own homeroom score"
+        action: "assert"
+        target: "score_a"
+        asserts:
+          aspect_id:
+            type: "m2o"
+            expected: "REC: aspect_height"
+          uom_label:
+            type: "value"
+            expected: "cm"
         as_user: "user_teacher"
         refresh: true
       - step: "Teacher finds the examination of the own homeroom"

@@ -39,6 +39,39 @@
                             <field name="academic_term_id" />
                             <field name="state" />
                         </group>
+                        <separator string="Scores" />
+                        <field name="score_ids" nolabel="1" readonly="1">
+                            <tree>
+                                <field name="aspect_id" />
+                                <field name="value_type" invisible="1" />
+                                <field
+                                        name="value_id"
+                                        attrs="{'invisible': [('value_type', '=', 'numeric')]}"
+                                    />
+                                <field
+                                        name="value_numeric"
+                                        attrs="{'invisible': [('value_type', '=', 'choice')]}"
+                                    />
+                                <field name="uom_label" />
+                            </tree>
+                            <form>
+                                <group name="score_group_1">
+                                    <field name="aspect_id" />
+                                    <field name="value_type" invisible="1" />
+                                    <field
+                                            name="value_id"
+                                            attrs="{'invisible': [('value_type', '=', 'numeric')]}"
+                                        />
+                                    <field
+                                            name="value_numeric"
+                                            attrs="{'invisible': [('value_type', '=', 'choice')]}"
+                                        />
+                                    <field name="uom_label" />
+                                </group>
+                            </form>
+                        </field>
+                        <separator string="Note" />
+                        <field name="note" nolabel="1" />
                     </form>
                 </field>
             </xpath>
