@@ -52,7 +52,11 @@ class TestSchoolHealthMeasurementLock(YamlTransactionCase):
 
 @tagged("post_install", "-at_install")
 class TestSchoolHealthExaminationContract(YamlTransactionCase):
-    """Cover ``school_student._get_health_examination``."""
+    """Cover the Python-only contracts of the health examination.
+
+    These are ``school_student._get_health_examination`` and the name
+    search of ``school_health_examination_score``.
+    """
 
     def setUp(self):
         """Create a student with an open enrollment and three terms."""
@@ -188,6 +192,33 @@ class TestSchoolHealthExaminationContract(YamlTransactionCase):
         self.assertFalse(
             self.student._get_health_examination(self.empty_term),
             "A term without a done examination must return nothing",
+        )
+
+    def test_score_name_search(self):
+        """Find a score by a part of the name of its aspect.
+
+        Python only: ``name_search`` returns a value (P1, L-01).
+        """
+        aspect = self.env.ref(
+            "ssi_school_health_examination.school_health_aspect_teeth"
+        )
+        record = self.env["school_health_examination"].create(
+            {
+                "date": "2026-02-01",
+                "student_id": self.student.id,
+                "score_ids": [(0, 0, {"aspect_id": aspect.id})],
+            }
+        )
+        model = self.env["school_health_examination_score"]
+        args = [("examination_id", "=", record.id)]
+        self.assertEqual(
+            model.name_search("eet", args=args),
+            [(record.score_ids.id, aspect.display_name)],
+            "A part of the aspect name must find the score",
+        )
+        self.assertFalse(
+            model.name_search("no such aspect", args=args),
+            "A text that matches no aspect must find nothing",
         )
 
     def test_get_health_examination_same_date(self):

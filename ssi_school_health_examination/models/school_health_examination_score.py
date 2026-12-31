@@ -16,6 +16,7 @@ class SchoolHealthExaminationScore(models.Model):
 
     _name = "school_health_examination_score"
     _description = "Student Health Examination Score"
+    _rec_name = "aspect_id"
     _order = "id"
 
     examination_id = fields.Many2one(
