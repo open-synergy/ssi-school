@@ -1,6 +1,6 @@
 # Create Enrollment
 
-> **Module:** ssi_school_promotion\
+> **Module:** `ssi_school_promotion`\
 > **Extends:** ssi_school — model `school_enrollment`, aksi `01-create`\
 > **Inline Actions:** `action_apply_promotion_code` (Apply Promotion Code)
 
