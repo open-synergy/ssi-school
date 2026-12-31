@@ -1,10 +1,10 @@
 # Create Invoice Export — Enrollment
 
-> **Module:** ssi*school_customer_invoice_export\
+> **Module:** `ssi_school_customer_invoice_export`\
 > **Model:** `school_enrollment`\
 > **Extends:** ssi_school — model `school_enrollment`\
 > **Menu:** School > Student Activities > Enrollments\
-> **Actor:** user in group \_Enrollment — User*\
+> **Actor:** user in group `Enrollment — User`\
 > **Requires:** `05-approve`
 
 ## Pre-Condition
