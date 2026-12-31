@@ -1,6 +1,6 @@
 # Create School Admission
 
-> **Module:** ssi_school_admission_operating_unit\
+> **Module:** `ssi_school_admission_operating_unit`\
 > **Extends:** ssi_school_admission — model `school_admission`, action `01-create`
 
 ## Modified — Record Visibility
