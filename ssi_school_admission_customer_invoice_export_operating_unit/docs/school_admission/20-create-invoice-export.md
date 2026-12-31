@@ -1,6 +1,6 @@
 # Create Invoice Export — Admission
 
-> **Module:** ssi_school_admission_customer_invoice_export_operating_unit\
+> **Module:** `ssi_school_admission_customer_invoice_export_operating_unit`\
 > **Extends:** ssi_school_admission_customer_invoice_export — model `school_admission`, action
 > `20-create-invoice-export`
 
