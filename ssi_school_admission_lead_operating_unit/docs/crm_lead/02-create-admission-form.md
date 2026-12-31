@@ -1,6 +1,6 @@
 # Create Admission Form from CRM Lead
 
-> **Module:** ssi_school_admission_lead_operating_unit\
+> **Module:** `ssi_school_admission_lead_operating_unit`\
 > **Extends:** ssi_school_admission_lead — model `crm.lead`, action `02-create-admission-form`
 
 ## Modified Flow
