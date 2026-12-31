@@ -1,6 +1,6 @@
 # Create Invoice Export — Enrollment
 
-> **Module:** ssi_school_customer_invoice_export_operating_unit\
+> **Module:** `ssi_school_customer_invoice_export_operating_unit`\
 > **Extends:** ssi_school_customer_invoice_export — model `school_enrollment`, action `23-create-invoice-export`
 
 ## Modified Flow
