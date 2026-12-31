@@ -1,6 +1,6 @@
 # Create Admission
 
-> **Module:** ssi_school_admission_promotion\
+> **Module:** `ssi_school_admission_promotion`\
 > **Extends:** ssi_school_admission — model `school_admission`, action `01-create`\
 > **Inline Actions:** `action_apply_promotion_code` (Apply Promotion Code)
 
