@@ -1,10 +1,10 @@
 # Create Admission from CRM Lead
 
-> **Module:** ssi*school_lead\
+> **Module:** `ssi_school_lead`\
 > **Model:** `crm.lead`\
 > **Menu:** CRM > Leads\
-> **Actor:** user with CRM Lead access (e.g. \_Sales / User: Own Documents Only* or higher)\
-> **Extends:** crm.lead (Odoo core CRM) — no base Instruksi Kerja exists for this model
+> **Actor:** user with CRM Lead access (e.g. `Sales / User: Own Documents Only` or higher)\
+> **Extends:** `ssi_lead` — model `crm.lead`, aksi `01-create`
 
 ## Pre-Condition
 
