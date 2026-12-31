@@ -345,6 +345,13 @@ scenarios:
           examination_id: "REC: exam.id"
           aspect_id: "REC: aspect_teeth.id"
           value_id: "REC: teeth_good.id"
+      - step: "The score is named after its aspect"
+        action: "assert"
+        target: "ok1"
+        asserts:
+          display_name:
+            type: "value"
+            expected: "Teeth"
       - step: "The same aspect twice is rejected"
         action: "create"
         model: "school_health_examination_score"
