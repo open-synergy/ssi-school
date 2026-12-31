@@ -18,7 +18,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
-[ssi_school](ssi_school/) | 14.0.5.26.1 |  | School
+[ssi_school](ssi_school/) | 14.0.5.26.2 |  | School
 [ssi_school_admission](ssi_school_admission/) | 14.0.2.32.0 |  | School Admission
 [ssi_school_admission_customer_invoice_export](ssi_school_admission_customer_invoice_export/) | 14.0.1.1.3 |  | School Admission - Customer Invoice Export
 [ssi_school_admission_customer_invoice_export_operating_unit](ssi_school_admission_customer_invoice_export_operating_unit/) | 14.0.1.1.0 |  | School Admission - Customer Invoice Export - Operating Unit
@@ -28,7 +28,7 @@ addon | version | maintainers | summary
 [ssi_school_admission_promotion](ssi_school_admission_promotion/) | 14.0.1.0.2 |  | School Admission + Promotion
 [ssi_school_customer_invoice_export](ssi_school_customer_invoice_export/) | 14.0.1.1.4 |  | School - Customer Invoice Export
 [ssi_school_customer_invoice_export_operating_unit](ssi_school_customer_invoice_export_operating_unit/) | 14.0.1.1.1 |  | School - Customer Invoice Export - Operating Unit
-[ssi_school_health](ssi_school_health/) | 14.0.1.4.3 |  | School Health
+[ssi_school_health](ssi_school_health/) | 14.0.1.4.4 |  | School Health
 [ssi_school_health_examination](ssi_school_health_examination/) | 14.0.1.0.4 |  | School Health Examination
 [ssi_school_health_examination_batch](ssi_school_health_examination_batch/) | 14.0.1.0.2 |  | School Health Examination Batch
 [ssi_school_hr_recruitment](ssi_school_hr_recruitment/) | 14.0.1.0.2 |  | School + HR Recruitment
