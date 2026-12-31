@@ -1,6 +1,6 @@
 # Create School
 
-> **Module:** ssi_school_lead\
+> **Module:** `ssi_school_lead`\
 > **Extends:** ssi_school — model `school`, aksi `01-create`
 
 ## Additional Fields
