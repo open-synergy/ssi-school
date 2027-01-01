@@ -565,6 +565,14 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__amount_paid
+msgid ""
+"Amount realized on this term: total minus the invoice residual once the "
+"invoice is open or done, the whole total for a manually controlled term. "
+"Zero when the term is cancelled or voided."
+msgstr ""
+
+#. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__amount_payment
 msgid ""
 "Amount reconciled to the invoices of the counted payment terms from bank or "
@@ -573,8 +581,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__amount_payment
+msgid ""
+"Amount reconciled to the open or done invoice from bank or cash journals. "
+"Zero when the term is cancelled or voided."
+msgstr ""
+
+#. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__amount_outstanding
-msgid "Amount the student still has to pay: Residual minus Deduction Pending."
+msgid ""
+"Amount the student still has to pay: Residual minus Deduction Pending. A "
+"negative value means the admission is overpaid."
 msgstr ""
 
 #. module: ssi_school_admission
@@ -1122,11 +1139,15 @@ msgstr ""
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__amount_deducted
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_deducted
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Deducted"
 msgstr ""
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__amount_deduction_pending
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_deduction_pending
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Deduction Pending"
 msgstr ""
 
@@ -1905,6 +1926,8 @@ msgstr ""
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__amount_net
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_net
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Net Total"
 msgstr ""
 
@@ -2031,11 +2054,15 @@ msgstr ""
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__amount_other_credit
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_other_credit
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Other Credits"
 msgstr ""
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__amount_outstanding
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_outstanding
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Outstanding"
 msgstr ""
 
@@ -2068,11 +2095,18 @@ msgid "Parent Name"
 msgstr ""
 
 #. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__amount_deducted
+msgid ""
+"Part of the deduction already reconciled to the invoice. Filled through the "
+"``_get_amount_deducted`` hook; equal to Total Deduction for a manually "
+"controlled term. Zero when the term is cancelled or voided."
+msgstr ""
+
+#. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__amount_deducted
 msgid ""
 "Part of the deduction that is already reconciled to the invoices of this "
-"admission. Filled by the extension modules through the "
-"``_get_amount_deducted`` hook."
+"admission: the sum of Deducted of the counted payment terms."
 msgstr ""
 
 #. module: ssi_school_admission
@@ -2150,6 +2184,8 @@ msgstr ""
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__amount_payment
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_payment
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Payments Received"
 msgstr ""
 
@@ -2395,7 +2431,16 @@ msgstr ""
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__amount_residual
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_residual
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Residual"
+msgstr ""
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__amount_outstanding
+msgid ""
+"Residual minus Deduction Pending. A negative value means the term is "
+"overpaid. Zero when the term is cancelled or voided."
 msgstr ""
 
 #. module: ssi_school_admission
@@ -2596,7 +2641,16 @@ msgstr ""
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__amount_paid
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_paid
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Settled"
+msgstr ""
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__amount_other_credit
+msgid ""
+"Settled minus Deducted minus Payments Received. Zero when the term is "
+"cancelled or voided."
 msgstr ""
 
 #. module: ssi_school_admission
@@ -2737,6 +2791,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term_detail__price_tax
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_product_summary__amount_tax
 #: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_fee_analysis_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Tax"
 msgstr ""
 
@@ -3363,6 +3418,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term_detail__price_total
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_product_summary__amount_total
 #: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_fee_analysis_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Total"
 msgstr ""
 
@@ -3373,7 +3429,15 @@ msgstr ""
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__amount_deduction
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_deduction
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Total Deduction"
+msgstr ""
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__amount_deduction_pending
+msgid ""
+"Total Deduction minus Deducted. Zero when the term is cancelled or voided."
 msgstr ""
 
 #. module: ssi_school_admission
@@ -3402,15 +3466,34 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__amount_total
 msgid ""
 "Total billing amount of the payment terms that are neither cancelled nor "
-"voided."
+"voided. Extracurricular fees billed on their own documents are not included."
 msgstr ""
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__amount_deduction
 msgid ""
 "Total effective deduction of this admission, both already and not yet "
-"deducted from the invoices. Filled by the extension modules through the "
-"``_get_amount_deduction`` hook."
+"deducted from the invoices: the sum of Total Deduction of the counted "
+"payment terms."
+msgstr ""
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__amount_deduction
+msgid ""
+"Total effective deduction of this term, both already and not yet deducted "
+"from the invoice. Filled by the extension modules through the "
+"``_get_amount_deduction`` hook. Zero when the term is cancelled or voided."
+msgstr ""
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__amount_residual
+msgid "Total minus Settled. Zero when the term is cancelled or voided."
+msgstr ""
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__amount_net
+msgid ""
+"Total minus Total Deduction. Zero when the term is cancelled or voided."
 msgstr ""
 
 #. module: ssi_school_admission
@@ -3512,6 +3595,7 @@ msgstr ""
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_unrealized
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Unrealized"
 msgstr ""
 
@@ -3519,6 +3603,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_fee_analysis__price_subtotal
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_untaxed
 #: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_fee_analysis_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Untaxed"
 msgstr ""
 
