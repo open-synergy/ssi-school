@@ -744,6 +744,29 @@ msgstr ""
 "dipilih\n"
 
 #. module: ssi_school
+#: code:addons/ssi_school/models/school_enrollment.py:0
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "Context: Finish enrollment\n"
+#| "Database ID: %s\n"
+#| "Problem: Revenue Recognition is enabled but no Recognition Journal is "
+#| "set\n"
+#| "Solution: Select a Recognition Journal before finishing this enrollment\n"
+msgid ""
+"\n"
+"Context: Set enrollment recognition journal\n"
+"Database ID: %s\n"
+"Problem: Recognition Journal '%s' is also the Receivable Journal\n"
+"Solution: Select a Recognition Journal other than the Receivable Journal\n"
+msgstr ""
+"\n"
+"Konteks: Selesaikan pendaftaran\n"
+"ID Database: %s\n"
+"Masalah: Pengakuan Pendapatan aktif tetapi Jurnal Pengakuan belum diatur\n"
+"Solusi: Pilih Jurnal Pengakuan sebelum menyelesaikan pendaftaran ini\n"
+
+#. module: ssi_school
 #: code:addons/ssi_school/models/school_homeroom_teacher_change.py:0
 #, python-format
 msgid ""
@@ -794,6 +817,29 @@ msgstr ""
 "atau tidak setelah awal periode guru saat ini\n"
 "Solusi: Pilih Tanggal Efektif yang tidak di masa depan, berada dalam periode "
 "akademik, dan setelah periode guru saat ini\n"
+
+#. module: ssi_school
+#: code:addons/ssi_school/models/school_enrollment_payment_template.py:0
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "Context: Finish enrollment\n"
+#| "Database ID: %s\n"
+#| "Problem: Revenue Recognition is enabled but no Recognition Journal is "
+#| "set\n"
+#| "Solution: Select a Recognition Journal before finishing this enrollment\n"
+msgid ""
+"\n"
+"Context: Set payment template recognition journal\n"
+"Database ID: %s\n"
+"Problem: Recognition Journal '%s' is also the Receivable Journal\n"
+"Solution: Select a Recognition Journal other than the Receivable Journal\n"
+msgstr ""
+"\n"
+"Konteks: Selesaikan pendaftaran\n"
+"ID Database: %s\n"
+"Masalah: Pengakuan Pendapatan aktif tetapi Jurnal Pengakuan belum diatur\n"
+"Solusi: Pilih Jurnal Pengakuan sebelum menyelesaikan pendaftaran ini\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/models/school.py:0
@@ -1288,6 +1334,23 @@ msgid "Amount"
 msgstr "Jumlah"
 
 #. module: ssi_school
+#: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_paid
+#, fuzzy
+#| msgid ""
+#| "Amount already realized on the invoiced payment terms that are neither "
+#| "cancelled nor voided. It includes every credit reconciled to the "
+#| "invoices: payments received, deductions, and other credits."
+msgid ""
+"Amount already realized on the invoice of this term. It includes every "
+"credit reconciled to it: payments received, deductions, and other credits. A "
+"manually controlled term counts as fully settled."
+msgstr ""
+"Jumlah yang sudah direalisasikan pada termin pembayaran yang difaktur dan "
+"tidak dibatalkan maupun dialihkan. Termasuk setiap kredit yang "
+"direkonsiliasi ke faktur: pembayaran yang diterima, potongan, dan kredit "
+"lainnya."
+
+#. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_paid
 msgid ""
 "Amount already realized on the invoiced payment terms that are neither "
@@ -1298,6 +1361,21 @@ msgstr ""
 "tidak dibatalkan maupun dialihkan. Termasuk setiap kredit yang "
 "direkonsiliasi ke faktur: pembayaran yang diterima, potongan, dan kredit "
 "lainnya."
+
+#. module: ssi_school
+#: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_payment
+#, fuzzy
+#| msgid ""
+#| "Amount reconciled to the invoices of the counted payment terms from bank "
+#| "or cash journals. Credit notes, write-offs, and other journals are not "
+#| "counted as payments."
+msgid ""
+"Amount reconciled to the invoice of this term from bank or cash journals, in "
+"the invoice currency."
+msgstr ""
+"Jumlah yang direkonsiliasi ke faktur dari termin pembayaran yang dihitung, "
+"berasal dari jurnal bank atau kas. Nota kredit, penghapusan piutang, dan "
+"jurnal lainnya tidak dihitung sebagai pembayaran."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_payment
@@ -1312,7 +1390,13 @@ msgstr ""
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_outstanding
-msgid "Amount the student still has to pay: Residual minus Deduction Pending."
+#: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_outstanding
+#, fuzzy
+#| msgid ""
+#| "Amount the student still has to pay: Residual minus Deduction Pending."
+msgid ""
+"Amount the student still has to pay: Residual minus Deduction Pending. A "
+"negative value means the student has overpaid."
 msgstr ""
 "Jumlah yang masih harus dibayar siswa: Sisa dikurangi Potongan Tertunda."
 
@@ -1773,6 +1857,13 @@ msgstr ""
 "perusahaan atau tanpa tingkat rumpun jabatan."
 
 #. module: ssi_school
+#: model:ir.model.fields,help:ssi_school.field_school_academic_year__is_current
+#, fuzzy
+#| msgid "The start date of this academic year."
+msgid "Checked while at least one term of this academic year is open."
+msgstr "Tanggal mulai tahun ajaran ini."
+
+#. module: ssi_school
 #: model:school_student,name:ssi_school.school_student_7
 msgid "Cinta Cahaya (demo)"
 msgstr "Cinta Cahaya (demo)"
@@ -2129,6 +2220,8 @@ msgid "Currency inherited from the parent enrollment."
 msgstr "Mata uang diwarisi dari pendaftaran induk."
 
 #. module: ssi_school
+#: model:ir.model.fields,field_description:ssi_school.field_school_academic_year__is_current
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_academic_year_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school.school_homeroom_teacher_change_view_form
 msgid "Current"
 msgstr "Saat Ini"
@@ -2263,11 +2356,13 @@ msgstr "Meninggal"
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__amount_deducted
+#: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__amount_deducted
 msgid "Deducted"
 msgstr "Dipotong"
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__amount_deduction_pending
+#: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__amount_deduction_pending
 msgid "Deduction Pending"
 msgstr "Potongan Tertunda"
 
@@ -4045,6 +4140,7 @@ msgstr "Perlu Validasi"
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__amount_net
+#: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__amount_net
 msgid "Net Total"
 msgstr "Total Bersih"
 
@@ -4407,11 +4503,13 @@ msgstr "Lainnya"
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__amount_other_credit
+#: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__amount_other_credit
 msgid "Other Credits"
 msgstr "Kredit Lainnya"
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__amount_outstanding
+#: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__amount_outstanding
 msgid "Outstanding"
 msgstr "Belum Dilunasi"
 
@@ -4435,11 +4533,27 @@ msgid "Paid"
 msgstr "Lunas"
 
 #. module: ssi_school
+#: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_deducted
+#, fuzzy
+#| msgid ""
+#| "Part of the deduction that is already reconciled to the invoices of this "
+#| "enrollment. Filled by the extension modules through the "
+#| "``_get_amount_deducted`` hook."
+msgid "Part of the deduction already reconciled to the invoice of this term."
+msgstr ""
+"Bagian potongan yang sudah direkonsiliasi ke faktur pendaftaran ini. Diisi "
+"oleh modul ekstensi melalui hook ``_get_amount_deducted``."
+
+#. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_deducted
+#, fuzzy
+#| msgid ""
+#| "Part of the deduction that is already reconciled to the invoices of this "
+#| "enrollment. Filled by the extension modules through the "
+#| "``_get_amount_deducted`` hook."
 msgid ""
 "Part of the deduction that is already reconciled to the invoices of this "
-"enrollment. Filled by the extension modules through the "
-"``_get_amount_deducted`` hook."
+"enrollment. Sum of the Deducted amount of the payment terms."
 msgstr ""
 "Bagian potongan yang sudah direkonsiliasi ke faktur pendaftaran ini. Diisi "
 "oleh modul ekstensi melalui hook ``_get_amount_deducted``."
@@ -4545,6 +4659,7 @@ msgstr ""
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__amount_payment
+#: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__amount_payment
 msgid "Payments Received"
 msgstr "Pembayaran Diterima"
 
@@ -4928,6 +5043,7 @@ msgstr "Pelaporan"
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__amount_residual
+#: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__amount_residual
 msgid "Residual"
 msgstr "Sisa"
 
@@ -5334,8 +5450,21 @@ msgstr "Pengaturan"
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__amount_paid
+#: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__amount_paid
 msgid "Settled"
 msgstr "Sudah Diselesaikan"
+
+#. module: ssi_school
+#: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_other_credit
+#, fuzzy
+#| msgid ""
+#| "Settled minus Deducted minus Payments Received: credits reconciled to the "
+#| "invoices that are neither deductions nor payments. Normally zero."
+msgid "Settled minus Deducted minus Payments Received. Normally zero."
+msgstr ""
+"Sudah Diselesaikan dikurangi Dipotong dikurangi Pembayaran Diterima: kredit "
+"yang direkonsiliasi ke faktur dan bukan potongan maupun pembayaran. Biasanya "
+"nol."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_other_credit
@@ -6546,13 +6675,42 @@ msgstr "Tindakan ini akan mengganti termin pembayaran yang ada. Lanjutkan?"
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term_detail__price_total
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_product_summary__amount_total
 #: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_fee_analysis_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
 msgid "Total"
 msgstr "Total"
 
 #. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+#, fuzzy
+#| msgid "Total Deduction"
+msgid "Total Deducted"
+msgstr "Total Potongan"
+
+#. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__amount_deduction
+#: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__amount_deduction
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
 msgid "Total Deduction"
 msgstr "Total Potongan"
+
+#. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+#, fuzzy
+#| msgid "Deduction Pending"
+msgid "Total Deduction Pending"
+msgstr "Potongan Tertunda"
+
+#. module: ssi_school
+#: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_deduction_pending
+#, fuzzy
+#| msgid ""
+#| "Total Deduction minus Deducted: the deduction that has not been deducted "
+#| "from the invoices yet."
+msgid ""
+"Total Deduction minus Deducted: the deduction not yet deducted from the "
+"invoice."
+msgstr ""
+"Total Potongan dikurangi Dipotong: potongan yang belum dipotong dari faktur."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_deduction_pending
@@ -6563,9 +6721,72 @@ msgstr ""
 "Total Potongan dikurangi Dipotong: potongan yang belum dipotong dari faktur."
 
 #. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+#, fuzzy
+#| msgid "Total Qty"
+msgid "Total Net"
+msgstr "Total Jml"
+
+#. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+#, fuzzy
+#| msgid "Other Credits"
+msgid "Total Other Credits"
+msgstr "Kredit Lainnya"
+
+#. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+#, fuzzy
+#| msgid "Outstanding"
+msgid "Total Outstanding"
+msgstr "Belum Dilunasi"
+
+#. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+#, fuzzy
+#| msgid "Payments Received"
+msgid "Total Payments Received"
+msgstr "Pembayaran Diterima"
+
+#. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_product_summary__uom_quantity
 msgid "Total Qty"
 msgstr "Total Jml"
+
+#. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+#, fuzzy
+#| msgid "Residual"
+msgid "Total Residual"
+msgstr "Sisa"
+
+#. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+#, fuzzy
+#| msgid "Settled"
+msgid "Total Settled"
+msgstr "Sudah Diselesaikan"
+
+#. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+#, fuzzy
+#| msgid "Total"
+msgid "Total Tax"
+msgstr "Total"
+
+#. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+#, fuzzy
+#| msgid "Unrealized"
+msgid "Total Unrealized"
+msgstr "Belum Direalisasikan"
+
+#. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+#, fuzzy
+#| msgid "Untaxed"
+msgid "Total Untaxed"
+msgstr "Tanpa Pajak"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_fee_analysis__price_total
@@ -6588,18 +6809,43 @@ msgstr "Jumlah penagihan termasuk pajak, dihitung otomatis dari baris detail."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_total
+#, fuzzy
+#| msgid ""
+#| "Total billing amount of the payment terms that are neither cancelled nor "
+#| "voided."
 msgid ""
 "Total billing amount of the payment terms that are neither cancelled nor "
-"voided."
+"voided. Extracurricular fees billed standalone are invoiced separately and "
+"are not included."
 msgstr ""
 "Jumlah penagihan dari termin pembayaran yang tidak dibatalkan maupun "
 "dialihkan."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_deduction
+#, fuzzy
+#| msgid ""
+#| "Total effective deduction of this enrollment, both already and not yet "
+#| "deducted from the invoices. Filled by the extension modules through the "
+#| "``_get_amount_deduction`` hook."
 msgid ""
 "Total effective deduction of this enrollment, both already and not yet "
-"deducted from the invoices. Filled by the extension modules through the "
+"deducted from the invoices. Sum of the Total Deduction of the payment terms."
+msgstr ""
+"Total potongan efektif pendaftaran ini, baik yang sudah maupun belum "
+"dipotong dari faktur. Diisi oleh modul ekstensi melalui hook "
+"``_get_amount_deduction``."
+
+#. module: ssi_school
+#: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_deduction
+#, fuzzy
+#| msgid ""
+#| "Total effective deduction of this enrollment, both already and not yet "
+#| "deducted from the invoices. Filled by the extension modules through the "
+#| "``_get_amount_deduction`` hook."
+msgid ""
+"Total effective deduction of this term, both already and not yet deducted "
+"from the invoice. Filled by the extension modules through the "
 "``_get_amount_deduction`` hook."
 msgstr ""
 "Total potongan efektif pendaftaran ini, baik yang sudah maupun belum "
@@ -6607,7 +6853,20 @@ msgstr ""
 "``_get_amount_deduction``."
 
 #. module: ssi_school
+#: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_residual
+#, fuzzy
+#| msgid ""
+#| "Total Deduction minus Deducted: the deduction that has not been deducted "
+#| "from the invoices yet."
+msgid ""
+"Total minus Settled. It still includes the Deduction Pending that has not "
+"been deducted from the invoice yet."
+msgstr ""
+"Total Potongan dikurangi Dipotong: potongan yang belum dipotong dari faktur."
+
+#. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_net
+#: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_net
 msgid ""
 "Total minus Total Deduction: the amount the student is expected to bear."
 msgstr ""
