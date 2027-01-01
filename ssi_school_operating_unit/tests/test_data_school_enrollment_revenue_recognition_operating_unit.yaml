@@ -10,6 +10,15 @@ scenarios:
         save_as: "journal"
         limit: 1
 
+      - step: "Setup - create general journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "recognition_journal"
+        values:
+          name: "Recognition Journal OU 01"
+          code: "ROU01"
+          type: "general"
+
       - step: "Setup - get revenue account type"
         action: "ref"
         xml_id: "account.data_account_type_revenue"
@@ -209,7 +218,7 @@ scenarios:
           receivable_account_id: "REC: receivable_account.id"
           customer_invoice_type_id: "REC: ci_type.id"
           revenue_recognition: true
-          recognition_journal_id: "REC: journal.id"
+          recognition_journal_id: "REC: recognition_journal.id"
 
       - step: "Assert the enrollment derived operating_unit_id from the school"
         action: "assert"
