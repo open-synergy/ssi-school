@@ -1,0 +1,2185 @@
+options:
+  auto_refresh: true
+scenarios:
+  - name: "Term billing breakdown sums into the header"
+    steps:
+      - step: "Setup - get sale journal"
+        action: "search"
+        model: "account.journal"
+        save_as: "ci_journal"
+        domain: [["type", "=", "sale"]]
+        limit: 1
+
+      - step: "Setup - get receivable account type"
+        action: "ref"
+        save_as: "rec_type"
+        xml_id: "account.data_account_type_receivable"
+
+      - step: "Setup - get revenue account type"
+        action: "ref"
+        save_as: "rev_type"
+        xml_id: "account.data_account_type_revenue"
+
+      - step: "Setup - get liquidity account type"
+        action: "ref"
+        save_as: "liq_type"
+        xml_id: "account.data_account_type_liquidity"
+
+      - step: "Setup - create receivable account"
+        action: "create"
+        model: "account.account"
+        save_as: "ci_account"
+        values:
+          name: "TRB Receivable A"
+          code: "TRBRA"
+          user_type_id: "REC: rec_type.id"
+          reconcile: true
+
+      - step: "Setup - create income account"
+        action: "create"
+        model: "account.account"
+        save_as: "account"
+        values:
+          name: "TRB Income A"
+          code: "TRBIA"
+          user_type_id: "REC: rev_type.id"
+
+      - step: "Setup - create liquidity account"
+        action: "create"
+        model: "account.account"
+        save_as: "liq_account"
+        values:
+          name: "TRB Liquidity A"
+          code: "TRBLA"
+          user_type_id: "REC: liq_type.id"
+
+      - step: "Setup - create bank journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "bank_journal"
+        values:
+          name: "TRB Bank A"
+          code: "TBA"
+          type: "bank"
+          default_account_id: "REC: liq_account.id"
+
+      - step: "Setup - create customer invoice type"
+        action: "create"
+        model: "customer_invoice_type"
+        save_as: "ci_type"
+        values:
+          name: "TRB Invoice Type A"
+          code: "TRBTA"
+          journal_id: "REC: ci_journal.id"
+          receivable_account_id: "REC: ci_account.id"
+
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "TRB Grade Type A"
+          code: "TRBGTA"
+          sequence: 10
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "2024/2025 TRB A"
+          code: "TRBAYA"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+
+      - step: "Setup - create academic term"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Semester TRB A"
+          code: "TRBSMA"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "TRB School A"
+          code: "TRBSCA"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "TRB Grade A"
+          code: "TRBGA"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class"
+        values:
+          name: "TRB Class A"
+          code: "TRBCLA"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+
+      - step: "Setup - create student contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact"
+        values:
+          name: "TRB Contact A"
+
+      - step: "Setup - create student"
+        action: "create"
+        model: "school_student"
+        save_as: "student"
+        values:
+          name: "TRB Student A"
+          code: "TRBSTA"
+          contact_id: "REC: contact.id"
+          school_id: "REC: school.id"
+
+      - step: "Create enrollment"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment"
+        values:
+          customer_invoice_type_id: "REC: ci_type.id"
+          receivable_account_id: "REC: ci_account.id"
+          receivable_journal_id: "REC: ci_journal.id"
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          student_id: "REC: student.id"
+          currency_id: "REC: company.currency_id.id"
+
+      - step: "Setup - create product"
+        action: "create"
+        model: "product.product"
+        save_as: "product"
+        values:
+          name: "TRB Fee A"
+          type: "service"
+          list_price: 1000000.0
+
+      - step: "Create payment term term_a"
+        action: "create"
+        model: "school_enrollment_payment_term"
+        save_as: "term_a"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          name: "Term term_a"
+          sequence: 10
+
+      - step: "Create detail on term_a"
+        action: "create"
+        model: "school_enrollment_payment_term_detail"
+        save_as: "detail_term_a"
+        values:
+          term_id: "REC: term_a.id"
+          product_id: "REC: product.id"
+          name: "Fee term_a"
+          account_id: "REC: account.id"
+          uom_quantity: 1.0
+          uom_id: "REF: uom.product_uom_unit"
+          price_unit: 600000.0
+
+      - step: "Create payment term term_b"
+        action: "create"
+        model: "school_enrollment_payment_term"
+        save_as: "term_b"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          name: "Term term_b"
+          sequence: 20
+
+      - step: "Create detail on term_b"
+        action: "create"
+        model: "school_enrollment_payment_term_detail"
+        save_as: "detail_term_b"
+        values:
+          term_id: "REC: term_b.id"
+          product_id: "REC: product.id"
+          name: "Fee term_b"
+          account_id: "REC: account.id"
+          uom_quantity: 1.0
+          uom_id: "REF: uom.product_uom_unit"
+          price_unit: 400000.0
+
+      - step: "Create payment term term_c"
+        action: "create"
+        model: "school_enrollment_payment_term"
+        save_as: "term_c"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          name: "Term term_c"
+          sequence: 30
+
+      - step: "Create detail on term_c"
+        action: "create"
+        model: "school_enrollment_payment_term_detail"
+        save_as: "detail_term_c"
+        values:
+          term_id: "REC: term_c.id"
+          product_id: "REC: product.id"
+          name: "Fee term_c"
+          account_id: "REC: account.id"
+          uom_quantity: 1.0
+          uom_id: "REF: uom.product_uom_unit"
+          price_unit: 200000.0
+
+      - step: "Confirm enrollment"
+        action: "call"
+        target: "enrollment"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+
+      - step: "Assert enrollment waits for approval (refresh, T-04)"
+        action: "assert"
+        target: "enrollment"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve enrollment"
+        action: "call"
+        target: "enrollment"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create customer invoice from term_a"
+        action: "call"
+        target: "term_a"
+        method: "action_create_invoice"
+        as_user: "base.user_admin"
+
+      - step: "Get the invoice of term_a"
+        action: "search"
+        model: "customer_invoice"
+        save_as: "invoice_term_a"
+        domain: [["id", "=", "REC: term_a.customer_invoice_id.id"]]
+        expect_count: 1
+
+      - step: "Confirm invoice of term_a"
+        action: "call"
+        target: "invoice_term_a"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve invoice of term_a"
+        action: "call"
+        target: "invoice_term_a"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create customer invoice from term_b"
+        action: "call"
+        target: "term_b"
+        method: "action_create_invoice"
+        as_user: "base.user_admin"
+
+      - step: "Get the invoice of term_b"
+        action: "search"
+        model: "customer_invoice"
+        save_as: "invoice_term_b"
+        domain: [["id", "=", "REC: term_b.customer_invoice_id.id"]]
+        expect_count: 1
+
+      - step: "Confirm invoice of term_b"
+        action: "call"
+        target: "invoice_term_b"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve invoice of term_b"
+        action: "call"
+        target: "invoice_term_b"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create a bank payment entry"
+        action: "create"
+        model: "account.move"
+        save_as: "payment_move"
+        values:
+          journal_id: "REC: bank_journal.id"
+          date: 2026-08-28
+          ref: "TRB payment"
+          line_ids:
+            - - 0
+              - 0
+              - name: "TRB payment - Liquidity"
+                account_id: "REC: liq_account.id"
+                partner_id: "EVAL: registry['invoice_term_a'].partner_id.id"
+                debit: 250000.0
+                credit: 0.0
+            - - 0
+              - 0
+              - name: "TRB payment - Receivable"
+                account_id: "REC: ci_account.id"
+                partner_id: "EVAL: registry['invoice_term_a'].partner_id.id"
+                debit: 0.0
+                credit: 250000.0
+
+      - step: "Post the payment"
+        action: "call"
+        target: "payment_move"
+        method: "action_post"
+        asserts:
+          state:
+            type: "value"
+            expected: "posted"
+
+      - step: "Find the receivable item of the payment"
+        action: "search"
+        model: "account.move.line"
+        save_as: "payment_line"
+        domain:
+          [
+            ["move_id", "=", "REC: payment_move.id"],
+            ["account_id", "=", "REC: ci_account.id"],
+          ]
+        expect_count: 1
+
+      - step: "Find both receivable items"
+        action: "search"
+        model: "account.move.line"
+        save_as: "reconcile_lines"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              [
+                "REC: payment_line.id",
+                "REC: invoice_term_a.receivable_move_line_id.id",
+              ],
+            ],
+          ]
+        expect_count: 2
+
+      - step: "Reconcile the payment against the invoice"
+        action: "call"
+        target: "reconcile_lines"
+        method: "reconcile"
+
+      - step: "Assert the partially paid term"
+        action: "assert"
+        target: "term_a"
+        asserts:
+          amount_total:
+            type: "value"
+            expected: 600000.0
+          amount_paid:
+            type: "value"
+            expected: 250000.0
+          amount_residual:
+            type: "value"
+            expected: 350000.0
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 600000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 250000.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_outstanding:
+            type: "value"
+            expected: 350000.0
+
+      - step: "Assert the unpaid invoiced term"
+        action: "assert"
+        target: "term_b"
+        asserts:
+          amount_total:
+            type: "value"
+            expected: 400000.0
+          amount_paid:
+            type: "value"
+            expected: 0.0
+          amount_residual:
+            type: "value"
+            expected: 400000.0
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 400000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 0.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_outstanding:
+            type: "value"
+            expected: 400000.0
+
+      - step: "Assert the term without invoice"
+        action: "assert"
+        target: "term_c"
+        asserts:
+          amount_total:
+            type: "value"
+            expected: 200000.0
+          amount_paid:
+            type: "value"
+            expected: 0.0
+          amount_residual:
+            type: "value"
+            expected: 200000.0
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 200000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 0.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_outstanding:
+            type: "value"
+            expected: 200000.0
+
+      - step: "Assert the header equals the sum of the terms"
+        action: "assert"
+        target: "enrollment"
+        asserts:
+          payment_status:
+            type: "value"
+            expected: "partial"
+          amount_total:
+            type: "value"
+            expected: 1200000.0
+          amount_paid:
+            type: "value"
+            expected: 250000.0
+          amount_residual:
+            type: "value"
+            expected: 950000.0
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 1200000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 250000.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_outstanding:
+            type: "value"
+            expected: 950000.0
+
+  - name: "Draft invoice does not count as settled"
+    steps:
+      - step: "Setup - get sale journal"
+        action: "search"
+        model: "account.journal"
+        save_as: "ci_journal"
+        domain: [["type", "=", "sale"]]
+        limit: 1
+
+      - step: "Setup - get receivable account type"
+        action: "ref"
+        save_as: "rec_type"
+        xml_id: "account.data_account_type_receivable"
+
+      - step: "Setup - get revenue account type"
+        action: "ref"
+        save_as: "rev_type"
+        xml_id: "account.data_account_type_revenue"
+
+      - step: "Setup - get liquidity account type"
+        action: "ref"
+        save_as: "liq_type"
+        xml_id: "account.data_account_type_liquidity"
+
+      - step: "Setup - create receivable account"
+        action: "create"
+        model: "account.account"
+        save_as: "ci_account"
+        values:
+          name: "TRB Receivable B"
+          code: "TRBRB"
+          user_type_id: "REC: rec_type.id"
+          reconcile: true
+
+      - step: "Setup - create income account"
+        action: "create"
+        model: "account.account"
+        save_as: "account"
+        values:
+          name: "TRB Income B"
+          code: "TRBIB"
+          user_type_id: "REC: rev_type.id"
+
+      - step: "Setup - create liquidity account"
+        action: "create"
+        model: "account.account"
+        save_as: "liq_account"
+        values:
+          name: "TRB Liquidity B"
+          code: "TRBLB"
+          user_type_id: "REC: liq_type.id"
+
+      - step: "Setup - create bank journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "bank_journal"
+        values:
+          name: "TRB Bank B"
+          code: "TBB"
+          type: "bank"
+          default_account_id: "REC: liq_account.id"
+
+      - step: "Setup - create customer invoice type"
+        action: "create"
+        model: "customer_invoice_type"
+        save_as: "ci_type"
+        values:
+          name: "TRB Invoice Type B"
+          code: "TRBTB"
+          journal_id: "REC: ci_journal.id"
+          receivable_account_id: "REC: ci_account.id"
+
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "TRB Grade Type B"
+          code: "TRBGTB"
+          sequence: 10
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "2024/2025 TRB B"
+          code: "TRBAYB"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+
+      - step: "Setup - create academic term"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Semester TRB B"
+          code: "TRBSMB"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "TRB School B"
+          code: "TRBSCB"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "TRB Grade B"
+          code: "TRBGB"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class"
+        values:
+          name: "TRB Class B"
+          code: "TRBCLB"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+
+      - step: "Setup - create student contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact"
+        values:
+          name: "TRB Contact B"
+
+      - step: "Setup - create student"
+        action: "create"
+        model: "school_student"
+        save_as: "student"
+        values:
+          name: "TRB Student B"
+          code: "TRBSTB"
+          contact_id: "REC: contact.id"
+          school_id: "REC: school.id"
+
+      - step: "Create enrollment"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment"
+        values:
+          customer_invoice_type_id: "REC: ci_type.id"
+          receivable_account_id: "REC: ci_account.id"
+          receivable_journal_id: "REC: ci_journal.id"
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          student_id: "REC: student.id"
+          currency_id: "REC: company.currency_id.id"
+
+      - step: "Setup - create product"
+        action: "create"
+        model: "product.product"
+        save_as: "product"
+        values:
+          name: "TRB Fee B"
+          type: "service"
+          list_price: 1000000.0
+
+      - step: "Create payment term term_a"
+        action: "create"
+        model: "school_enrollment_payment_term"
+        save_as: "term_a"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          name: "Term term_a"
+          sequence: 10
+
+      - step: "Create detail on term_a"
+        action: "create"
+        model: "school_enrollment_payment_term_detail"
+        save_as: "detail_term_a"
+        values:
+          term_id: "REC: term_a.id"
+          product_id: "REC: product.id"
+          name: "Fee term_a"
+          account_id: "REC: account.id"
+          uom_quantity: 1.0
+          uom_id: "REF: uom.product_uom_unit"
+          price_unit: 600000.0
+
+      - step: "Confirm enrollment"
+        action: "call"
+        target: "enrollment"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+
+      - step: "Assert enrollment waits for approval (refresh, T-04)"
+        action: "assert"
+        target: "enrollment"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve enrollment"
+        action: "call"
+        target: "enrollment"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create customer invoice from term_a"
+        action: "call"
+        target: "term_a"
+        method: "action_create_invoice"
+        as_user: "base.user_admin"
+
+      - step: "Get the invoice of term_a"
+        action: "search"
+        model: "customer_invoice"
+        save_as: "invoice_term_a"
+        domain: [["id", "=", "REC: term_a.customer_invoice_id.id"]]
+        expect_count: 1
+
+      - step: "Assert a draft invoice settles nothing"
+        action: "assert"
+        target: "term_a"
+        asserts:
+          amount_total:
+            type: "value"
+            expected: 600000.0
+          amount_paid:
+            type: "value"
+            expected: 0.0
+          amount_residual:
+            type: "value"
+            expected: 600000.0
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 600000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 0.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_outstanding:
+            type: "value"
+            expected: 600000.0
+
+      - step: "Assert the header stays unpaid"
+        action: "assert"
+        target: "enrollment"
+        asserts:
+          payment_status:
+            type: "value"
+            expected: "unpaid"
+          amount_total:
+            type: "value"
+            expected: 600000.0
+          amount_paid:
+            type: "value"
+            expected: 0.0
+          amount_residual:
+            type: "value"
+            expected: 600000.0
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 600000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 0.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_outstanding:
+            type: "value"
+            expected: 600000.0
+
+  - name: "Cancelled invoice does not count as settled"
+    steps:
+      - step: "Setup - get sale journal"
+        action: "search"
+        model: "account.journal"
+        save_as: "ci_journal"
+        domain: [["type", "=", "sale"]]
+        limit: 1
+
+      - step: "Setup - get receivable account type"
+        action: "ref"
+        save_as: "rec_type"
+        xml_id: "account.data_account_type_receivable"
+
+      - step: "Setup - get revenue account type"
+        action: "ref"
+        save_as: "rev_type"
+        xml_id: "account.data_account_type_revenue"
+
+      - step: "Setup - get liquidity account type"
+        action: "ref"
+        save_as: "liq_type"
+        xml_id: "account.data_account_type_liquidity"
+
+      - step: "Setup - create receivable account"
+        action: "create"
+        model: "account.account"
+        save_as: "ci_account"
+        values:
+          name: "TRB Receivable C"
+          code: "TRBRC"
+          user_type_id: "REC: rec_type.id"
+          reconcile: true
+
+      - step: "Setup - create income account"
+        action: "create"
+        model: "account.account"
+        save_as: "account"
+        values:
+          name: "TRB Income C"
+          code: "TRBIC"
+          user_type_id: "REC: rev_type.id"
+
+      - step: "Setup - create liquidity account"
+        action: "create"
+        model: "account.account"
+        save_as: "liq_account"
+        values:
+          name: "TRB Liquidity C"
+          code: "TRBLC"
+          user_type_id: "REC: liq_type.id"
+
+      - step: "Setup - create bank journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "bank_journal"
+        values:
+          name: "TRB Bank C"
+          code: "TBC"
+          type: "bank"
+          default_account_id: "REC: liq_account.id"
+
+      - step: "Setup - create customer invoice type"
+        action: "create"
+        model: "customer_invoice_type"
+        save_as: "ci_type"
+        values:
+          name: "TRB Invoice Type C"
+          code: "TRBTC"
+          journal_id: "REC: ci_journal.id"
+          receivable_account_id: "REC: ci_account.id"
+
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "TRB Grade Type C"
+          code: "TRBGTC"
+          sequence: 10
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "2024/2025 TRB C"
+          code: "TRBAYC"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+
+      - step: "Setup - create academic term"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Semester TRB C"
+          code: "TRBSMC"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "TRB School C"
+          code: "TRBSCC"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "TRB Grade C"
+          code: "TRBGC"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class"
+        values:
+          name: "TRB Class C"
+          code: "TRBCLC"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+
+      - step: "Setup - create student contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact"
+        values:
+          name: "TRB Contact C"
+
+      - step: "Setup - create student"
+        action: "create"
+        model: "school_student"
+        save_as: "student"
+        values:
+          name: "TRB Student C"
+          code: "TRBSTC"
+          contact_id: "REC: contact.id"
+          school_id: "REC: school.id"
+
+      - step: "Create enrollment"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment"
+        values:
+          customer_invoice_type_id: "REC: ci_type.id"
+          receivable_account_id: "REC: ci_account.id"
+          receivable_journal_id: "REC: ci_journal.id"
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          student_id: "REC: student.id"
+          currency_id: "REC: company.currency_id.id"
+
+      - step: "Setup - create product"
+        action: "create"
+        model: "product.product"
+        save_as: "product"
+        values:
+          name: "TRB Fee C"
+          type: "service"
+          list_price: 1000000.0
+
+      - step: "Create payment term term_a"
+        action: "create"
+        model: "school_enrollment_payment_term"
+        save_as: "term_a"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          name: "Term term_a"
+          sequence: 10
+
+      - step: "Create detail on term_a"
+        action: "create"
+        model: "school_enrollment_payment_term_detail"
+        save_as: "detail_term_a"
+        values:
+          term_id: "REC: term_a.id"
+          product_id: "REC: product.id"
+          name: "Fee term_a"
+          account_id: "REC: account.id"
+          uom_quantity: 1.0
+          uom_id: "REF: uom.product_uom_unit"
+          price_unit: 600000.0
+
+      - step: "Confirm enrollment"
+        action: "call"
+        target: "enrollment"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+
+      - step: "Assert enrollment waits for approval (refresh, T-04)"
+        action: "assert"
+        target: "enrollment"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve enrollment"
+        action: "call"
+        target: "enrollment"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create customer invoice from term_a"
+        action: "call"
+        target: "term_a"
+        method: "action_create_invoice"
+        as_user: "base.user_admin"
+
+      - step: "Get the invoice of term_a"
+        action: "search"
+        model: "customer_invoice"
+        save_as: "invoice_term_a"
+        domain: [["id", "=", "REC: term_a.customer_invoice_id.id"]]
+        expect_count: 1
+
+      - step: "Cancel the customer invoice"
+        action: "call"
+        target: "invoice_term_a"
+        method: "action_cancel"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+
+      - step: "Assert a cancelled invoice settles nothing"
+        action: "assert"
+        target: "term_a"
+        asserts:
+          amount_total:
+            type: "value"
+            expected: 600000.0
+          amount_paid:
+            type: "value"
+            expected: 0.0
+          amount_residual:
+            type: "value"
+            expected: 600000.0
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 600000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 0.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_outstanding:
+            type: "value"
+            expected: 600000.0
+
+      - step: "Assert the header stays unpaid"
+        action: "assert"
+        target: "enrollment"
+        asserts:
+          payment_status:
+            type: "value"
+            expected: "unpaid"
+          amount_total:
+            type: "value"
+            expected: 600000.0
+          amount_paid:
+            type: "value"
+            expected: 0.0
+          amount_residual:
+            type: "value"
+            expected: 600000.0
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 600000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 0.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_outstanding:
+            type: "value"
+            expected: 600000.0
+
+  - name: "Manual term is settled outside the system"
+    steps:
+      - step: "Setup - get sale journal"
+        action: "search"
+        model: "account.journal"
+        save_as: "ci_journal"
+        domain: [["type", "=", "sale"]]
+        limit: 1
+
+      - step: "Setup - get receivable account type"
+        action: "ref"
+        save_as: "rec_type"
+        xml_id: "account.data_account_type_receivable"
+
+      - step: "Setup - get revenue account type"
+        action: "ref"
+        save_as: "rev_type"
+        xml_id: "account.data_account_type_revenue"
+
+      - step: "Setup - get liquidity account type"
+        action: "ref"
+        save_as: "liq_type"
+        xml_id: "account.data_account_type_liquidity"
+
+      - step: "Setup - create receivable account"
+        action: "create"
+        model: "account.account"
+        save_as: "ci_account"
+        values:
+          name: "TRB Receivable D"
+          code: "TRBRD"
+          user_type_id: "REC: rec_type.id"
+          reconcile: true
+
+      - step: "Setup - create income account"
+        action: "create"
+        model: "account.account"
+        save_as: "account"
+        values:
+          name: "TRB Income D"
+          code: "TRBID"
+          user_type_id: "REC: rev_type.id"
+
+      - step: "Setup - create liquidity account"
+        action: "create"
+        model: "account.account"
+        save_as: "liq_account"
+        values:
+          name: "TRB Liquidity D"
+          code: "TRBLD"
+          user_type_id: "REC: liq_type.id"
+
+      - step: "Setup - create bank journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "bank_journal"
+        values:
+          name: "TRB Bank D"
+          code: "TBD"
+          type: "bank"
+          default_account_id: "REC: liq_account.id"
+
+      - step: "Setup - create customer invoice type"
+        action: "create"
+        model: "customer_invoice_type"
+        save_as: "ci_type"
+        values:
+          name: "TRB Invoice Type D"
+          code: "TRBTD"
+          journal_id: "REC: ci_journal.id"
+          receivable_account_id: "REC: ci_account.id"
+
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "TRB Grade Type D"
+          code: "TRBGTD"
+          sequence: 10
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "2024/2025 TRB D"
+          code: "TRBAYD"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+
+      - step: "Setup - create academic term"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Semester TRB D"
+          code: "TRBSMD"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "TRB School D"
+          code: "TRBSCD"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "TRB Grade D"
+          code: "TRBGD"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class"
+        values:
+          name: "TRB Class D"
+          code: "TRBCLD"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+
+      - step: "Setup - create student contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact"
+        values:
+          name: "TRB Contact D"
+
+      - step: "Setup - create student"
+        action: "create"
+        model: "school_student"
+        save_as: "student"
+        values:
+          name: "TRB Student D"
+          code: "TRBSTD"
+          contact_id: "REC: contact.id"
+          school_id: "REC: school.id"
+
+      - step: "Create enrollment"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment"
+        values:
+          customer_invoice_type_id: "REC: ci_type.id"
+          receivable_account_id: "REC: ci_account.id"
+          receivable_journal_id: "REC: ci_journal.id"
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          student_id: "REC: student.id"
+          currency_id: "REC: company.currency_id.id"
+
+      - step: "Setup - create product"
+        action: "create"
+        model: "product.product"
+        save_as: "product"
+        values:
+          name: "TRB Fee D"
+          type: "service"
+          list_price: 1000000.0
+
+      - step: "Create payment term term_a"
+        action: "create"
+        model: "school_enrollment_payment_term"
+        save_as: "term_a"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          name: "Term term_a"
+          sequence: 10
+
+      - step: "Create detail on term_a"
+        action: "create"
+        model: "school_enrollment_payment_term_detail"
+        save_as: "detail_term_a"
+        values:
+          term_id: "REC: term_a.id"
+          product_id: "REC: product.id"
+          name: "Fee term_a"
+          account_id: "REC: account.id"
+          uom_quantity: 1.0
+          uom_id: "REF: uom.product_uom_unit"
+          price_unit: 600000.0
+
+      - step: "Confirm enrollment"
+        action: "call"
+        target: "enrollment"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+
+      - step: "Assert enrollment waits for approval (refresh, T-04)"
+        action: "assert"
+        target: "enrollment"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve enrollment"
+        action: "call"
+        target: "enrollment"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Mark the term as manual"
+        action: "call"
+        target: "term_a"
+        method: "action_mark_as_manual"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "manual"
+
+      - step: "Assert the manual term is settled without payment"
+        action: "assert"
+        target: "term_a"
+        asserts:
+          amount_total:
+            type: "value"
+            expected: 600000.0
+          amount_paid:
+            type: "value"
+            expected: 600000.0
+          amount_residual:
+            type: "value"
+            expected: 0.0
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 600000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 0.0
+          amount_other_credit:
+            type: "value"
+            expected: 600000.0
+          amount_outstanding:
+            type: "value"
+            expected: 0.0
+
+      - step: "Assert the header is paid"
+        action: "assert"
+        target: "enrollment"
+        asserts:
+          payment_status:
+            type: "value"
+            expected: "paid"
+          amount_total:
+            type: "value"
+            expected: 600000.0
+          amount_paid:
+            type: "value"
+            expected: 600000.0
+          amount_residual:
+            type: "value"
+            expected: 0.0
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 600000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 0.0
+          amount_other_credit:
+            type: "value"
+            expected: 600000.0
+          amount_outstanding:
+            type: "value"
+            expected: 0.0
+
+  - name: "Cancelled enrollment zeroes the breakdown"
+    steps:
+      - step: "Setup - get sale journal"
+        action: "search"
+        model: "account.journal"
+        save_as: "ci_journal"
+        domain: [["type", "=", "sale"]]
+        limit: 1
+
+      - step: "Setup - get receivable account type"
+        action: "ref"
+        save_as: "rec_type"
+        xml_id: "account.data_account_type_receivable"
+
+      - step: "Setup - get revenue account type"
+        action: "ref"
+        save_as: "rev_type"
+        xml_id: "account.data_account_type_revenue"
+
+      - step: "Setup - get liquidity account type"
+        action: "ref"
+        save_as: "liq_type"
+        xml_id: "account.data_account_type_liquidity"
+
+      - step: "Setup - create receivable account"
+        action: "create"
+        model: "account.account"
+        save_as: "ci_account"
+        values:
+          name: "TRB Receivable E"
+          code: "TRBRE"
+          user_type_id: "REC: rec_type.id"
+          reconcile: true
+
+      - step: "Setup - create income account"
+        action: "create"
+        model: "account.account"
+        save_as: "account"
+        values:
+          name: "TRB Income E"
+          code: "TRBIE"
+          user_type_id: "REC: rev_type.id"
+
+      - step: "Setup - create liquidity account"
+        action: "create"
+        model: "account.account"
+        save_as: "liq_account"
+        values:
+          name: "TRB Liquidity E"
+          code: "TRBLE"
+          user_type_id: "REC: liq_type.id"
+
+      - step: "Setup - create bank journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "bank_journal"
+        values:
+          name: "TRB Bank E"
+          code: "TBE"
+          type: "bank"
+          default_account_id: "REC: liq_account.id"
+
+      - step: "Setup - create customer invoice type"
+        action: "create"
+        model: "customer_invoice_type"
+        save_as: "ci_type"
+        values:
+          name: "TRB Invoice Type E"
+          code: "TRBTE"
+          journal_id: "REC: ci_journal.id"
+          receivable_account_id: "REC: ci_account.id"
+
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "TRB Grade Type E"
+          code: "TRBGTE"
+          sequence: 10
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "2024/2025 TRB E"
+          code: "TRBAYE"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+
+      - step: "Setup - create academic term"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Semester TRB E"
+          code: "TRBSME"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "TRB School E"
+          code: "TRBSCE"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "TRB Grade E"
+          code: "TRBGE"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class"
+        values:
+          name: "TRB Class E"
+          code: "TRBCLE"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+
+      - step: "Setup - create student contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact"
+        values:
+          name: "TRB Contact E"
+
+      - step: "Setup - create student"
+        action: "create"
+        model: "school_student"
+        save_as: "student"
+        values:
+          name: "TRB Student E"
+          code: "TRBSTE"
+          contact_id: "REC: contact.id"
+          school_id: "REC: school.id"
+
+      - step: "Create enrollment"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment"
+        values:
+          customer_invoice_type_id: "REC: ci_type.id"
+          receivable_account_id: "REC: ci_account.id"
+          receivable_journal_id: "REC: ci_journal.id"
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          student_id: "REC: student.id"
+          currency_id: "REC: company.currency_id.id"
+
+      - step: "Setup - create product"
+        action: "create"
+        model: "product.product"
+        save_as: "product"
+        values:
+          name: "TRB Fee E"
+          type: "service"
+          list_price: 1000000.0
+
+      - step: "Create payment term term_a"
+        action: "create"
+        model: "school_enrollment_payment_term"
+        save_as: "term_a"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          name: "Term term_a"
+          sequence: 10
+
+      - step: "Create detail on term_a"
+        action: "create"
+        model: "school_enrollment_payment_term_detail"
+        save_as: "detail_term_a"
+        values:
+          term_id: "REC: term_a.id"
+          product_id: "REC: product.id"
+          name: "Fee term_a"
+          account_id: "REC: account.id"
+          uom_quantity: 1.0
+          uom_id: "REF: uom.product_uom_unit"
+          price_unit: 600000.0
+
+      - step: "Confirm enrollment"
+        action: "call"
+        target: "enrollment"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+
+      - step: "Assert enrollment waits for approval (refresh, T-04)"
+        action: "assert"
+        target: "enrollment"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve enrollment"
+        action: "call"
+        target: "enrollment"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Cancel the enrollment"
+        action: "call"
+        target: "enrollment"
+        method: "action_cancel"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+
+      - step: "Assert the cancelled term is not counted"
+        action: "assert"
+        target: "term_a"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancelled"
+          amount_paid:
+            type: "value"
+            expected: 0.0
+          amount_residual:
+            type: "value"
+            expected: 0.0
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 0.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 0.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_outstanding:
+            type: "value"
+            expected: 0.0
+
+      - step: "Assert the header is empty"
+        action: "assert"
+        target: "enrollment"
+        asserts:
+          amount_total:
+            type: "value"
+            expected: 0.0
+          payment_status:
+            type: "value"
+            expected: "no_payment"
+          amount_paid:
+            type: "value"
+            expected: 0.0
+          amount_residual:
+            type: "value"
+            expected: 0.0
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 0.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 0.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_outstanding:
+            type: "value"
+            expected: 0.0
+
+  - name: "Payments Received use the invoice currency"
+    steps:
+      - step: "Setup - get sale journal"
+        action: "search"
+        model: "account.journal"
+        save_as: "ci_journal"
+        domain: [["type", "=", "sale"]]
+        limit: 1
+
+      - step: "Setup - get receivable account type"
+        action: "ref"
+        save_as: "rec_type"
+        xml_id: "account.data_account_type_receivable"
+
+      - step: "Setup - get revenue account type"
+        action: "ref"
+        save_as: "rev_type"
+        xml_id: "account.data_account_type_revenue"
+
+      - step: "Setup - get liquidity account type"
+        action: "ref"
+        save_as: "liq_type"
+        xml_id: "account.data_account_type_liquidity"
+
+      - step: "Setup - create receivable account"
+        action: "create"
+        model: "account.account"
+        save_as: "ci_account"
+        values:
+          name: "TRB Receivable F"
+          code: "TRBRF"
+          user_type_id: "REC: rec_type.id"
+          reconcile: true
+
+      - step: "Setup - create income account"
+        action: "create"
+        model: "account.account"
+        save_as: "account"
+        values:
+          name: "TRB Income F"
+          code: "TRBIF"
+          user_type_id: "REC: rev_type.id"
+
+      - step: "Setup - create liquidity account"
+        action: "create"
+        model: "account.account"
+        save_as: "liq_account"
+        values:
+          name: "TRB Liquidity F"
+          code: "TRBLF"
+          user_type_id: "REC: liq_type.id"
+
+      - step: "Setup - create bank journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "bank_journal"
+        values:
+          name: "TRB Bank F"
+          code: "TBF"
+          type: "bank"
+          default_account_id: "REC: liq_account.id"
+
+      - step: "Setup - create customer invoice type"
+        action: "create"
+        model: "customer_invoice_type"
+        save_as: "ci_type"
+        values:
+          name: "TRB Invoice Type F"
+          code: "TRBTF"
+          journal_id: "REC: ci_journal.id"
+          receivable_account_id: "REC: ci_account.id"
+
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "TRB Grade Type F"
+          code: "TRBGTF"
+          sequence: 10
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "2024/2025 TRB F"
+          code: "TRBAYF"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+
+      - step: "Setup - create academic term"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Semester TRB F"
+          code: "TRBSMF"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "TRB School F"
+          code: "TRBSCF"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "TRB Grade F"
+          code: "TRBGF"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class"
+        values:
+          name: "TRB Class F"
+          code: "TRBCLF"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+
+      - step: "Setup - create student contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact"
+        values:
+          name: "TRB Contact F"
+
+      - step: "Setup - create student"
+        action: "create"
+        model: "school_student"
+        save_as: "student"
+        values:
+          name: "TRB Student F"
+          code: "TRBSTF"
+          contact_id: "REC: contact.id"
+          school_id: "REC: school.id"
+
+      - step: "Setup - create foreign currency"
+        action: "create"
+        model: "res.currency"
+        save_as: "foreign"
+        values:
+          name: "XTA"
+          symbol: "X"
+
+      - step: "Setup - create foreign currency rate"
+        action: "create"
+        model: "res.currency.rate"
+        save_as: "rate"
+        values:
+          currency_id: "REC: foreign.id"
+          name: "2024-01-01"
+          rate: 2.0
+
+      - step: "Create enrollment"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "enrollment"
+        values:
+          customer_invoice_type_id: "REC: ci_type.id"
+          receivable_account_id: "REC: ci_account.id"
+          receivable_journal_id: "REC: ci_journal.id"
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          student_id: "REC: student.id"
+          currency_id: "REC: foreign.id"
+
+      - step: "Setup - create product"
+        action: "create"
+        model: "product.product"
+        save_as: "product"
+        values:
+          name: "TRB Fee F"
+          type: "service"
+          list_price: 1000000.0
+
+      - step: "Create payment term term_a"
+        action: "create"
+        model: "school_enrollment_payment_term"
+        save_as: "term_a"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          name: "Term term_a"
+          sequence: 10
+
+      - step: "Create detail on term_a"
+        action: "create"
+        model: "school_enrollment_payment_term_detail"
+        save_as: "detail_term_a"
+        values:
+          term_id: "REC: term_a.id"
+          product_id: "REC: product.id"
+          name: "Fee term_a"
+          account_id: "REC: account.id"
+          uom_quantity: 1.0
+          uom_id: "REF: uom.product_uom_unit"
+          price_unit: 600000.0
+
+      - step: "Confirm enrollment"
+        action: "call"
+        target: "enrollment"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+
+      - step: "Assert enrollment waits for approval (refresh, T-04)"
+        action: "assert"
+        target: "enrollment"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve enrollment"
+        action: "call"
+        target: "enrollment"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create customer invoice from term_a"
+        action: "call"
+        target: "term_a"
+        method: "action_create_invoice"
+        as_user: "base.user_admin"
+
+      - step: "Get the invoice of term_a"
+        action: "search"
+        model: "customer_invoice"
+        save_as: "invoice_term_a"
+        domain: [["id", "=", "REC: term_a.customer_invoice_id.id"]]
+        expect_count: 1
+
+      - step: "Confirm invoice of term_a"
+        action: "call"
+        target: "invoice_term_a"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve invoice of term_a"
+        action: "call"
+        target: "invoice_term_a"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create a bank payment entry"
+        action: "create"
+        model: "account.move"
+        save_as: "payment_move"
+        values:
+          journal_id: "REC: bank_journal.id"
+          date: 2026-08-28
+          ref: "TRB payment"
+          line_ids:
+            - - 0
+              - 0
+              - name: "TRB payment - Liquidity"
+                account_id: "REC: liq_account.id"
+                partner_id: "EVAL: registry['invoice_term_a'].partner_id.id"
+                debit: 150000.0
+                credit: 0.0
+                currency_id: "REC: foreign.id"
+                amount_currency: 300000.0
+            - - 0
+              - 0
+              - name: "TRB payment - Receivable"
+                account_id: "REC: ci_account.id"
+                partner_id: "EVAL: registry['invoice_term_a'].partner_id.id"
+                debit: 0.0
+                credit: 150000.0
+                currency_id: "REC: foreign.id"
+                amount_currency: -300000.0
+
+      - step: "Post the payment"
+        action: "call"
+        target: "payment_move"
+        method: "action_post"
+        asserts:
+          state:
+            type: "value"
+            expected: "posted"
+
+      - step: "Find the receivable item of the payment"
+        action: "search"
+        model: "account.move.line"
+        save_as: "payment_line"
+        domain:
+          [
+            ["move_id", "=", "REC: payment_move.id"],
+            ["account_id", "=", "REC: ci_account.id"],
+          ]
+        expect_count: 1
+
+      - step: "Find both receivable items"
+        action: "search"
+        model: "account.move.line"
+        save_as: "reconcile_lines"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              [
+                "REC: payment_line.id",
+                "REC: invoice_term_a.receivable_move_line_id.id",
+              ],
+            ],
+          ]
+        expect_count: 2
+
+      - step: "Reconcile the payment against the invoice"
+        action: "call"
+        target: "reconcile_lines"
+        method: "reconcile"
+
+      - step: "Assert payments are counted in the invoice currency"
+        action: "assert"
+        target: "term_a"
+        asserts:
+          amount_total:
+            type: "value"
+            expected: 600000.0
+          amount_paid:
+            type: "value"
+            expected: 300000.0
+          amount_residual:
+            type: "value"
+            expected: 300000.0
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 600000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 300000.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_outstanding:
+            type: "value"
+            expected: 300000.0
+
+      - step: "Assert the header follows"
+        action: "assert"
+        target: "enrollment"
+        asserts:
+          amount_total:
+            type: "value"
+            expected: 600000.0
+          amount_paid:
+            type: "value"
+            expected: 300000.0
+          amount_residual:
+            type: "value"
+            expected: 300000.0
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 600000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 300000.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_outstanding:
+            type: "value"
+            expected: 300000.0

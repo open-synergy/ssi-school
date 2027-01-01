@@ -23,6 +23,8 @@ See open-synergy/ssi-school#168.
 
 import logging
 
+from openupgradelib import openupgrade
+
 _logger = logging.getLogger(__name__)
 
 
@@ -54,13 +56,14 @@ def _migrate_father_id(cr):
 
     :param cr: database cursor
     """
-    cr.execute(
+    openupgrade.logged_query(
+        cr,
         "UPDATE res_partner rp "
         "SET father_id = ss.father_id "
         "FROM school_student ss "
         "WHERE rp.id = ss.contact_id "
         "AND ss.father_id IS NOT NULL "
-        "AND rp.father_id IS NULL"
+        "AND rp.father_id IS NULL",
     )
     cr.execute(
         "SELECT ss.id, ss.contact_id, ss.father_id, rp.father_id "
@@ -91,13 +94,14 @@ def _migrate_mother_id(cr):
 
     :param cr: database cursor
     """
-    cr.execute(
+    openupgrade.logged_query(
+        cr,
         "UPDATE res_partner rp "
         "SET mother_id = ss.mother_id "
         "FROM school_student ss "
         "WHERE rp.id = ss.contact_id "
         "AND ss.mother_id IS NOT NULL "
-        "AND rp.mother_id IS NULL"
+        "AND rp.mother_id IS NULL",
     )
     cr.execute(
         "SELECT ss.id, ss.contact_id, ss.mother_id, rp.mother_id "
@@ -128,13 +132,14 @@ def _migrate_guardian_id(cr):
 
     :param cr: database cursor
     """
-    cr.execute(
+    openupgrade.logged_query(
+        cr,
         "UPDATE res_partner rp "
         "SET guardian_id = ss.guardian_id "
         "FROM school_student ss "
         "WHERE rp.id = ss.contact_id "
         "AND ss.guardian_id IS NOT NULL "
-        "AND rp.guardian_id IS NULL"
+        "AND rp.guardian_id IS NULL",
     )
     cr.execute(
         "SELECT ss.id, ss.contact_id, ss.guardian_id, rp.guardian_id "
@@ -156,7 +161,8 @@ def _migrate_guardian_id(cr):
         )
 
 
-def migrate(cr, version):
+@openupgrade.migrate()
+def migrate(env, version):
     """Rescue the student family data before the fields become related.
 
     Entry point called by Odoo before this version is loaded. Does nothing
@@ -164,13 +170,14 @@ def migrate(cr, version):
     ``school_student.father_id`` column is already gone; otherwise the three
     family columns are copied onto the linked ``res.partner`` rows.
 
-    :param cr: database cursor
+    :param env: the migration environment
     :param version: version the module is upgraded from, or a falsy value
         on a fresh install
     """
     if not version:
         # Fresh install, nothing to rescue.
         return
+    cr = env.cr
     if not _column_exists(cr, "school_student", "father_id"):
         # Column never existed (unexpected) or was already migrated.
         return

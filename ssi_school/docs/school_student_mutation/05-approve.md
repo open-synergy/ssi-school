@@ -1,6 +1,6 @@
 # Approve Student Class Mutation
 
-> **Module:** ssi_school\
+> **Module:** `ssi_school`\
 > **Model:** `school_student_mutation`\
 > **Menu:** School > Student Activities > Student Class Mutations\
 > **Actor:** approver on the pending approval level\

@@ -1,6 +1,6 @@
 # Delete Enrollment Payment Template
 
-> **Module:** ssi_school\
+> **Module:** `ssi_school`\
 > **Model:** `school_enrollment_payment_template`\
 > **Menu:** School > Configuration > Enrollment > Payment Templates\
 > **Actor:** user in group `Enrollment Payment Template`\

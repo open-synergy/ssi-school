@@ -495,9 +495,9 @@ Solution: Select a Grade Class that belongs to the selected Grade and School
     def _fill_random_candidate(self):
         """Draw random eligible students until the batch is full.
 
-        The number of free slots is ``capacity`` minus the students
-        already listed in ``candidate_student_ids`` plus
-        ``enrolled_count``, floored at zero; the method returns without
+        The number of free slots is ``capacity`` minus the distinct
+        students listed as candidates or already enrolled under this
+        batch, floored at zero; the method returns without
         doing anything when no slot is left. Candidates are drawn with
         ``random.sample`` out of ``allowed_student_ids`` minus the
         students already picked and those already enrolled in the batch,
@@ -507,10 +507,8 @@ Solution: Select a Grade Class that belongs to the selected Grade and School
         :raises ValueError: ``self`` is not a single record.
         """
         self.ensure_one()
-        slot = max(
-            self.capacity - (len(self.candidate_student_ids) + self.enrolled_count),
-            0,
-        )
+        taken = self.candidate_student_ids | self.enrollment_ids.student_id
+        slot = max(self.capacity - len(taken), 0)
         if not slot:
             return
         pool = (
@@ -772,6 +770,7 @@ cancel/adjust the enrollment(s) manually before generating
         policy_field = [
             "confirm_ok",
             "approve_ok",
+            "open_ok",
             "done_ok",
             "cancel_ok",
             "reject_ok",

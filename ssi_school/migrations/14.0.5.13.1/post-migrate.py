@@ -27,12 +27,13 @@ See open-synergy/ssi-school#79 and open-synergy/ssi-school#184.
 
 import logging
 
-from odoo import SUPERUSER_ID, api
+from openupgradelib import openupgrade
 
 _logger = logging.getLogger(__name__)
 
 
-def migrate(cr, version):
+@openupgrade.migrate()
+def migrate(env, version):
     """Relink every grade chain so that it stays inside its grade type.
 
     Entry point called by Odoo after this version is loaded. Does nothing
@@ -43,7 +44,7 @@ def migrate(cr, version):
     the ORM instead of SQL: that algorithm stays the single source of
     truth.
 
-    :param cr: database cursor
+    :param env: the migration environment
     :param version: version the module is upgraded from, or a falsy value
         on a fresh install
     :return: nothing; rewrites ``previous_grade_id`` and
@@ -52,7 +53,6 @@ def migrate(cr, version):
     if not version:
         # Fresh install: no legacy chain to repair.
         return
-    env = api.Environment(cr, SUPERUSER_ID, {})
     grade_model = env["school_grade"]
     grade_model._recompute_next_previous()
     _logger.info(

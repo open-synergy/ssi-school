@@ -1,9 +1,9 @@
 # Reset Document Number — Enrollment
 
-> **Module:** ssi*school\
+> **Module:** `ssi_school`\
 > **Model:** `school_enrollment`\
 > **Menu:** School > Student Activities > Enrollments\
-> **Actor:** user in group \_Enrollment — Validator*\
+> **Actor:** user in group `Enrollment — Validator`\
 > **Requires:** `01-create`
 
 ## Pre-Condition

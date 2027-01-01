@@ -20,3 +20,7 @@ module name-wizard-tanpa-notasi-titik|wizards/school_enrollment_payment_term_dup
 module name-wizard-tanpa-kata-wizard|wizards/school_enrollment_copy_payment_term.py: _name 'school_enrollment.wizard_copy_payment_term' memuat kata 'wizard' -- _name wizard warisan; mengubahnya memutus ir.model.access, view, dan action yang sudah merujuk XML ID model_<nama> (issue #256, Keputusan Desain).
 module name-wizard-tanpa-kata-wizard|wizards/school_enrollment_create_due_invoice.py: _name 'school_enrollment.wizard_create_due_invoice' memuat kata 'wizard' -- _name wizard warisan; mengubahnya memutus ir.model.access, view, dan action yang sudah merujuk XML ID model_<nama> (issue #256, Keputusan Desain).
 module name-wizard-tanpa-kata-wizard|wizards/school_enrollment_payment_term_duplicate.py: _name 'school_enrollment_payment_term.wizard_duplicate' memuat kata 'wizard' -- _name wizard warisan; mengubahnya memutus ir.model.access, view, dan action yang sudah merujuk XML ID model_<nama> (issue #256, Keputusan Desain).
+
+# Standalone term list (create/edit/delete="false") has nothing to reorder;
+# a handle column there would be a dead control. See open-synergy/ssi-school#502.
+module tree-model-ber-field-sequence-kolom-pertama-field-name-seque|views/school_enrollment_payment_term_views.xml tree school_enrollment_payment_term -- the standalone term list is read-only (create, edit, delete all false), so a drag handle cannot be used (issue #502).

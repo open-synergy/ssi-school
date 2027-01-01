@@ -452,15 +452,8 @@ odoo.define("ssi_school.school_tour", function (require) {
                     },
                 },
 
-                // ── Flow 5 — Click OK to confirm.
-                // Odoo 14.0 core wraps ONLY "Archive" in Dialog.confirm
-                // (list_controller.js _getActionMenuItems); "Unarchive"
-                // calls _toggleArchiveState(false) directly with no
-                // dialog at all -- verified via CI RPC log:
-                // action_unarchive fires immediately after the click,
-                // modal_displayed stays 0. There is therefore no OK
-                // step to click here; the IK's Flow 5 does not apply to
-                // this specific action in this Odoo series.
+                // ── Flow 4 (cont.) -- "Unarchive" opens no confirmation
+                // dialog, so the IK has no OK step.
                 //
                 // Gerbang wajib (patterns.md §P): tanpa ini, langkah
                 // berikutnya (buka Filters lalu matikan facet Archived)

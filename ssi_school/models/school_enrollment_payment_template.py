@@ -2,7 +2,8 @@
 # Copyright 2023 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import ValidationError
 
 
 class SchoolEnrollmentPaymentTemplate(
@@ -161,6 +162,33 @@ class SchoolEnrollmentPaymentTemplate(
         string="Product Python Code",
         help="Python code that sets `result` to the allowed product recordset.",
     )
+
+    @api.constrains("recognition_journal_id", "journal_id")
+    def _check_recognition_journal_differs(self):
+        """Keep the recognition journal apart from the invoice journal.
+
+        The recognition move is numbered by its journal sequence, which
+        collides with the numbers of the invoices posted in the same
+        journal.
+
+        :raises ValidationError: when both fields hold the same journal
+        :return: None
+        """
+        for record in self:
+            journal = record.recognition_journal_id
+            if journal and journal == record.journal_id:
+                error_message = (
+                    _(
+                        """
+Context: Set payment template recognition journal
+Database ID: %s
+Problem: Recognition Journal '%s' is also the Receivable Journal
+Solution: Select a Recognition Journal other than the Receivable Journal
+"""
+                    )
+                    % (record.id, journal.name)
+                )
+                raise ValidationError(error_message)
 
     @api.onchange("school_id")
     def onchange_grade_id(self):

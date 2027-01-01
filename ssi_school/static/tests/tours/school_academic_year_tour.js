@@ -455,15 +455,8 @@ odoo.define("ssi_school.school_academic_year_tour", function (require) {
                     },
                 },
 
-                // ── Flow 5 (IK text) -- "Click OK to confirm." Verified
-                // against Odoo 14.0 core
-                // (web/static/src/js/views/list/list_controller.js
-                // `_getActionMenuItems`): only the "Archive" action
-                // wraps its callback in `Dialog.confirm(...)`;
-                // "Unarchive" calls `_toggleArchiveState(false)` directly
-                // with no confirmation dialog. There is therefore no
-                // dialog step to add here -- known IK inaccuracy also
-                // documented in ssi_customer_invoice_export_type_tour.js.
+                // ── Flow 4 (cont.) -- "Unarchive" opens no confirmation
+                // dialog, so the IK has no OK step.
                 //
                 // Gerbang wajib (patterns.md §P): tanpa ini, langkah
                 // berikutnya (buka Filters lalu matikan facet Archived)

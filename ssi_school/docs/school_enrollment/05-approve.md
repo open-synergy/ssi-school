@@ -1,6 +1,6 @@
 # Approve Enrollment
 
-> **Module:** ssi_school\
+> **Module:** `ssi_school`\
 > **Model:** `school_enrollment`\
 > **Menu:** School > Student Activities > Enrollments\
 > **Actor:** approver on the pending approval level\

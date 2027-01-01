@@ -40,6 +40,8 @@ class SchoolEnrollment(models.Model):
     _journal_id_field_name = "recognition_journal_id"
     _move_id_field_name = "recognition_move_id"
     _accounting_date_field_name = "recognition_date"
+    # Keep the move named "/" so it is numbered by the recognition journal
+    _number_field_name = False
 
     # Multiple Approval Attribute
     _approval_from_state = "draft"
@@ -496,7 +498,9 @@ class SchoolEnrollment(models.Model):
         currency_field="currency_id",
         help=(
             "Total billing amount of the payment terms that are "
-            "neither cancelled nor voided."
+            "neither cancelled nor voided. Extracurricular fees "
+            "billed standalone are invoiced separately and are not "
+            "included."
         ),
     )
     amount_paid = fields.Monetary(
@@ -534,8 +538,7 @@ class SchoolEnrollment(models.Model):
         help=(
             "Total effective deduction of this enrollment, "
             "both already and not yet deducted from the invoices. "
-            "Filled by the extension modules through the "
-            "``_get_amount_deduction`` hook."
+            "Sum of the Total Deduction of the payment terms."
         ),
     )
     amount_net = fields.Monetary(
@@ -557,9 +560,8 @@ class SchoolEnrollment(models.Model):
         currency_field="currency_id",
         help=(
             "Part of the deduction that is already reconciled "
-            "to the invoices of this enrollment. Filled by the "
-            "extension modules through the "
-            "``_get_amount_deducted`` hook."
+            "to the invoices of this enrollment. Sum of the "
+            "Deducted amount of the payment terms."
         ),
     )
     amount_deduction_pending = fields.Monetary(
@@ -605,7 +607,9 @@ class SchoolEnrollment(models.Model):
         compute_sudo=True,
         currency_field="currency_id",
         help=(
-            "Amount the student still has to pay: Residual " "minus Deduction Pending."
+            "Amount the student still has to pay: Residual minus "
+            "Deduction Pending. A negative value means the student "
+            "has overpaid."
         ),
     )
     payment_status = fields.Selection(
@@ -704,63 +708,35 @@ class SchoolEnrollment(models.Model):
         "payment_term_ids",
         "payment_term_ids.state",
         "payment_term_ids.amount_total",
-        "payment_term_ids.amount_unrealized",
-        "payment_term_ids.customer_invoice_id",
+        "payment_term_ids.amount_paid",
+        "payment_term_ids.amount_residual",
     )
     def _compute_amount(self):
         """Aggregate billing totals from the counted payment terms.
 
         A term counts toward the totals when its ``state`` is
-        neither ``cancelled`` nor ``voided``. ``amount_total`` sums
-        the ``amount_total`` of the counted terms; ``amount_paid``
-        sums, for the counted terms that carry a
-        ``customer_invoice_id``, ``amount_total`` minus
-        ``amount_unrealized`` -- terms without an invoice contribute
-        nothing; ``amount_residual`` is the difference between the
-        two.
+        neither ``cancelled`` nor ``voided``. ``amount_total``,
+        ``amount_paid``, and ``amount_residual`` are the sums of the
+        same-named fields of the counted terms.
 
         :return: None
         """
         for record in self:
-            amount_total = amount_paid = 0.0
-            counted_terms = record.payment_term_ids.filtered(
-                lambda term: term.state not in ("cancelled", "voided")
-            )
-            for term in counted_terms:
-                amount_total += term.amount_total
-                if term.customer_invoice_id:
-                    amount_paid += term.amount_total - term.amount_unrealized
-            record.amount_total = amount_total
-            record.amount_paid = amount_paid
-            record.amount_residual = amount_total - amount_paid
+            counted_terms = record._get_counted_payment_terms()
+            record.amount_total = sum(counted_terms.mapped("amount_total"))
+            record.amount_paid = sum(counted_terms.mapped("amount_paid"))
+            record.amount_residual = sum(counted_terms.mapped("amount_residual"))
 
-    def _get_amount_deduction(self):
-        """Return the total effective deduction of the enrollment.
+    def _get_counted_payment_terms(self):
+        """Return the payment terms that count toward the billing totals.
 
-        Extension hook. The base implementation returns ``0.0``;
-        extension modules call ``super()`` and add their own
-        deduction, both the part already deducted from the invoices
-        and the part not yet deducted.
-
-        :return: Total effective deduction.
-        :rtype: float
+        :return: ``school_enrollment_payment_term`` recordset whose
+            ``state`` is neither ``cancelled`` nor ``voided``
         """
         self.ensure_one()
-        return 0.0
-
-    def _get_amount_deducted(self):
-        """Return the deduction already reconciled to the invoices.
-
-        Extension hook. The base implementation returns ``0.0``;
-        extension modules call ``super()`` and add the deduction
-        that is already reconciled to the invoices of this
-        enrollment.
-
-        :return: Deduction already deducted from the invoices.
-        :rtype: float
-        """
-        self.ensure_one()
-        return 0.0
+        return self.payment_term_ids.filtered(
+            lambda term: term.state not in ("cancelled", "voided")
+        )
 
     def _get_payment_journal_types(self):
         """Return the journal types that count as real payments.
@@ -774,66 +750,44 @@ class SchoolEnrollment(models.Model):
     @api.depends(
         "currency_id",
         "amount_total",
-        "amount_paid",
         "amount_residual",
         "payment_term_ids.state",
-        "payment_term_ids.customer_invoice_id",
-        (
-            "payment_term_ids.customer_invoice_id."
-            "receivable_move_line_id.matched_credit_ids.amount"
-        ),
-        (
-            "payment_term_ids.customer_invoice_id."
-            "receivable_move_line_id.matched_credit_ids."
-            "credit_move_id.journal_id.type"
-        ),
+        "payment_term_ids.amount_deduction",
+        "payment_term_ids.amount_deducted",
+        "payment_term_ids.amount_payment",
+        "payment_term_ids.amount_other_credit",
     )
     def _compute_amount_deduction(self):
         """Compute the net billing breakdown of the enrollment.
 
-        ``amount_deduction`` and ``amount_deducted`` come from the
-        ``_get_amount_deduction`` and ``_get_amount_deducted`` hooks.
-        ``amount_payment`` sums the partial reconciliations of the
-        receivable journal item of every counted payment term
-        invoice whose paying journal type is one of
-        ``_get_payment_journal_types``. The remaining fields are
-        derived so that ``amount_paid`` always equals
-        ``amount_deducted + amount_payment + amount_other_credit``
-        and ``amount_outstanding`` equals
-        ``amount_net - amount_payment - amount_other_credit``.
-        Extension modules add dependencies by overriding this method
-        with their own ``@api.depends`` and calling ``super()``.
+        ``amount_deduction``, ``amount_deducted``,
+        ``amount_payment``, and ``amount_other_credit`` are the sums
+        of the same-named fields of the counted payment terms, so the
+        header equals the terms by construction. ``amount_net``,
+        ``amount_deduction_pending``, and ``amount_outstanding`` are
+        derived with the same formulas as on the term. Extension
+        modules add a deduction by overriding the hooks of
+        ``school_enrollment_payment_term``; they add dependencies by
+        overriding this method with their own ``@api.depends`` and
+        calling ``super()``.
 
         :return: None
         """
         for record in self:
             round_ = record.currency_id.round
-            journal_types = record._get_payment_journal_types()
-            amount_deduction = round_(record._get_amount_deduction())
-            amount_deducted = round_(record._get_amount_deducted())
-            amount_payment = 0.0
-            counted_terms = record.payment_term_ids.filtered(
-                lambda term: term.state not in ("cancelled", "voided")
-            )
-            for term in counted_terms:
-                invoice = term.customer_invoice_id
-                partials = invoice.receivable_move_line_id.matched_credit_ids
-                for partial in partials:
-                    if partial.credit_move_id.journal_id.type in (journal_types):
-                        amount_payment += partial.amount
-            amount_payment = round_(amount_payment)
+            terms = record._get_counted_payment_terms()
+            amount_deduction = round_(sum(terms.mapped("amount_deduction")))
+            amount_deducted = round_(sum(terms.mapped("amount_deducted")))
+            amount_payment = round_(sum(terms.mapped("amount_payment")))
+            amount_other_credit = round_(sum(terms.mapped("amount_other_credit")))
+            pending = round_(amount_deduction - amount_deducted)
             record.amount_deduction = amount_deduction
             record.amount_net = round_(record.amount_total - amount_deduction)
             record.amount_deducted = amount_deducted
-            record.amount_deduction_pending = round_(amount_deduction - amount_deducted)
+            record.amount_deduction_pending = pending
             record.amount_payment = amount_payment
-            amount_other_credit = round_(
-                record.amount_paid - amount_deducted - amount_payment
-            )
             record.amount_other_credit = amount_other_credit
-            record.amount_outstanding = round_(
-                record.amount_residual - record.amount_deduction_pending
-            )
+            record.amount_outstanding = round_(record.amount_residual - pending)
 
     @api.depends(
         "currency_id",
@@ -1014,6 +968,33 @@ class SchoolEnrollment(models.Model):
             self.recognition_journal_id = (
                 self.payment_template_id.recognition_journal_id
             )
+
+    @api.constrains("recognition_journal_id", "receivable_journal_id")
+    def _check_recognition_journal_differs(self):
+        """Keep the recognition journal apart from the invoice journal.
+
+        The recognition move is numbered by its journal sequence, which
+        collides with the numbers of the invoices posted in the same
+        journal.
+
+        :raises ValidationError: when both fields hold the same journal
+        :return: None
+        """
+        for record in self:
+            journal = record.recognition_journal_id
+            if journal and journal == record.receivable_journal_id:
+                error_message = (
+                    _(
+                        """
+Context: Set enrollment recognition journal
+Database ID: %s
+Problem: Recognition Journal '%s' is also the Receivable Journal
+Solution: Select a Recognition Journal other than the Receivable Journal
+"""
+                    )
+                    % (record.id, journal.name)
+                )
+                raise ValidationError(error_message)
 
     @api.constrains("academic_term_id", "academic_year_id")
     def _check_term_year_match(self):
@@ -1848,6 +1829,7 @@ Solution: Delete or disconnect the invoice on the payment term before cancelling
         policy_field = [
             "confirm_ok",
             "approve_ok",
+            "open_ok",
             "done_ok",
             "cancel_ok",
             "reject_ok",

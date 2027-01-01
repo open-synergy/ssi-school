@@ -179,6 +179,14 @@ scenarios:
             type: "m2o"
             expected: "REC: student"
 
+      - step: "Assert the display name is the term name"
+        action: "assert"
+        target: "row"
+        asserts:
+          display_name:
+            type: "value"
+            expected: "EVAL: registry['row'].term_name"
+
   - name: "Dua term dengan detail terpisah menghasilkan dua baris (tidak diaggregate)"
     steps:
       - step: "Setup - get account type ref"

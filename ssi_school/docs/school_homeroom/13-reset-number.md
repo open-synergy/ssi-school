@@ -1,9 +1,9 @@
 # Reset Document Number — Homeroom
 
-> **Module:** ssi*school\
+> **Module:** `ssi_school`\
 > **Model:** `school_homeroom`\
 > **Menu:** School > Student Activities > Homerooms\
-> **Actor:** user in group \_Homeroom — Validator*\
+> **Actor:** user in group `Homeroom — Validator`\
 > **Requires:** `01-create`
 
 ## Pre-Condition

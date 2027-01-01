@@ -1,6 +1,6 @@
 # Activate School Academic Term
 
-> **Module:** ssi_school\
+> **Module:** `ssi_school`\
 > **Model:** `school_academic_term`\
 > **Menu:** School > Configuration > Period > Academic Terms\
 > **Actor:** user in group `Academic Term`\
@@ -18,7 +18,6 @@
 2. Enable the **Archived** filter in the search bar.
 3. Select one or more records to reactivate (check the checkbox).
 4. Click **Action** > **Unarchive**.
-5. Click **OK** to confirm.
 
 ## Post-Condition
 

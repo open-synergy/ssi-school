@@ -1,6 +1,6 @@
 # Delete Academic Year
 
-> **Module:** ssi_school\
+> **Module:** `ssi_school`\
 > **Model:** `school_academic_year`\
 > **Menu:** School > Configuration > Period > Academic Years\
 > **Actor:** user in group `Academic Year`\

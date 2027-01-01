@@ -55,6 +55,25 @@ class SchoolAcademicYear(models.Model):  # pylint: disable=too-few-public-method
         compute_sudo=True,
         help="The last term of the academic year, automatically computed.",
     )
+    is_current = fields.Boolean(
+        string="Current",
+        compute="_compute_is_current",
+        store=True,
+        compute_sudo=True,
+        help="Checked while at least one term of this academic year is open.",
+    )
+
+    @api.depends("term_ids.state")
+    def _compute_is_current(self):
+        """Flag the academic year that has an open term.
+
+        :return: None
+        """
+        for record in self:
+            result = False
+            if "open" in record.term_ids.mapped("state"):
+                result = True
+            record.is_current = result
 
     @api.depends(
         "term_ids",

@@ -1,9 +1,9 @@
 # Edit Enrollment
 
-> **Module:** ssi*school\
+> **Module:** `ssi_school`\
 > **Model:** `school_enrollment`\
 > **Menu:** School > Student Activities > Enrollments\
-> **Actor:** user in group \_Enrollment — User*\
+> **Actor:** user in group `Enrollment — User`\
 > **Requires:** `01-create`\
 > **Inline Actions:** `action_compute_payment` (Compute Payment), `action_create_invoice`
 > (Create Invoice), `action_delete_invoice` (Delete Invoice), `action_disconnect_invoice`

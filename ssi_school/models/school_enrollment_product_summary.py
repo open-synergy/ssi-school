@@ -17,6 +17,7 @@ class SchoolEnrollmentProductSummary(models.Model):
     _name = "school_enrollment.product_summary"
     _description = "School Enrollment - Product Summary"
     _order = "enrollment_id, product_id"
+    _rec_name = "product_id"
 
     enrollment_id = fields.Many2one(
         string="# Enrollment",

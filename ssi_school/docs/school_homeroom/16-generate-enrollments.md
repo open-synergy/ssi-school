@@ -1,9 +1,9 @@
 # Generate Enrollments — Homeroom
 
-> **Module:** ssi*school\
+> **Module:** `ssi_school`\
 > **Model:** `school_homeroom`\
 > **Menu:** School > Student Activities > Homerooms\
-> **Actor:** user in group \_Homeroom — User*\
+> **Actor:** user in group `Homeroom — User`\
 > **Requires:** `05-approve`
 
 ## Pre-Condition

@@ -3,7 +3,7 @@
 > **Module:** `ssi_school`\
 > **Model:** `school_homeroom_teacher_change`\
 > **Menu:** School > Student Activities > Homeroom Teacher Changes\
-> **Actor:** administrator in group \_Settings / Technical Settings\*\
+> **Actor:** administrator in group `Settings / Technical Settings`\
 > **Requires:** `01-create`
 
 ## Pre-Condition

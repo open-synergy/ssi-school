@@ -108,6 +108,147 @@ class SchoolEnrollmentPaymentTerm(models.Model):
             record.amount_tax = amount_tax
             record.amount_total = amount_total
 
+    @api.depends(
+        "state",
+        "currency_id",
+        "amount_total",
+        "amount_unrealized",
+        "customer_invoice_id",
+        "customer_invoice_id.state",
+        "enrollment_id",
+        (
+            "customer_invoice_id.receivable_move_line_id."
+            "matched_credit_ids.debit_amount_currency"
+        ),
+        (
+            "customer_invoice_id.receivable_move_line_id."
+            "matched_credit_ids.credit_move_id.journal_id.type"
+        ),
+    )
+    def _compute_amount_deduction(self):
+        """Compute the billing breakdown of the payment term.
+
+        A ``cancelled`` or ``voided`` term is not counted and gets
+        zero in every field. ``amount_paid`` is ``amount_total``
+        minus ``amount_unrealized`` only when the customer invoice is
+        ``open`` or ``done``, and zero otherwise. ``amount_deduction``
+        and ``amount_deducted`` come from the
+        ``_get_amount_deduction`` and ``_get_amount_deducted`` hooks.
+        ``amount_payment`` sums, in the invoice currency, the
+        reconciliations of the invoice receivable journal item whose
+        paying journal type is one of ``_get_payment_journal_types``.
+        A ``manual`` term is settled outside the system: it is fully
+        paid, receives no payment, and its deduction counts as
+        deducted. In every case ``amount_paid`` equals
+        ``amount_deducted + amount_payment + amount_other_credit``
+        and ``amount_outstanding`` equals
+        ``amount_net - amount_payment - amount_other_credit``.
+        Extension modules add dependencies by overriding this method
+        with their own ``@api.depends`` and calling ``super()``.
+
+        :return: None
+        """
+        for record in self:
+            round_ = record._get_amount_rounder()
+            total = paid = deduction = deducted = payment = 0.0
+            if record.state not in ("cancelled", "voided"):
+                total = record.amount_total
+                deduction = round_(record._get_amount_deduction())
+                if record.state == "manual":
+                    paid = total
+                    deducted = deduction
+                else:
+                    deducted = round_(record._get_amount_deducted())
+                    invoice = record.customer_invoice_id
+                    if invoice and invoice.state in ("open", "done"):
+                        paid = round_(total - record.amount_unrealized)
+                        payment = round_(record._get_amount_payment())
+            residual = round_(total - paid)
+            net = round_(total - deduction)
+            pending = round_(deduction - deducted)
+            record.amount_paid = paid
+            record.amount_residual = residual
+            record.amount_deduction = deduction
+            record.amount_net = net
+            record.amount_deducted = deducted
+            record.amount_deduction_pending = pending
+            record.amount_payment = payment
+            record.amount_other_credit = round_(paid - deducted - payment)
+            record.amount_outstanding = round_(residual - pending)
+
+    def _get_amount_rounder(self):
+        """Return the rounding function of the billing amounts.
+
+        Falls back to the identity while the term has no currency,
+        e.g. during an onchange on a new enrollment.
+
+        :return: callable taking and returning a float
+        """
+        self.ensure_one()
+        if self.currency_id:
+            return self.currency_id.round
+        return float
+
+    def _get_amount_payment(self):
+        """Return the payments reconciled to the term invoice.
+
+        Sums ``debit_amount_currency`` -- the invoice currency, like
+        ``amount_paid`` -- of the partial reconciliations of the
+        invoice receivable journal item whose paying journal type is
+        one of ``_get_payment_journal_types``.
+
+        :return: Payments received on the term invoice.
+        :rtype: float
+        """
+        self.ensure_one()
+        journal_types = self._get_payment_journal_types()
+        line = self.customer_invoice_id.receivable_move_line_id
+        partials = line.matched_credit_ids.filtered(
+            lambda partial: partial.credit_move_id.journal_id.type in journal_types
+        )
+        return sum(partials.mapped("debit_amount_currency"))
+
+    def _get_amount_deduction(self):
+        """Return the total effective deduction of the term.
+
+        Extension hook, part of the public contract for other
+        repositories. The base implementation returns ``0.0``;
+        extension modules call ``super()`` and add their own
+        deduction, both the part already deducted from the invoice
+        and the part not yet deducted.
+
+        :return: Total effective deduction.
+        :rtype: float
+        """
+        self.ensure_one()
+        return 0.0
+
+    def _get_amount_deducted(self):
+        """Return the deduction already reconciled to the invoice.
+
+        Extension hook, part of the public contract for other
+        repositories. The base implementation returns ``0.0``;
+        extension modules call ``super()`` and add the deduction
+        that is already reconciled to the invoice of this term.
+
+        :return: Deduction already deducted from the invoice.
+        :rtype: float
+        """
+        self.ensure_one()
+        return 0.0
+
+    def _get_payment_journal_types(self):
+        """Return the journal types that count as real payments.
+
+        Delegates to the enrollment, so the enrollment method stays
+        the single override point.
+
+        :return: Journal types whose reconciled credits are payments.
+        :rtype: list
+        """
+        self.ensure_one()
+        return self.enrollment_id._get_payment_journal_types()
+
     def _is_fully_voided(self):
         """Check whether this term has nothing left to invoice.
 
@@ -237,6 +378,105 @@ class SchoolEnrollmentPaymentTerm(models.Model):
             "Portion of this term still outstanding on the linked "
             "customer invoice. Zero when the term has no customer "
             "invoice yet."
+        ),
+    )
+    amount_paid = fields.Monetary(
+        string="Settled",
+        compute="_compute_amount_deduction",
+        store=True,
+        compute_sudo=True,
+        currency_field="currency_id",
+        help=(
+            "Amount already realized on the invoice of this term. It "
+            "includes every credit reconciled to it: payments received, "
+            "deductions, and other credits. A manually controlled term "
+            "counts as fully settled."
+        ),
+    )
+    amount_residual = fields.Monetary(
+        string="Residual",
+        compute="_compute_amount_deduction",
+        store=True,
+        compute_sudo=True,
+        currency_field="currency_id",
+        help=(
+            "Total minus Settled. It still includes the Deduction "
+            "Pending that has not been deducted from the invoice yet."
+        ),
+    )
+    amount_deduction = fields.Monetary(
+        string="Total Deduction",
+        compute="_compute_amount_deduction",
+        store=True,
+        compute_sudo=True,
+        currency_field="currency_id",
+        help=(
+            "Total effective deduction of this term, both already and "
+            "not yet deducted from the invoice. Filled by the extension "
+            "modules through the ``_get_amount_deduction`` hook."
+        ),
+    )
+    amount_net = fields.Monetary(
+        string="Net Total",
+        compute="_compute_amount_deduction",
+        store=True,
+        compute_sudo=True,
+        currency_field="currency_id",
+        help=(
+            "Total minus Total Deduction: the amount the student is "
+            "expected to bear."
+        ),
+    )
+    amount_deducted = fields.Monetary(
+        string="Deducted",
+        compute="_compute_amount_deduction",
+        store=True,
+        compute_sudo=True,
+        currency_field="currency_id",
+        help=(
+            "Part of the deduction already reconciled to the invoice of " "this term."
+        ),
+    )
+    amount_deduction_pending = fields.Monetary(
+        string="Deduction Pending",
+        compute="_compute_amount_deduction",
+        store=True,
+        compute_sudo=True,
+        currency_field="currency_id",
+        help=(
+            "Total Deduction minus Deducted: the deduction not yet "
+            "deducted from the invoice."
+        ),
+    )
+    amount_payment = fields.Monetary(
+        string="Payments Received",
+        compute="_compute_amount_deduction",
+        store=True,
+        compute_sudo=True,
+        currency_field="currency_id",
+        help=(
+            "Amount reconciled to the invoice of this term from bank or "
+            "cash journals, in the invoice currency."
+        ),
+    )
+    amount_other_credit = fields.Monetary(
+        string="Other Credits",
+        compute="_compute_amount_deduction",
+        store=True,
+        compute_sudo=True,
+        currency_field="currency_id",
+        help=("Settled minus Deducted minus Payments Received. Normally " "zero."),
+    )
+    amount_outstanding = fields.Monetary(
+        string="Outstanding",
+        compute="_compute_amount_deduction",
+        store=True,
+        compute_sudo=True,
+        currency_field="currency_id",
+        help=(
+            "Amount the student still has to pay: Residual minus "
+            "Deduction Pending. A negative value means the student has "
+            "overpaid."
         ),
     )
     date_invoice = fields.Date(

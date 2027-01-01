@@ -1,6 +1,6 @@
 # Create Branch
 
-> **Module:** ssi_school\
+> **Module:** `ssi_school`\
 > **Model:** `school_branch`\
 > **Menu:** School > Configuration > Branches\
 > **Actor:** user in group `Branch`\

@@ -26,12 +26,10 @@ class TestUiSchoolEnrollment(HttpSavepointCase):
         that field -- see the blocker note in the final report), a
         cancel reason, a print document type, and finally one
         ``school_enrollment`` fixture per tour, each advanced to the
-        state its Pre-Condition requires via
-        ``bypass_policy_check=True`` (mirroring
-        ``employee_external_assignment``'s test setup) since the admin
-        identity ``cls.env`` runs as during setup is not guaranteed to
-        be registered as an approver the same way the browser's
-        ``login="admin"`` session is.
+        state its Pre-Condition requires. Confirm, approve and reject
+        are run as ``base.user_admin``, a member of the validator group
+        of the approval template, exactly like the browser's
+        ``login="admin"`` session.
         """
         super().setUpClass()
 
@@ -300,9 +298,17 @@ class TestUiSchoolEnrollment(HttpSavepointCase):
                 }
             )
 
-        def _bypass(record):
-            """Advance a fixture past a policy gate as Pre-Condition setup."""
-            return record.with_context(bypass_policy_check=True)
+        approver = cls.env.ref("base.user_admin")
+
+        def _confirm(record):
+            """Confirm a fixture as the approver and drop cached policies."""
+            record.with_user(approver).action_confirm()
+            record.invalidate_cache()
+
+        def _approve(record):
+            """Approve a fixture as the approver and drop cached policies."""
+            record.with_user(approver).action_approve_approval()
+            record.invalidate_cache()
 
         # 01-create.md -- no pre-existing record; the create tour builds a
         # new one on term 1 (first term), but needs an eligible student
@@ -339,47 +345,35 @@ class TestUiSchoolEnrollment(HttpSavepointCase):
         cls.enrollment_approve = _create_enrollment(
             "TOUR ENR Approve Student", cls.academic_term_1
         )
-        _bypass(cls.enrollment_approve).action_confirm()
+        _confirm(cls.enrollment_approve)
 
         # 06-reject.md -- Waiting for Approval record to reject.
         cls.enrollment_reject = _create_enrollment(
             "TOUR ENR Reject Student", cls.academic_term_1
         )
-        _bypass(cls.enrollment_reject).action_confirm()
+        _confirm(cls.enrollment_reject)
 
         # 09-finish.md -- On Progress record on term 1 (NOT last term).
         cls.enrollment_finish = _create_enrollment(
             "TOUR ENR Finish Student", cls.academic_term_1
         )
-        _bypass(cls.enrollment_finish).action_confirm()
-        _bypass(cls.enrollment_finish).action_approve_approval()
+        _confirm(cls.enrollment_finish)
+        _approve(cls.enrollment_finish)
 
         # 10-cancel.md -- On Progress record to cancel (no invoiced terms).
         cls.enrollment_cancel = _create_enrollment(
             "TOUR ENR Cancel Student", cls.academic_term_1
         )
-        _bypass(cls.enrollment_cancel).action_confirm()
-        _bypass(cls.enrollment_cancel).action_approve_approval()
+        _confirm(cls.enrollment_cancel)
+        _approve(cls.enrollment_cancel)
 
         # 12-restart.md -- Rejected record to restart.
         cls.enrollment_restart = _create_enrollment(
             "TOUR ENR Restart Student", cls.academic_term_1
         )
-        _bypass(cls.enrollment_restart).action_confirm()
-        # action_reject_approval() (mixin.multiple_approval) only
-        # writes state="reject" when the acting user is found in
-        # active_approval_ids.approver_user_ids -- a real membership
-        # list computed from the approval.approval record created by
-        # action_confirm(), NOT simply from holding
-        # school_enrollment_validator_group. bypass_policy_check only
-        # skips the outer _check_reject_policy() gate, not this inner
-        # filter, so it silently no-ops when admin isn't in that list.
-        # Force the Pre-Condition state directly instead -- this tour
-        # exercises action_restart, not the reject transition itself
-        # (that is covered by 06-reject.md's own tour).
-        _bypass(cls.enrollment_restart).action_reject_approval()
-        if cls.enrollment_restart.state != "reject":
-            cls.enrollment_restart.sudo().write({"state": "reject"})
+        _confirm(cls.enrollment_restart)
+        cls.enrollment_restart.with_user(approver).action_reject_approval()
+        cls.enrollment_restart.invalidate_cache()
 
         # 13-reset-number.md -- Draft record with a manually-set document
         # number (the "name" field is editable in Draft status).
@@ -393,41 +387,41 @@ class TestUiSchoolEnrollment(HttpSavepointCase):
         cls.enrollment_restart_approval = _create_enrollment(
             "TOUR ENR Restart Approval Student", cls.academic_term_1
         )
-        _bypass(cls.enrollment_restart_approval).action_confirm()
+        _confirm(cls.enrollment_restart_approval)
 
         # 15-pass.md / 16-fail.md / 17-drop-out.md / 18-graduate.md -- On
         # Progress records on term 2 (the LAST term of the academic year).
         cls.enrollment_pass = _create_enrollment(
             "TOUR ENR Pass Student", cls.academic_term_2
         )
-        _bypass(cls.enrollment_pass).action_confirm()
-        _bypass(cls.enrollment_pass).action_approve_approval()
+        _confirm(cls.enrollment_pass)
+        _approve(cls.enrollment_pass)
 
         cls.enrollment_fail = _create_enrollment(
             "TOUR ENR Fail Student", cls.academic_term_2
         )
-        _bypass(cls.enrollment_fail).action_confirm()
-        _bypass(cls.enrollment_fail).action_approve_approval()
+        _confirm(cls.enrollment_fail)
+        _approve(cls.enrollment_fail)
 
         cls.enrollment_drop_out = _create_enrollment(
             "TOUR ENR Drop Out Student", cls.academic_term_2
         )
-        _bypass(cls.enrollment_drop_out).action_confirm()
-        _bypass(cls.enrollment_drop_out).action_approve_approval()
+        _confirm(cls.enrollment_drop_out)
+        _approve(cls.enrollment_drop_out)
 
         cls.enrollment_graduate = _create_enrollment(
             "TOUR ENR Graduate Student", cls.academic_term_2
         )
-        _bypass(cls.enrollment_graduate).action_confirm()
-        _bypass(cls.enrollment_graduate).action_approve_approval()
+        _confirm(cls.enrollment_graduate)
+        _approve(cls.enrollment_graduate)
 
         # 19-create-due-invoice.md -- On Progress record with one
         # Uninvoiced payment term whose Estimated Invoice Date is today.
         cls.enrollment_invoice = _create_enrollment(
             "TOUR ENR Invoice Student", cls.academic_term_1
         )
-        _bypass(cls.enrollment_invoice).action_confirm()
-        _bypass(cls.enrollment_invoice).action_approve_approval()
+        _confirm(cls.enrollment_invoice)
+        _approve(cls.enrollment_invoice)
         # IK Pre-Condition says "on or before the date range used in
         # the wizard", not "exactly today" -- use yesterday rather
         # than today so the comparison in
@@ -452,8 +446,8 @@ class TestUiSchoolEnrollment(HttpSavepointCase):
         cls.enrollment_force_delete = _create_enrollment(
             "TOUR ENR Force Delete Student", cls.academic_term_1
         )
-        _bypass(cls.enrollment_force_delete).action_confirm()
-        _bypass(cls.enrollment_force_delete).action_approve_approval()
+        _confirm(cls.enrollment_force_delete)
+        _approve(cls.enrollment_force_delete)
         force_delete_term = cls.env["school_enrollment_payment_term"].create(
             {
                 "enrollment_id": cls.enrollment_force_delete.id,

@@ -1,6 +1,6 @@
 # Edit Student
 
-> **Module:** ssi_school\
+> **Module:** `ssi_school`\
 > **Model:** `school_student`\
 > **Menu:** School > Students\
 > **Actor:** user in group `Student`\

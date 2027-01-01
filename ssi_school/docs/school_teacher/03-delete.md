@@ -1,6 +1,6 @@
 # Delete Teacher
 
-> **Module:** ssi_school\
+> **Module:** `ssi_school`\
 > **Model:** `school_teacher`\
 > **Menu:** School > Teachers\
 > **Actor:** user in group `Teacher`\

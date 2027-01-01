@@ -1,9 +1,9 @@
 # Restart Enrollment
 
-> **Module:** ssi*school\
+> **Module:** `ssi_school`\
 > **Model:** `school_enrollment`\
 > **Menu:** School > Student Activities > Enrollments\
-> **Actor:** user in group \_Enrollment — Validator*\
+> **Actor:** user in group `Enrollment — Validator`\
 > **State:** `cancel` | `reject` → `draft`\
 > **Requires:** `10-cancel`
 
