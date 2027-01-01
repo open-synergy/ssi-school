@@ -4,7 +4,7 @@
 
 {
     "name": "School - Operating Unit",
-    "version": "14.0.1.8.1",
+    "version": "14.0.1.8.2",
     "website": "https://simetri-sinergi.id",
     "author": (
         "OpenSynergy Indonesia, "

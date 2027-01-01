@@ -33,7 +33,7 @@ addon | version | maintainers | summary
 [ssi_school_health_examination_batch](ssi_school_health_examination_batch/) | 14.0.1.0.2 |  | School Health Examination Batch
 [ssi_school_hr_recruitment](ssi_school_hr_recruitment/) | 14.0.1.0.2 |  | School + HR Recruitment
 [ssi_school_lead](ssi_school_lead/) | 14.0.1.13.1 |  | School Lead
-[ssi_school_operating_unit](ssi_school_operating_unit/) | 14.0.1.8.1 |  | School - Operating Unit
+[ssi_school_operating_unit](ssi_school_operating_unit/) | 14.0.1.8.2 |  | School - Operating Unit
 [ssi_school_promotion](ssi_school_promotion/) | 14.0.1.0.2 |  | School + Promotion
 [ssi_school_qr_code](ssi_school_qr_code/) | 14.0.1.0.1 |  | Student QR Code
 
