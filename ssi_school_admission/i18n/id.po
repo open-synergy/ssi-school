@@ -7,12 +7,13 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
-"Language-Team: \n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-school-14/"
+"ssi_school_admission/id/>\n"
+"Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Language: id\n"
 
 #. module: ssi_school_admission
 #: code:addons/ssi_school_admission/models/school_admission.py:0
@@ -29,7 +30,8 @@ msgstr ""
 "Konteks: Batalkan penerimaan\n"
 "ID Database: %s\n"
 "Masalah: Termin pembayaran '%s' sudah terhubung dengan faktur\n"
-"Solusi: Hapus atau lepaskan faktur pada termin pembayaran sebelum membatalkan penerimaan ini\n"
+"Solusi: Hapus atau lepaskan faktur pada termin pembayaran sebelum "
+"membatalkan penerimaan ini\n"
 
 #. module: ssi_school_admission
 #: code:addons/ssi_school_admission/wizards/school_admission_copy_payment_term.py:0
@@ -46,7 +48,8 @@ msgstr ""
 "Konteks: Salin termin pembayaran antar penerimaan\n"
 "ID Database: %s\n"
 "Masalah: Tidak ada penerimaan tujuan yang dipilih\n"
-"Solusi: Pilih minimal satu penerimaan berstatus draf dari tampilan daftar sebelum menjalankan wizard ini\n"
+"Solusi: Pilih minimal satu penerimaan berstatus draf dari tampilan daftar "
+"sebelum menjalankan wizard ini\n"
 
 #. module: ssi_school_admission
 #: code:addons/ssi_school_admission/wizards/school_admission_copy_payment_term.py:0
@@ -68,8 +71,10 @@ msgstr ""
 "ID Database: %s\n"
 "Masalah: Penerimaan tujuan berikut tidak dapat menerima termin pembayaran:\n"
 "%s\n"
-"Solusi: Batalkan pilihan penerimaan yang tercantum, atau pastikan penerimaan tersebut berstatus draf, diizinkan oleh\n"
-"kebijakan salin termin pembayaran, dan memiliki periode akademik/sekolah/tingkat yang sama dengan\n"
+"Solusi: Batalkan pilihan penerimaan yang tercantum, atau pastikan penerimaan "
+"tersebut berstatus draf, diizinkan oleh\n"
+"kebijakan salin termin pembayaran, dan memiliki periode akademik/sekolah/"
+"tingkat yang sama dengan\n"
 "sumber\n"
 
 #. module: ssi_school_admission
@@ -87,8 +92,10 @@ msgstr ""
 "\n"
 "Konteks: Buat faktur pelanggan dari termin pembayaran\n"
 "ID Database: %s\n"
-"Masalah: Termin pembayaran '%s' tidak memiliki baris detail yang dapat difaktur -- semua baris telah dialihkan\n"
-"Solusi: Tidak ada yang dapat difaktur; jumlahnya sudah ditagihkan pada termin yang menjadi tujuannya\n"
+"Masalah: Termin pembayaran '%s' tidak memiliki baris detail yang dapat "
+"difaktur -- semua baris telah dialihkan\n"
+"Solusi: Tidak ada yang dapat difaktur; jumlahnya sudah ditagihkan pada "
+"termin yang menjadi tujuannya\n"
 
 #. module: ssi_school_admission
 #: code:addons/ssi_school_admission/models/school_admission.py:0
@@ -137,7 +144,8 @@ msgstr ""
 "Konteks: Buat faktur jatuh tempo untuk penerimaan\n"
 "ID Database: %s\n"
 "Masalah: Tidak ada penerimaan yang dipilih\n"
-"Solusi: Pilih minimal satu penerimaan dari tampilan daftar sebelum menjalankan wizard ini\n"
+"Solusi: Pilih minimal satu penerimaan dari tampilan daftar sebelum "
+"menjalankan wizard ini\n"
 
 #. module: ssi_school_admission
 #: code:addons/ssi_school_admission/wizards/school_admission_create_due_invoice.py:0
@@ -157,7 +165,8 @@ msgstr ""
 "ID Database: %s\n"
 "Masalah: Penerimaan berikut tidak diizinkan membuat faktur jatuh tempo:\n"
 "%s\n"
-"Solusi: Batalkan pilihan penerimaan yang tercantum, atau pastikan penerimaan tersebut terbuka dan diizinkan\n"
+"Solusi: Batalkan pilihan penerimaan yang tercantum, atau pastikan penerimaan "
+"tersebut terbuka dan diizinkan\n"
 "oleh kebijakan buat faktur jatuh tempo\n"
 
 #. module: ssi_school_admission
@@ -206,7 +215,8 @@ msgstr ""
 "\n"
 "Konteks: Hapus faktur pelanggan dari termin pembayaran\n"
 "ID Database: %s\n"
-"Masalah: Faktur pelanggan '%s' tidak lagi berstatus draf dan tidak dapat dihapus\n"
+"Masalah: Faktur pelanggan '%s' tidak lagi berstatus draf dan tidak dapat "
+"dihapus\n"
 "Solusi: Gunakan Lepaskan Faktur untuk melepaskannya dari termin pembayaran\n"
 
 #. module: ssi_school_admission
@@ -224,7 +234,8 @@ msgstr ""
 "Konteks: Hapus termin pembayaran\n"
 "ID Database: %s\n"
 "Masalah: Termin pembayaran '%s' terkunci dan tidak dapat dihapus\n"
-"Solusi: Termin pembayaran yang terkunci bersifat permanen; buat yang baru melalui addendum\n"
+"Solusi: Termin pembayaran yang terkunci bersifat permanen; buat yang baru "
+"melalui addendum\n"
 
 #. module: ssi_school_admission
 #: code:addons/ssi_school_admission/models/school_admission_payment_term_detail.py:0
@@ -241,7 +252,59 @@ msgstr ""
 "Konteks: Hapus detail termin pembayaran\n"
 "ID Database: %s\n"
 "Masalah: Detail termin pembayaran '%s' terkunci dan tidak dapat dihapus\n"
-"Solusi: Baris detail yang terkunci bersifat permanen; buat yang baru melalui mekanisme addendum\n"
+"Solusi: Baris detail yang terkunci bersifat permanen; buat yang baru melalui "
+"mekanisme addendum\n"
+
+#. module: ssi_school_admission
+#: code:addons/ssi_school_admission/models/school_admission_payment_term.py:0
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "Context: Create customer invoice from payment term\n"
+#| "Database ID: %s\n"
+#| "Problem: Payment term '%s' has no invoiceable detail line -- every line "
+#| "was voided\n"
+#| "Solution: Nothing to invoice; the amount was already billed on the term "
+#| "it moved to\n"
+msgid ""
+"\n"
+"Context: Force delete customer invoice of payment term\n"
+"Database ID: %s\n"
+"Problem: Payment term '%s' is not invoiced or paid, or has no customer "
+"invoice\n"
+"Solution: Only a term that holds a customer invoice can have it force "
+"deleted\n"
+msgstr ""
+"\n"
+"Konteks: Buat faktur pelanggan dari termin pembayaran\n"
+"ID Database: %s\n"
+"Masalah: Termin pembayaran '%s' tidak memiliki baris detail yang dapat "
+"difaktur -- semua baris telah dialihkan\n"
+"Solusi: Tidak ada yang dapat difaktur; jumlahnya sudah ditagihkan pada "
+"termin yang menjadi tujuannya\n"
+
+#. module: ssi_school_admission
+#: code:addons/ssi_school_admission/models/school_admission_payment_term.py:0
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "Context: Create due invoice\n"
+#| "Database ID: %s\n"
+#| "Problem: Document is not allowed to create due invoice\n"
+#| "Solution: Check create due invoice policy prerequisite\n"
+msgid ""
+"\n"
+"Context: Force delete customer invoice of payment term\n"
+"Database ID: %s\n"
+"Problem: You are not allowed to force delete the invoice of payment term "
+"'%s'\n"
+"Solution: Check the force delete term policy prerequisite\n"
+msgstr ""
+"\n"
+"Konteks: Buat faktur jatuh tempo\n"
+"ID Database: %s\n"
+"Masalah: Dokumen tidak diizinkan membuat faktur jatuh tempo\n"
+"Solusi: Periksa prasyarat kebijakan buat faktur jatuh tempo\n"
 
 #. module: ssi_school_admission
 #: code:addons/ssi_school_admission/models/school_admission_payment_term.py:0
@@ -258,7 +321,8 @@ msgstr ""
 "Konteks: Perbarui termin pembayaran\n"
 "ID Database: %s\n"
 "Masalah: Termin pembayaran '%s' terkunci dan tidak dapat diubah\n"
-"Solusi: Tambahkan termin pembayaran baru melalui mekanisme addendum, bukan mengubah yang ini\n"
+"Solusi: Tambahkan termin pembayaran baru melalui mekanisme addendum, bukan "
+"mengubah yang ini\n"
 
 #. module: ssi_school_admission
 #: code:addons/ssi_school_admission/models/school_admission_payment_term_detail.py:0
@@ -275,7 +339,8 @@ msgstr ""
 "Konteks: Perbarui detail termin pembayaran\n"
 "ID Database: %s\n"
 "Masalah: Detail termin pembayaran '%s' terkunci dan tidak dapat diubah\n"
-"Solusi: Tambahkan baris detail baru melalui mekanisme addendum, bukan mengubah yang ini\n"
+"Solusi: Tambahkan baris detail baru melalui mekanisme addendum, bukan "
+"mengubah yang ini\n"
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_form_line__admission_form_id
@@ -311,13 +376,15 @@ msgstr "- %s: periode akademik/sekolah/tingkat tidak sama dengan sumber"
 #: code:addons/ssi_school_admission/wizards/school_admission_create_due_invoice.py:0
 #, python-format
 msgid "- %s: not allowed to create due invoice (check state/policy)"
-msgstr "- %s: tidak diizinkan membuat faktur jatuh tempo (periksa status/kebijakan)"
+msgstr ""
+"- %s: tidak diizinkan membuat faktur jatuh tempo (periksa status/kebijakan)"
 
 #. module: ssi_school_admission
 #: code:addons/ssi_school_admission/wizards/school_admission_copy_payment_term.py:0
 #, python-format
 msgid "- %s: not allowed to receive payment terms (check state/policy)"
-msgstr "- %s: tidak diizinkan menerima termin pembayaran (periksa status/kebijakan)"
+msgstr ""
+"- %s: tidak diizinkan menerima termin pembayaran (periksa status/kebijakan)"
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__academic_term_id
@@ -634,7 +701,19 @@ msgid ""
 "Amount already realized on the invoiced payment terms that are neither "
 "cancelled nor voided. It includes every credit reconciled to the invoices: "
 "payments received, deductions, and other credits."
-msgstr "Jumlah yang sudah direalisasikan pada termin pembayaran yang difaktur dan tidak dibatalkan maupun dialihkan. Termasuk setiap kredit yang direkonsiliasi ke faktur: pembayaran yang diterima, potongan, dan kredit lainnya."
+msgstr ""
+"Jumlah yang sudah direalisasikan pada termin pembayaran yang difaktur dan "
+"tidak dibatalkan maupun dialihkan. Termasuk setiap kredit yang "
+"direkonsiliasi ke faktur: pembayaran yang diterima, potongan, dan kredit "
+"lainnya."
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__amount_paid
+msgid ""
+"Amount realized on this term: total minus the invoice residual once the "
+"invoice is open or done, the whole total for a manually controlled term. "
+"Zero when the term is cancelled or voided."
+msgstr ""
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__amount_payment
@@ -642,12 +721,36 @@ msgid ""
 "Amount reconciled to the invoices of the counted payment terms from bank or "
 "cash journals. Credit notes, write-offs, and other journals are not counted "
 "as payments."
-msgstr "Jumlah yang direkonsiliasi ke faktur dari termin pembayaran yang dihitung, berasal dari jurnal bank atau kas. Nota kredit, penghapusan piutang, dan jurnal lainnya tidak dihitung sebagai pembayaran."
+msgstr ""
+"Jumlah yang direkonsiliasi ke faktur dari termin pembayaran yang dihitung, "
+"berasal dari jurnal bank atau kas. Nota kredit, penghapusan piutang, dan "
+"jurnal lainnya tidak dihitung sebagai pembayaran."
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__amount_payment
+#, fuzzy
+#| msgid ""
+#| "Amount reconciled to the invoices of the counted payment terms from bank "
+#| "or cash journals. Credit notes, write-offs, and other journals are not "
+#| "counted as payments."
+msgid ""
+"Amount reconciled to the open or done invoice from bank or cash journals. "
+"Zero when the term is cancelled or voided."
+msgstr ""
+"Jumlah yang direkonsiliasi ke faktur dari termin pembayaran yang dihitung, "
+"berasal dari jurnal bank atau kas. Nota kredit, penghapusan piutang, dan "
+"jurnal lainnya tidak dihitung sebagai pembayaran."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__amount_outstanding
-msgid "Amount the student still has to pay: Residual minus Deduction Pending."
-msgstr "Jumlah yang masih harus dibayar siswa: Sisa dikurangi Potongan Tertunda."
+#, fuzzy
+#| msgid ""
+#| "Amount the student still has to pay: Residual minus Deduction Pending."
+msgid ""
+"Amount the student still has to pay: Residual minus Deduction Pending. A "
+"negative value means the admission is overpaid."
+msgstr ""
+"Jumlah yang masih harus dibayar siswa: Sisa dikurangi Potongan Tertunda."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_fee_template_line__analytic_account_id
@@ -723,7 +826,11 @@ msgid ""
 "Automatically set to True when the admission is opened. Locked detail lines "
 "can no longer be edited or deleted; new detail lines added afterwards via "
 "the addendum mechanism start unlocked."
-msgstr "Diatur otomatis menjadi True saat penerimaan dibuka. Baris detail yang terkunci tidak dapat lagi diubah atau dihapus; baris detail baru yang ditambahkan setelahnya melalui mekanisme addendum dimulai dalam keadaan tidak terkunci."
+msgstr ""
+"Diatur otomatis menjadi True saat penerimaan dibuka. Baris detail yang "
+"terkunci tidak dapat lagi diubah atau dihapus; baris detail baru yang "
+"ditambahkan setelahnya melalui mekanisme addendum dimulai dalam keadaan "
+"tidak terkunci."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__locked
@@ -731,7 +838,10 @@ msgid ""
 "Automatically set to True when the admission is opened. Locked payment terms "
 "can no longer be edited or deleted; new terms added afterwards via the "
 "addendum mechanism start unlocked."
-msgstr "Diatur otomatis menjadi True saat penerimaan dibuka. Termin pembayaran yang terkunci tidak dapat lagi diubah atau dihapus; termin baru yang ditambahkan setelahnya melalui mekanisme addendum dimulai dalam keadaan tidak terkunci."
+msgstr ""
+"Diatur otomatis menjadi True saat penerimaan dibuka. Termin pembayaran yang "
+"terkunci tidak dapat lagi diubah atau dihapus; termin baru yang ditambahkan "
+"setelahnya melalui mekanisme addendum dimulai dalam keadaan tidak terkunci."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_form_tax__base_amount
@@ -747,7 +857,13 @@ msgid ""
 "fully paid, Voided = every detail line has had its amount moved to another "
 "payment term, Manually Controlled = managed manually, Cancelled = the "
 "admission itself was cancelled."
-msgstr "Status penagihan termin pembayaran: Draf = penerimaan masih dalam draf/konfirmasi, Belum Difaktur = penerimaan terbuka/selesai tetapi belum ada faktur pelanggan, Difaktur = faktur pelanggan sudah dibuat, Lunas = faktur pelanggan terkait sudah lunas sepenuhnya, Dialihkan = seluruh baris detail telah dipindahkan jumlahnya ke termin pembayaran lain, Dikendalikan Manual = dikelola secara manual, Dibatalkan = penerimaan itu sendiri dibatalkan."
+msgstr ""
+"Status penagihan termin pembayaran: Draf = penerimaan masih dalam draf/"
+"konfirmasi, Belum Difaktur = penerimaan terbuka/selesai tetapi belum ada "
+"faktur pelanggan, Difaktur = faktur pelanggan sudah dibuat, Lunas = faktur "
+"pelanggan terkait sudah lunas sepenuhnya, Dialihkan = seluruh baris detail "
+"telah dipindahkan jumlahnya ke termin pembayaran lain, Dikendalikan Manual = "
+"dikelola secara manual, Dibatalkan = penerimaan itu sendiri dibatalkan."
 
 #. module: ssi_school_admission
 #: model:product.product,name:ssi_school_admission.demo_product_admission_2
@@ -824,6 +940,14 @@ msgstr "Dapat Membuat Profil Siswa"
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_test__done_ok
 msgid "Can Finished"
 msgstr "Dapat Diselesaikan"
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__force_delete_term_ok
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__force_delete_term_ok
+#, fuzzy
+#| msgid "Can Create Due Invoice"
+msgid "Can Force Delete Term Invoice"
+msgstr "Dapat Membuat Faktur Jatuh Tempo"
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__manual_number_ok
@@ -1146,26 +1270,42 @@ msgid "Customer Invoice Type"
 msgstr "Jenis Faktur Pelanggan"
 
 #. module: ssi_school_admission
+#: code:addons/ssi_school_admission/models/school_admission_payment_term.py:0
+#, python-format
+msgid ""
+"Customer invoice %(number)s (total %(amount)s, state %(state)s) of payment "
+"term %(term)s was force deleted by %(user)s."
+msgstr ""
+
+#. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_form_wizard_create_admission__customer_invoice_type_id
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_test_wizard_create_admission__customer_invoice_type_id
 msgid ""
 "Customer invoice type applied to the admission created by this wizard. Auto-"
 "populated from the selected payment template, but can be overridden."
-msgstr "Jenis faktur pelanggan yang diterapkan pada penerimaan yang dibuat oleh wizard ini. Terisi otomatis dari templat pembayaran yang dipilih, tetapi dapat ditimpa."
+msgstr ""
+"Jenis faktur pelanggan yang diterapkan pada penerimaan yang dibuat oleh "
+"wizard ini. Terisi otomatis dari templat pembayaran yang dipilih, tetapi "
+"dapat ditimpa."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_wizard_create_enrollment__customer_invoice_type_id
 msgid ""
 "Customer invoice type applied to the enrollment created by this wizard. Auto-"
 "populated from the selected payment template, but can be overridden."
-msgstr "Jenis faktur pelanggan yang diterapkan pada pendaftaran yang dibuat oleh wizard ini. Terisi otomatis dari templat pembayaran yang dipilih, tetapi dapat ditimpa."
+msgstr ""
+"Jenis faktur pelanggan yang diterapkan pada pendaftaran yang dibuat oleh "
+"wizard ini. Terisi otomatis dari templat pembayaran yang dipilih, tetapi "
+"dapat ditimpa."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_template__customer_invoice_type_id
 msgid ""
 "Customer invoice type used for every customer invoice generated from the "
 "payment terms of an admission that uses this template."
-msgstr "Jenis faktur pelanggan yang digunakan untuk setiap faktur pelanggan yang dibuat dari termin pembayaran penerimaan yang menggunakan templat ini."
+msgstr ""
+"Jenis faktur pelanggan yang digunakan untuk setiap faktur pelanggan yang "
+"dibuat dari termin pembayaran penerimaan yang menggunakan templat ini."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__date
@@ -1193,11 +1333,15 @@ msgstr "Tanggal penerimaan ini dibuat."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__amount_deducted
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_deducted
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Deducted"
 msgstr "Dipotong"
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__amount_deduction_pending
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_deduction_pending
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Deduction Pending"
 msgstr "Potongan Tertunda"
 
@@ -1206,14 +1350,16 @@ msgstr "Potongan Tertunda"
 msgid ""
 "Default receivable account copied into the admission when this template is "
 "selected."
-msgstr "Akun piutang default yang disalin ke penerimaan saat templat ini dipilih."
+msgstr ""
+"Akun piutang default yang disalin ke penerimaan saat templat ini dipilih."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_template__receivable_journal_id
 msgid ""
 "Default receivable journal copied into the admission when this template is "
 "selected."
-msgstr "Jurnal piutang default yang disalin ke penerimaan saat templat ini dipilih."
+msgstr ""
+"Jurnal piutang default yang disalin ke penerimaan saat templat ini dipilih."
 
 #. module: ssi_school_admission
 #: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_payment_term_view_tree
@@ -1338,7 +1484,13 @@ msgid ""
 "linked customer invoice is fully paid, Voided = every detail line has had "
 "its amount moved to another payment term, Manually Controlled = managed "
 "manually, Cancelled = the admission itself was cancelled."
-msgstr "Draf = penerimaan masih dalam draf/konfirmasi, Belum Difaktur = penerimaan terbuka/selesai tetapi belum ada faktur pelanggan, Difaktur = faktur pelanggan sudah dibuat, Lunas = faktur pelanggan terkait sudah lunas sepenuhnya, Dialihkan = seluruh baris detail telah dipindahkan jumlahnya ke termin pembayaran lain, Dikendalikan Manual = dikelola secara manual, Dibatalkan = penerimaan itu sendiri dibatalkan."
+msgstr ""
+"Draf = penerimaan masih dalam draf/konfirmasi, Belum Difaktur = penerimaan "
+"terbuka/selesai tetapi belum ada faktur pelanggan, Difaktur = faktur "
+"pelanggan sudah dibuat, Lunas = faktur pelanggan terkait sudah lunas "
+"sepenuhnya, Dialihkan = seluruh baris detail telah dipindahkan jumlahnya ke "
+"termin pembayaran lain, Dikendalikan Manual = dikelola secara manual, "
+"Dibatalkan = penerimaan itu sendiri dibatalkan."
 
 #. module: ssi_school_admission
 #: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_fee_analysis_view_search
@@ -1350,7 +1502,9 @@ msgstr "Termin Draf"
 msgid ""
 "Draft admissions selected from the list view that will receive the copied "
 "payment terms."
-msgstr "Penerimaan berstatus draf yang dipilih dari tampilan daftar dan akan menerima termin pembayaran yang disalin."
+msgstr ""
+"Penerimaan berstatus draf yang dipilih dari tampilan daftar dan akan "
+"menerima termin pembayaran yang disalin."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_template_term__date_due_duration_id
@@ -1384,7 +1538,10 @@ msgstr "Duplikat Termin"
 msgid ""
 "Duration applied to the admission date to compute the estimated invoice date "
 "of this term. Leave empty to skip auto-computing the estimated invoice date."
-msgstr "Durasi yang diterapkan pada tanggal penerimaan untuk menghitung estimasi tanggal faktur termin ini. Kosongkan untuk melewati penghitungan otomatis estimasi tanggal faktur."
+msgstr ""
+"Durasi yang diterapkan pada tanggal penerimaan untuk menghitung estimasi "
+"tanggal faktur termin ini. Kosongkan untuk melewati penghitungan otomatis "
+"estimasi tanggal faktur."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_template_term__date_due_duration_id
@@ -1392,13 +1549,18 @@ msgid ""
 "Duration applied to this term's estimated invoice date to compute its "
 "estimated due date. Leave empty to skip auto-computing the estimated due "
 "date."
-msgstr "Durasi yang diterapkan pada estimasi tanggal faktur termin ini untuk menghitung estimasi tanggal jatuh temponya. Kosongkan untuk melewati perhitungan otomatis estimasi tanggal jatuh tempo."
+msgstr ""
+"Durasi yang diterapkan pada estimasi tanggal faktur termin ini untuk "
+"menghitung estimasi tanggal jatuh temponya. Kosongkan untuk melewati "
+"perhitungan otomatis estimasi tanggal jatuh tempo."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_wizard_create_due_invoice__date_start
 msgid ""
 "Earliest estimated invoice date to process. Leave empty for no lower bound."
-msgstr "Estimasi tanggal faktur paling awal yang akan diproses. Kosongkan untuk tanpa batas bawah."
+msgstr ""
+"Estimasi tanggal faktur paling awal yang akan diproses. Kosongkan untuk "
+"tanpa batas bawah."
 
 #. module: ssi_school_admission
 #: model:school_admission_fee_template,name:ssi_school_admission.demo_fee_template_1
@@ -1523,9 +1685,27 @@ msgid "Font awesome icon e.g. fa-tasks"
 msgstr "Ikon Font Awesome, misalnya fa-tasks"
 
 #. module: ssi_school_admission
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_payment_term_view_form_embedded
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_payment_term_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
+#, fuzzy
+#| msgid "Delete Invoice"
+msgid "Force Delete Invoice"
+msgstr "Hapus Faktur"
+
+#. module: ssi_school_admission
 #: model:ir.ui.menu,name:ssi_school_admission.school_admission_form_menu
 msgid "Forms"
 msgstr "Formulir"
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission__note
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_form__note
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_test__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr ""
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__grade_id
@@ -1572,7 +1752,9 @@ msgstr "Kelompokkan Berdasarkan"
 msgid ""
 "How the allowed products for this template's fee lines are determined: a "
 "manual list, a search domain, or Python code."
-msgstr "Cara menentukan produk yang diizinkan pada baris biaya templat ini: daftar manual, domain pencarian, atau kode Python."
+msgstr ""
+"Cara menentukan produk yang diizinkan pada baris biaya templat ini: daftar "
+"manual, domain pencarian, atau kode Python."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_academic_term__id
@@ -1645,14 +1827,18 @@ msgstr "Jika dicentang, beberapa pesan mengalami kesalahan pengiriman."
 msgid ""
 "If enabled, the customer invoice created from a payment term is immediately "
 "confirmed instead of being left in draft."
-msgstr "Jika diaktifkan, faktur pelanggan yang dibuat dari termin pembayaran langsung dikonfirmasi, tidak dibiarkan dalam status draf."
+msgstr ""
+"Jika diaktifkan, faktur pelanggan yang dibuat dari termin pembayaran "
+"langsung dikonfirmasi, tidak dibiarkan dalam status draf."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__auto_confirm_customer_invoice
 msgid ""
 "If enabled, the customer invoice created from a payment term of this "
 "admission is immediately confirmed instead of being left in draft."
-msgstr "Jika diaktifkan, faktur pelanggan yang dibuat dari termin pembayaran penerimaan ini langsung dikonfirmasi, tidak dibiarkan dalam draf."
+msgstr ""
+"Jika diaktifkan, faktur pelanggan yang dibuat dari termin pembayaran "
+"penerimaan ini langsung dikonfirmasi, tidak dibiarkan dalam draf."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_form_wizard_create_admission__auto_confirm_customer_invoice
@@ -1661,7 +1847,10 @@ msgid ""
 "If enabled, the customer invoice created from the admission's payment terms "
 "is immediately confirmed instead of being left in draft. Auto-populated from "
 "the selected payment template, but can be overridden."
-msgstr "Jika diaktifkan, faktur pelanggan yang dibuat dari termin pembayaran penerimaan langsung dikonfirmasi, tidak dibiarkan dalam draf. Terisi otomatis dari templat pembayaran yang dipilih, tetapi dapat ditimpa."
+msgstr ""
+"Jika diaktifkan, faktur pelanggan yang dibuat dari termin pembayaran "
+"penerimaan langsung dikonfirmasi, tidak dibiarkan dalam draf. Terisi "
+"otomatis dari templat pembayaran yang dipilih, tetapi dapat ditimpa."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_wizard_create_enrollment__auto_confirm_customer_invoice
@@ -1669,7 +1858,10 @@ msgid ""
 "If enabled, the customer invoice created from the enrollment's payment terms "
 "is immediately confirmed instead of being left in draft. Auto-populated from "
 "the selected payment template, but can be overridden."
-msgstr "Jika diaktifkan, faktur pelanggan yang dibuat dari termin pembayaran pendaftaran langsung dikonfirmasi, tidak dibiarkan dalam draf. Terisi otomatis dari templat pembayaran yang dipilih, tetapi dapat ditimpa."
+msgstr ""
+"Jika diaktifkan, faktur pelanggan yang dibuat dari termin pembayaran "
+"pendaftaran langsung dikonfirmasi, tidak dibiarkan dalam draf. Terisi "
+"otomatis dari templat pembayaran yang dipilih, tetapi dapat ditimpa."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_form__create_admission_ok
@@ -1684,7 +1876,8 @@ msgstr "Menunjukkan apakah penerimaan siswa dapat dibuat dari tes ini."
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_form__create_admission_test_ok
 msgid "Indicates whether an admission test can be created from this form."
-msgstr "Menunjukkan apakah tes penerimaan siswa dapat dibuat dari formulir ini."
+msgstr ""
+"Menunjukkan apakah tes penerimaan siswa dapat dibuat dari formulir ini."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_test__passed
@@ -1696,7 +1889,9 @@ msgstr "Menunjukkan apakah siswa lulus tes penerimaan siswa ini."
 msgid ""
 "Indicates whether this academic term is open for school admission. When "
 "enabled, this term will appear in the admission wizard."
-msgstr "Menunjukkan apakah periode akademik ini dibuka untuk penerimaan siswa. Jika diaktifkan, periode ini akan muncul di wizard penerimaan."
+msgstr ""
+"Menunjukkan apakah periode akademik ini dibuka untuk penerimaan siswa. Jika "
+"diaktifkan, periode ini akan muncul di wizard penerimaan."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_template_term__date_invoice_duration_id
@@ -1812,7 +2007,9 @@ msgstr "Terakhir Diperbarui pada"
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_wizard_create_due_invoice__date_end
 msgid ""
 "Latest estimated invoice date to process. Leave empty to process up to today."
-msgstr "Estimasi tanggal faktur paling akhir yang akan diproses. Kosongkan untuk memproses hingga hari ini."
+msgstr ""
+"Estimasi tanggal faktur paling akhir yang akan diproses. Kosongkan untuk "
+"memproses hingga hari ini."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__locked
@@ -1858,7 +2055,8 @@ msgstr "Dikendalikan Manual"
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_template__product_ids
 msgid "Manually selected products allowed on this template's fee lines."
-msgstr "Produk yang dipilih secara manual dan diizinkan pada baris biaya templat ini."
+msgstr ""
+"Produk yang dipilih secara manual dan diizinkan pada baris biaya templat ini."
 
 #. module: ssi_school_admission
 #: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_payment_term_view_tree
@@ -1869,7 +2067,9 @@ msgstr "Tandai sebagai Manual"
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__manually_control
 msgid "Marks this term as manually controlled, skipping automatic invoicing."
-msgstr "Menandai termin ini sebagai dikendalikan manual, sehingga melewati penerbitan faktur otomatis."
+msgstr ""
+"Menandai termin ini sebagai dikendalikan manual, sehingga melewati "
+"penerbitan faktur otomatis."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_fee_template__active
@@ -1976,6 +2176,8 @@ msgstr "Perlu Validasi"
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__amount_net
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_net
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Net Total"
 msgstr "Total Bersih"
 
@@ -2098,15 +2300,21 @@ msgstr "Buka untuk Penerimaan Siswa"
 msgid ""
 "Order of the new payment term within the admission. Lower values appear "
 "first."
-msgstr "Urutan termin pembayaran baru dalam penerimaan siswa. Nilai lebih kecil tampil lebih dulu."
+msgstr ""
+"Urutan termin pembayaran baru dalam penerimaan siswa. Nilai lebih kecil "
+"tampil lebih dulu."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__amount_other_credit
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_other_credit
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Other Credits"
 msgstr "Kredit Lainnya"
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__amount_outstanding
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_outstanding
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Outstanding"
 msgstr "Belum Dilunasi"
 
@@ -2116,7 +2324,10 @@ msgid ""
 "Outstanding amount still to be paid, i.e. the total amount minus the settled "
 "amount. It still includes the Deduction Pending that has not been deducted "
 "from the invoices yet."
-msgstr "Jumlah yang masih harus dibayar, yaitu jumlah total dikurangi jumlah yang sudah diselesaikan. Masih termasuk Potongan Tertunda yang belum dipotong dari faktur."
+msgstr ""
+"Jumlah yang masih harus dibayar, yaitu jumlah total dikurangi jumlah yang "
+"sudah diselesaikan. Masih termasuk Potongan Tertunda yang belum dipotong "
+"dari faktur."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields.selection,name:ssi_school_admission.selection__school_admission__payment_status__paid
@@ -2139,12 +2350,26 @@ msgid "Parent Name"
 msgstr "Nama Induk"
 
 #. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__amount_deducted
+msgid ""
+"Part of the deduction already reconciled to the invoice. Filled through the "
+"``_get_amount_deducted`` hook; equal to Total Deduction for a manually "
+"controlled term. Zero when the term is cancelled or voided."
+msgstr ""
+
+#. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__amount_deducted
+#, fuzzy
+#| msgid ""
+#| "Part of the deduction that is already reconciled to the invoices of this "
+#| "admission. Filled by the extension modules through the "
+#| "``_get_amount_deducted`` hook."
 msgid ""
 "Part of the deduction that is already reconciled to the invoices of this "
-"admission. Filled by the extension modules through the "
-"``_get_amount_deducted`` hook."
-msgstr "Bagian potongan yang sudah direkonsiliasi dengan faktur penerimaan ini. Diisi oleh modul ekstensi melalui hook ``_get_amount_deducted``."
+"admission: the sum of Deducted of the counted payment terms."
+msgstr ""
+"Bagian potongan yang sudah direkonsiliasi dengan faktur penerimaan ini. "
+"Diisi oleh modul ekstensi melalui hook ``_get_amount_deducted``."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields.selection,name:ssi_school_admission.selection__school_admission__payment_status__partial
@@ -2159,6 +2384,18 @@ msgstr "Sebagian Dibayar"
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__partner_id
 msgid "Partner"
 msgstr "Mitra"
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission__company_partner_id
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_form__company_partner_id
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_test__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_test__passed
@@ -2205,10 +2442,14 @@ msgstr "Termin Pembayaran"
 msgid ""
 "Payment status derived from the realized amounts of the payment terms that "
 "are neither cancelled nor voided."
-msgstr "Status pembayaran diturunkan dari jumlah realisasi termin pembayaran yang tidak dibatalkan maupun dialihkan."
+msgstr ""
+"Status pembayaran diturunkan dari jumlah realisasi termin pembayaran yang "
+"tidak dibatalkan maupun dialihkan."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__amount_payment
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_payment
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Payments Received"
 msgstr "Pembayaran Diterima"
 
@@ -2224,7 +2465,9 @@ msgstr "Templat Kebijakan"
 msgid ""
 "Policy that determines whether invoices may be created for payment terms "
 "that are due, via the Create Due Invoice wizard."
-msgstr "Kebijakan yang menentukan apakah faktur boleh dibuat untuk termin pembayaran yang jatuh tempo, melalui wizard Buat Faktur Jatuh Tempo."
+msgstr ""
+"Kebijakan yang menentukan apakah faktur boleh dibuat untuk termin pembayaran "
+"yang jatuh tempo, melalui wizard Buat Faktur Jatuh Tempo."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__addendum_ok
@@ -2232,21 +2475,29 @@ msgid ""
 "Policy that determines whether new payment terms/details may be added to "
 "this admission while it is On Progress (open), via the addendum mechanism. "
 "Existing terms/details created before the addendum remain locked."
-msgstr "Kebijakan yang menentukan apakah termin/detail pembayaran baru boleh ditambahkan ke penerimaan ini saat berstatus Dalam Proses (terbuka), melalui mekanisme addendum. Termin/detail yang sudah ada sebelum addendum tetap terkunci."
+msgstr ""
+"Kebijakan yang menentukan apakah termin/detail pembayaran baru boleh "
+"ditambahkan ke penerimaan ini saat berstatus Dalam Proses (terbuka), melalui "
+"mekanisme addendum. Termin/detail yang sudah ada sebelum addendum tetap "
+"terkunci."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__copy_payment_term_ok
 msgid ""
 "Policy that determines whether payment terms may be copied into this "
 "admission."
-msgstr "Kebijakan yang menentukan apakah termin pembayaran boleh disalin ke penerimaan ini."
+msgstr ""
+"Kebijakan yang menentukan apakah termin pembayaran boleh disalin ke "
+"penerimaan ini."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__create_enrollment_ok
 msgid ""
 "Policy that determines whether the Create Enrollment button is visible, "
 "allowing a school_enrollment to be generated from this admission."
-msgstr "Kebijakan yang menentukan apakah tombol Buat Pendaftaran terlihat, sehingga school_enrollment dapat dibuat dari penerimaan ini."
+msgstr ""
+"Kebijakan yang menentukan apakah tombol Buat Pendaftaran terlihat, sehingga "
+"school_enrollment dapat dibuat dari penerimaan ini."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__create_student_ok
@@ -2254,14 +2505,31 @@ msgid ""
 "Policy that determines whether the Create Student Profile button is visible, "
 "allowing the school_student profile of the applicant to be created before "
 "the admission is opened."
-msgstr "Kebijakan yang menentukan apakah tombol Buat Profil Siswa terlihat, sehingga profil school_student pemohon dapat dibuat sebelum penerimaan dibuka."
+msgstr ""
+"Kebijakan yang menentukan apakah tombol Buat Profil Siswa terlihat, sehingga "
+"profil school_student pemohon dapat dibuat sebelum penerimaan dibuka."
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission__force_delete_term_ok
+#, fuzzy
+#| msgid ""
+#| "Policy that determines whether invoices may be created for payment terms "
+#| "that are due, via the Create Due Invoice wizard."
+msgid ""
+"Policy that determines whether the customer invoice of an invoiced or paid "
+"payment term may be force deleted, whatever the invoice state."
+msgstr ""
+"Kebijakan yang menentukan apakah faktur boleh dibuat untuk termin pembayaran "
+"yang jatuh tempo, melalui wizard Buat Faktur Jatuh Tempo."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__amount_unrealized
 msgid ""
 "Portion of this term still outstanding on the linked customer invoice. Zero "
 "when the term has no customer invoice yet."
-msgstr "Bagian termin ini yang masih belum dilunasi pada faktur pelanggan terkait. Nol jika termin belum memiliki faktur pelanggan."
+msgstr ""
+"Bagian termin ini yang masih belum dilunasi pada faktur pelanggan terkait. "
+"Nol jika termin belum memiliki faktur pelanggan."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_fee_template_line__price_subtotal
@@ -2347,13 +2615,15 @@ msgstr "Produk"
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term_detail__allowed_product_ids
 msgid "Products allowed on this line, per the admission's payment template."
-msgstr "Produk yang diizinkan pada baris ini, sesuai templat pembayaran penerimaan."
+msgstr ""
+"Produk yang diizinkan pada baris ini, sesuai templat pembayaran penerimaan."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_template_term_detail__allowed_product_ids
 msgid ""
 "Products allowed on this line, per the template's Product Configuration."
-msgstr "Produk yang diizinkan pada baris ini, sesuai Konfigurasi Produk templat."
+msgstr ""
+"Produk yang diizinkan pada baris ini, sesuai Konfigurasi Produk templat."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields.selection,name:ssi_school_admission.selection__school_admission_payment_template__product_selection_method__code
@@ -2363,7 +2633,9 @@ msgstr "Kode Python"
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_template__product_python_code
 msgid "Python code that sets `result` to the allowed product recordset."
-msgstr "Kode Python yang menetapkan `result` ke kumpulan rekaman produk yang diizinkan."
+msgstr ""
+"Kode Python yang menetapkan `result` ke kumpulan rekaman produk yang "
+"diizinkan."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_fee_analysis__uom_quantity
@@ -2446,12 +2718,23 @@ msgstr "Ganti"
 msgid ""
 "Replace: delete existing payment terms on each target before copying. Add: "
 "append source terms to each target's existing terms."
-msgstr "Ganti: hapus termin pembayaran yang ada pada setiap tujuan sebelum menyalin. Tambah: tambahkan termin sumber ke termin yang sudah ada pada setiap tujuan."
+msgstr ""
+"Ganti: hapus termin pembayaran yang ada pada setiap tujuan sebelum menyalin. "
+"Tambah: tambahkan termin sumber ke termin yang sudah ada pada setiap tujuan."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__amount_residual
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_residual
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Residual"
 msgstr "Sisa"
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__amount_outstanding
+msgid ""
+"Residual minus Deduction Pending. A negative value means the term is "
+"overpaid. Zero when the term is cancelled or voided."
+msgstr ""
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__user_id
@@ -2480,7 +2763,8 @@ msgid ""
 msgstr ""
 "Kebijakan mulai ulang persetujuan\n"
 "\n"
-"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang Persetujuan'"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang "
+"Persetujuan'"
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__restart_ok
@@ -2622,7 +2906,8 @@ msgstr "Siswa Sekolah"
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_template__product_domain
 msgid "Search domain used to determine allowed products."
-msgstr "Domain pencarian yang digunakan untuk menentukan produk yang diizinkan."
+msgstr ""
+"Domain pencarian yang digunakan untuk menentukan produk yang diizinkan."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_fee_template_line__product_category_id
@@ -2653,19 +2938,46 @@ msgid ""
 "way to reduce the billed amount -- price_unit keeps its original value. Can "
 "only be set through the ORM; this module provides no button/action that "
 "enables it."
-msgstr "Diisi saat seluruh jumlah baris ini telah dipindahkan ke termin pembayaran lain. Baris yang dinihilkan tidak lagi dihitung dalam total termin, tidak pernah ditagihkan pada faktur pelanggan, dan dikecualikan dari ringkasan produk; baris tetap terlihat pada termin asalnya hanya sebagai jejak ke mana jumlahnya dipindahkan. Ini bukan cara untuk mengurangi jumlah yang ditagihkan -- price_unit tetap mempertahankan nilai aslinya. Hanya dapat diatur melalui ORM; modul ini tidak menyediakan tombol/aksi yang mengaktifkannya."
+msgstr ""
+"Diisi saat seluruh jumlah baris ini telah dipindahkan ke termin pembayaran "
+"lain. Baris yang dinihilkan tidak lagi dihitung dalam total termin, tidak "
+"pernah ditagihkan pada faktur pelanggan, dan dikecualikan dari ringkasan "
+"produk; baris tetap terlihat pada termin asalnya hanya sebagai jejak ke mana "
+"jumlahnya dipindahkan. Ini bukan cara untuk mengurangi jumlah yang "
+"ditagihkan -- price_unit tetap mempertahankan nilai aslinya. Hanya dapat "
+"diatur melalui ORM; modul ini tidak menyediakan tombol/aksi yang "
+"mengaktifkannya."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__amount_paid
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_paid
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Settled"
 msgstr "Sudah Diselesaikan"
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__amount_other_credit
+#, fuzzy
+#| msgid ""
+#| "Settled minus Deducted minus Payments Received: credits reconciled to the "
+#| "invoices that are neither deductions nor payments. Normally zero."
+msgid ""
+"Settled minus Deducted minus Payments Received. Zero when the term is "
+"cancelled or voided."
+msgstr ""
+"Sudah Diselesaikan dikurangi Dipotong dikurangi Pembayaran Diterima: kredit "
+"yang direkonsiliasi ke faktur dan bukan potongan maupun pembayaran. Biasanya "
+"nol."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__amount_other_credit
 msgid ""
 "Settled minus Deducted minus Payments Received: credits reconciled to the "
 "invoices that are neither deductions nor payments. Normally zero."
-msgstr "Sudah Diselesaikan dikurangi Dipotong dikurangi Pembayaran Diterima: kredit yang direkonsiliasi ke faktur dan bukan potongan maupun pembayaran. Biasanya nol."
+msgstr ""
+"Sudah Diselesaikan dikurangi Dipotong dikurangi Pembayaran Diterima: kredit "
+"yang direkonsiliasi ke faktur dan bukan potongan maupun pembayaran. Biasanya "
+"nol."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_wizard_copy_payment_term__source_admission_id
@@ -2772,7 +3084,9 @@ msgstr ""
 msgid ""
 "Status of the owning admission, used to control term-level actions such as "
 "duplication."
-msgstr "Status penerimaan pemilik, digunakan untuk mengendalikan aksi tingkat termin seperti duplikasi."
+msgstr ""
+"Status penerimaan pemilik, digunakan untuk mengendalikan aksi tingkat termin "
+"seperti duplikasi."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__student_id
@@ -2805,6 +3119,7 @@ msgstr "Penerimaan Tujuan"
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term_detail__price_tax
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_product_summary__amount_tax
 #: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_fee_analysis_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Tax"
 msgstr "Pajak"
 
@@ -2939,7 +3254,8 @@ msgstr "Templat biaya penerimaan tempat baris ini berada."
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_test__admission_form_id
 msgid "The admission form linked to this test, if initiated from one."
-msgstr "Formulir penerimaan yang terkait dengan tes ini, jika dimulai dari formulir."
+msgstr ""
+"Formulir penerimaan yang terkait dengan tes ini, jika dimulai dari formulir."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__admission_form_id
@@ -2969,7 +3285,8 @@ msgstr "Penerimaan tempat pendaftaran ini akan dibuat."
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_wizard_copy_payment_term__source_admission_id
 msgid "The admission whose payment terms (and detail lines) will be copied."
-msgstr "Penerimaan yang termin pembayarannya (beserta baris detail) akan disalin."
+msgstr ""
+"Penerimaan yang termin pembayarannya (beserta baris detail) akan disalin."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_fee_analysis__currency_id
@@ -3014,7 +3331,8 @@ msgstr "Mata uang yang diturunkan dari daftar harga yang dipilih."
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__currency_id
 msgid "The currency used for payment calculations in this admission."
-msgstr "Mata uang yang digunakan untuk perhitungan pembayaran pada penerimaan ini."
+msgstr ""
+"Mata uang yang digunakan untuk perhitungan pembayaran pada penerimaan ini."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_wizard_create_enrollment__currency_id
@@ -3030,19 +3348,24 @@ msgstr "Faktur pelanggan yang dibuat untuk termin pembayaran ini, jika ada."
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term_detail__customer_invoice_line_id
 msgid ""
 "The customer invoice line linked to this detail after the term is invoiced."
-msgstr "Baris faktur pelanggan yang terkait dengan detail ini setelah termin difaktur."
+msgstr ""
+"Baris faktur pelanggan yang terkait dengan detail ini setelah termin "
+"difaktur."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_fee_analysis__customer_invoice_id
 msgid "The customer invoice linked to the payment term, if generated."
-msgstr "Faktur pelanggan yang terhubung dengan termin pembayaran, jika sudah dibuat."
+msgstr ""
+"Faktur pelanggan yang terhubung dengan termin pembayaran, jika sudah dibuat."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__customer_invoice_type_id
 msgid ""
 "The customer invoice type used for every customer invoice generated from the "
 "payment terms of this admission."
-msgstr "Jenis faktur pelanggan yang digunakan untuk setiap faktur pelanggan yang dibuat dari termin pembayaran penerimaan ini."
+msgstr ""
+"Jenis faktur pelanggan yang digunakan untuk setiap faktur pelanggan yang "
+"dibuat dari termin pembayaran penerimaan ini."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_form__date
@@ -3076,7 +3399,9 @@ msgstr "Sekolah tujuan penerimaan."
 msgid ""
 "The enrollment payment template used to auto-populate billing terms. Left "
 "empty, no payment terms are generated."
-msgstr "Templat pembayaran pendaftaran yang digunakan untuk mengisi termin penagihan secara otomatis. Jika dikosongkan, tidak ada termin pembayaran yang dibuat."
+msgstr ""
+"Templat pembayaran pendaftaran yang digunakan untuk mengisi termin penagihan "
+"secara otomatis. Jika dikosongkan, tidak ada termin pembayaran yang dibuat."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__date_invoice
@@ -3091,7 +3416,8 @@ msgstr "Estimasi tanggal jatuh tempo pembayaran untuk termin ini."
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_form__fee_template_id
 msgid "The fee template used to automatically populate fee lines."
-msgstr "Templat biaya yang digunakan untuk mengisi baris biaya secara otomatis."
+msgstr ""
+"Templat biaya yang digunakan untuk mengisi baris biaya secara otomatis."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_fee_template__grade_id
@@ -3151,12 +3477,16 @@ msgstr "Item baris biaya untuk formulir penerimaan ini."
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_form_tax__account_move_line_id
 msgid ""
 "The journal entry line linked to this tax record after the form is posted."
-msgstr "Baris entri jurnal yang terkait dengan catatan pajak ini setelah formulir diposting."
+msgstr ""
+"Baris entri jurnal yang terkait dengan catatan pajak ini setelah formulir "
+"diposting."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__receivable_journal_id
 msgid "The journal used to post receivable entries for admission payments."
-msgstr "Jurnal yang digunakan untuk memposting entri piutang atas pembayaran penerimaan."
+msgstr ""
+"Jurnal yang digunakan untuk memposting entri piutang atas pembayaran "
+"penerimaan."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_wizard_create_enrollment__receivable_journal_id
@@ -3226,17 +3556,23 @@ msgid ""
 "The payment template used to auto-populate billing, if any. Also encodes the "
 "Internal/External admission track, since the template name carries that "
 "distinction."
-msgstr "Templat pembayaran yang digunakan untuk mengisi penagihan secara otomatis, jika ada. Juga menandai jalur penerimaan Internal/Eksternal, karena nama templat memuat perbedaan tersebut."
+msgstr ""
+"Templat pembayaran yang digunakan untuk mengisi penagihan secara otomatis, "
+"jika ada. Juga menandai jalur penerimaan Internal/Eksternal, karena nama "
+"templat memuat perbedaan tersebut."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__payment_template_id
 msgid "The payment template used to generate payment terms for this admission."
-msgstr "Templat pembayaran yang digunakan untuk membuat termin pembayaran penerimaan ini."
+msgstr ""
+"Templat pembayaran yang digunakan untuk membuat termin pembayaran penerimaan "
+"ini."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_fee_analysis__detail_id
 msgid "The payment term detail (fee line) this analysis row represents."
-msgstr "Detail termin pembayaran (baris biaya) yang diwakili oleh baris analisis ini."
+msgstr ""
+"Detail termin pembayaran (baris biaya) yang diwakili oleh baris analisis ini."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_template__term_ids
@@ -3261,7 +3597,8 @@ msgstr "Daftar harga yang digunakan untuk perhitungan harga pada pendaftaran."
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__pricelist_id
 msgid "The pricelist applied for price calculations in this admission."
-msgstr "Daftar harga yang digunakan untuk perhitungan harga pada penerimaan ini."
+msgstr ""
+"Daftar harga yang digunakan untuk perhitungan harga pada penerimaan ini."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_form__pricelist_id
@@ -3301,6 +3638,15 @@ msgid "The quantity of the fee item."
 msgstr "Kuantitas item biaya."
 
 #. module: ssi_school_admission
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_payment_term_view_form_embedded
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_payment_term_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
+msgid ""
+"The reconciliation of this invoice will be undone and the invoice will be "
+"deleted. Continue?"
+msgstr ""
+
+#. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_template_term_detail__account_id
 msgid "The revenue account for posting this fee item."
 msgstr "Akun pendapatan untuk memposting item biaya ini."
@@ -3320,7 +3666,9 @@ msgstr "Sekolah tempat tes penerimaan ini dilaksanakan."
 msgid ""
 "The school enrollment created from this admission via the Create Enrollment "
 "wizard, if any."
-msgstr "Pendaftaran siswa yang dibuat dari penerimaan ini melalui wizard Buat Pendaftaran, jika ada."
+msgstr ""
+"Pendaftaran siswa yang dibuat dari penerimaan ini melalui wizard Buat "
+"Pendaftaran, jika ada."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__school_id
@@ -3400,7 +3748,9 @@ msgstr "Harga satuan item biaya."
 #. module: ssi_school_admission
 #: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "This will lock all currently unlocked payment terms/details. Continue?"
-msgstr "Tindakan ini akan mengunci semua termin pembayaran/detail yang saat ini belum terkunci. Lanjutkan?"
+msgstr ""
+"Tindakan ini akan mengunci semua termin pembayaran/detail yang saat ini "
+"belum terkunci. Lanjutkan?"
 
 #. module: ssi_school_admission
 #: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_form_view_form
@@ -3421,6 +3771,7 @@ msgstr "Tindakan ini akan mengganti termin pembayaran yang ada. Lanjutkan?"
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term_detail__price_total
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_product_summary__amount_total
 #: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_fee_analysis_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Total"
 msgstr "Total"
 
@@ -3431,15 +3782,29 @@ msgstr "Jumlah Total"
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission__amount_deduction
+#: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_deduction
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Total Deduction"
 msgstr "Total Potongan"
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__amount_deduction_pending
+#, fuzzy
+#| msgid ""
+#| "Total Deduction minus Deducted: the deduction that has not been deducted "
+#| "from the invoices yet."
+msgid ""
+"Total Deduction minus Deducted. Zero when the term is cancelled or voided."
+msgstr ""
+"Total Potongan dikurangi Dipotong: potongan yang belum dipotong dari faktur."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__amount_deduction_pending
 msgid ""
 "Total Deduction minus Deducted: the deduction that has not been deducted "
 "from the invoices yet."
-msgstr "Total Potongan dikurangi Dipotong: potongan yang belum dipotong dari faktur."
+msgstr ""
+"Total Potongan dikurangi Dipotong: potongan yang belum dipotong dari faktur."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_fee_analysis__price_total
@@ -3458,24 +3823,75 @@ msgstr "Jumlah total termasuk pajak untuk produk ini di seluruh termin."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__amount_total
+#, fuzzy
+#| msgid ""
+#| "Total billing amount of the payment terms that are neither cancelled nor "
+#| "voided."
 msgid ""
 "Total billing amount of the payment terms that are neither cancelled nor "
-"voided."
-msgstr "Jumlah penagihan dari termin pembayaran yang tidak dibatalkan maupun dialihkan."
+"voided. Extracurricular fees billed on their own documents are not included."
+msgstr ""
+"Jumlah penagihan dari termin pembayaran yang tidak dibatalkan maupun "
+"dialihkan."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__amount_deduction
+#, fuzzy
+#| msgid ""
+#| "Total effective deduction of this admission, both already and not yet "
+#| "deducted from the invoices. Filled by the extension modules through the "
+#| "``_get_amount_deduction`` hook."
 msgid ""
 "Total effective deduction of this admission, both already and not yet "
-"deducted from the invoices. Filled by the extension modules through the "
-"``_get_amount_deduction`` hook."
-msgstr "Total potongan efektif penerimaan ini, baik yang sudah maupun belum dipotong dari faktur. Diisi oleh modul ekstensi melalui hook ``_get_amount_deduction``."
+"deducted from the invoices: the sum of Total Deduction of the counted "
+"payment terms."
+msgstr ""
+"Total potongan efektif penerimaan ini, baik yang sudah maupun belum dipotong "
+"dari faktur. Diisi oleh modul ekstensi melalui hook "
+"``_get_amount_deduction``."
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__amount_deduction
+#, fuzzy
+#| msgid ""
+#| "Total effective deduction of this admission, both already and not yet "
+#| "deducted from the invoices. Filled by the extension modules through the "
+#| "``_get_amount_deduction`` hook."
+msgid ""
+"Total effective deduction of this term, both already and not yet deducted "
+"from the invoice. Filled by the extension modules through the "
+"``_get_amount_deduction`` hook. Zero when the term is cancelled or voided."
+msgstr ""
+"Total potongan efektif penerimaan ini, baik yang sudah maupun belum dipotong "
+"dari faktur. Diisi oleh modul ekstensi melalui hook "
+"``_get_amount_deduction``."
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__amount_residual
+#, fuzzy
+#| msgid ""
+#| "Total billing amount of the payment terms that are neither cancelled nor "
+#| "voided."
+msgid "Total minus Settled. Zero when the term is cancelled or voided."
+msgstr ""
+"Jumlah penagihan dari termin pembayaran yang tidak dibatalkan maupun "
+"dialihkan."
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__amount_net
+#, fuzzy
+#| msgid ""
+#| "Total minus Total Deduction: the amount the student is expected to bear."
+msgid "Total minus Total Deduction. Zero when the term is cancelled or voided."
+msgstr ""
+"Total dikurangi Total Potongan: jumlah yang diharapkan ditanggung siswa."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__amount_net
 msgid ""
 "Total minus Total Deduction: the amount the student is expected to bear."
-msgstr "Total dikurangi Total Potongan: jumlah yang diharapkan ditanggung siswa."
+msgstr ""
+"Total dikurangi Total Potongan: jumlah yang diharapkan ditanggung siswa."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_product_summary__amount_tax
@@ -3501,9 +3917,11 @@ msgstr ""
 "\n"
 "* Pengenal unik transaksi\n"
 "* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
-"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara "
+"manual.\n"
 "  Penetapan nomor manual dapat dilakukan dalam status 'Draf'\n"
-"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' yang dapat menetapkan nomor secara manual.\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' "
+"yang dapat menetapkan nomor secara manual.\n"
 "* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_school_admission
@@ -3579,6 +3997,7 @@ msgstr "Penghitung Pesan yang Belum Dibaca"
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_unrealized
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Unrealized"
 msgstr "Belum Direalisasikan"
 
@@ -3586,6 +4005,7 @@ msgstr "Belum Direalisasikan"
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_fee_analysis__price_subtotal
 #: model:ir.model.fields,field_description:ssi_school_admission.field_school_admission_payment_term__amount_untaxed
 #: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_fee_analysis_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_view_form
 msgid "Untaxed"
 msgstr "Tanpa Pajak"
 
@@ -3656,7 +4076,8 @@ msgid ""
 msgstr ""
 "Pengguna yang bertanggung jawab memeriksa dokumen\n"
 "\n"
-"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan "
+"penyetuju"
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission__active_approver_user_ids
@@ -3715,12 +4136,39 @@ msgstr "Riwayat komunikasi situs web"
 msgid ""
 "Whether the owning admission currently allows adding new payment terms/"
 "details via the addendum mechanism."
-msgstr "Menunjukkan apakah penerimaan pemilik saat ini mengizinkan penambahan termin/detail pembayaran baru melalui mekanisme addendum."
+msgstr ""
+"Menunjukkan apakah penerimaan pemilik saat ini mengizinkan penambahan termin/"
+"detail pembayaran baru melalui mekanisme addendum."
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_payment_term__force_delete_term_ok
+#, fuzzy
+#| msgid ""
+#| "Whether the owning admission currently allows adding new payment terms/"
+#| "details via the addendum mechanism."
+msgid ""
+"Whether the owning admission currently allows force deleting the customer "
+"invoice of this payment term."
+msgstr ""
+"Menunjukkan apakah penerimaan pemilik saat ini mengizinkan penambahan termin/"
+"detail pembayaran baru melalui mekanisme addendum."
 
 #. module: ssi_school_admission
 #: model:ir.model.fields,help:ssi_school_admission.field_school_admission_fee_analysis__admission_state
 msgid "Workflow state of the owning admission."
 msgstr "Status alur kerja penerimaan pemilik."
+
+#. module: ssi_school_admission
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission__state
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_form__state
+#: model:ir.model.fields,help:ssi_school_admission.field_school_admission_test__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
 
 #. module: ssi_school_admission
 #: model_terms:ir.ui.view,arch_db:ssi_school_admission.school_admission_form_view_form
