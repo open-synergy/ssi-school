@@ -1,6 +1,6 @@
 # Create Enrollment
 
-> **Module:** ssi_school_operating_unit\
+> **Module:** `ssi_school_operating_unit`\
 > **Extends:** ssi_school — model `school_enrollment`, action `01-create`
 
 ## Additional Post-Condition

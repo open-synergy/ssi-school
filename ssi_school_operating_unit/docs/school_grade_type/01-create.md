@@ -1,6 +1,6 @@
 # Create Grade Type
 
-> **Module:** ssi_school_operating_unit\
+> **Module:** `ssi_school_operating_unit`\
 > **Extends:** ssi_school — model `school_grade_type`, action `01-create`
 
 ## Additional Fields

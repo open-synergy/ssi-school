@@ -9,8 +9,9 @@ School - Operating Unit
 Operating Unit support for SSI School module.
 Adds operating unit access control for transactional (school_enrollment, school_homeroom)
 and master data models (school, grade types, grades, classes, academic periods, students, teachers).
-The operating unit selected on a Homeroom batch is automatically propagated to every
-enrollment generated from it.
+A Homeroom batch takes its operating unit from the school when the school has exactly
+one, and so does every enrollment generated from it; otherwise the enrollments get the
+operating unit of the Homeroom batch.
 
 Work Instruction
 =================

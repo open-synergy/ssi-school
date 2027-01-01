@@ -1,3 +1,5 @@
+options:
+  auto_refresh: true
 scenarios:
   - name: "School Operating Unit - Master data with operating unit"
     steps:
@@ -451,11 +453,10 @@ scenarios:
         target: "homeroom"
         method: "action_confirm"
         as_user: "base.user_admin"
-
-      - step: "Invalidate homeroom cache before approve"
-        action: "call"
-        target: "homeroom"
-        method: "invalidate_cache"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
 
       - step: "Approve homeroom"
         action: "call"
@@ -623,11 +624,6 @@ scenarios:
           state:
             type: "value"
             expected: "confirm"
-
-      - step: "Invalidate enrollment cache before approve"
-        action: "call"
-        target: "enrollment"
-        method: "invalidate_cache"
 
       - step: "Approve enrollment"
         action: "call"

@@ -21,14 +21,13 @@
         "ssi_customer_invoice_operating_unit",
     ],
     "data": [
-        # Security - transactional (school_enrollment)
+        # Security - groups
         "security/res_groups/school_enrollment.xml",
-        "security/ir_rule/school_enrollment.xml",
-        # Security - transactional (school_homeroom)
         "security/res_groups/school_homeroom.xml",
-        "security/ir_rule/school_homeroom.xml",
-        # Security - transactional (school_student_mutation)
         "security/res_groups/school_student_mutation.xml",
+        # Security - transactional record rules
+        "security/ir_rule/school_enrollment.xml",
+        "security/ir_rule/school_homeroom.xml",
         "security/ir_rule/school_student_mutation.xml",
         # Security - master data (global OU rules)
         "security/ir_rule/school.xml",
