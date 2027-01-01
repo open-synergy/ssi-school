@@ -472,6 +472,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school
+#: code:addons/ssi_school/models/school_enrollment.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set enrollment recognition journal\n"
+"Database ID: %s\n"
+"Problem: Recognition Journal '%s' is also the Receivable Journal\n"
+"Solution: Select a Recognition Journal other than the Receivable Journal\n"
+msgstr ""
+
+#. module: ssi_school
 #: code:addons/ssi_school/models/school_homeroom_teacher_change.py:0
 #, python-format
 msgid ""
@@ -504,6 +515,17 @@ msgid ""
 "start, or not after the start of the current teacher period\n"
 "Solution: Select an Effective Date that is not in the future, falls\n"
 "inside the academic term, and follows the current teacher period\n"
+msgstr ""
+
+#. module: ssi_school
+#: code:addons/ssi_school/models/school_enrollment_payment_template.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set payment template recognition journal\n"
+"Database ID: %s\n"
+"Problem: Recognition Journal '%s' is also the Receivable Journal\n"
+"Solution: Select a Recognition Journal other than the Receivable Journal\n"
 msgstr ""
 
 #. module: ssi_school
@@ -970,11 +992,26 @@ msgid "Amount"
 msgstr ""
 
 #. module: ssi_school
+#: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_paid
+msgid ""
+"Amount already realized on the invoice of this term. It includes every "
+"credit reconciled to it: payments received, deductions, and other credits. A"
+" manually controlled term counts as fully settled."
+msgstr ""
+
+#. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_paid
 msgid ""
 "Amount already realized on the invoiced payment terms that are neither "
 "cancelled nor voided. It includes every credit reconciled to the invoices: "
 "payments received, deductions, and other credits."
+msgstr ""
+
+#. module: ssi_school
+#: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_payment
+msgid ""
+"Amount reconciled to the invoice of this term from bank or cash journals, in"
+" the invoice currency."
 msgstr ""
 
 #. module: ssi_school
@@ -987,7 +1024,10 @@ msgstr ""
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_outstanding
-msgid "Amount the student still has to pay: Residual minus Deduction Pending."
+#: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_outstanding
+msgid ""
+"Amount the student still has to pay: Residual minus Deduction Pending. A "
+"negative value means the student has overpaid."
 msgstr ""
 
 #. module: ssi_school
@@ -1413,6 +1453,11 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school
+#: model:ir.model.fields,help:ssi_school.field_school_academic_year__is_current
+msgid "Checked while at least one term of this academic year is open."
+msgstr ""
+
+#. module: ssi_school
 #: model:school_student,name:ssi_school.school_student_7
 msgid "Cinta Cahaya (demo)"
 msgstr ""
@@ -1761,6 +1806,8 @@ msgid "Currency inherited from the parent enrollment."
 msgstr ""
 
 #. module: ssi_school
+#: model:ir.model.fields,field_description:ssi_school.field_school_academic_year__is_current
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_academic_year_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school.school_homeroom_teacher_change_view_form
 msgid "Current"
 msgstr ""
@@ -1886,11 +1933,13 @@ msgstr ""
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__amount_deducted
+#: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__amount_deducted
 msgid "Deducted"
 msgstr ""
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__amount_deduction_pending
+#: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__amount_deduction_pending
 msgid "Deduction Pending"
 msgstr ""
 
@@ -3576,6 +3625,7 @@ msgstr ""
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__amount_net
+#: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__amount_net
 msgid "Net Total"
 msgstr ""
 
@@ -3919,11 +3969,13 @@ msgstr ""
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__amount_other_credit
+#: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__amount_other_credit
 msgid "Other Credits"
 msgstr ""
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__amount_outstanding
+#: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__amount_outstanding
 msgid "Outstanding"
 msgstr ""
 
@@ -3944,11 +3996,15 @@ msgid "Paid"
 msgstr ""
 
 #. module: ssi_school
+#: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_deducted
+msgid "Part of the deduction already reconciled to the invoice of this term."
+msgstr ""
+
+#. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_deducted
 msgid ""
 "Part of the deduction that is already reconciled to the invoices of this "
-"enrollment. Filled by the extension modules through the "
-"``_get_amount_deducted`` hook."
+"enrollment. Sum of the Deducted amount of the payment terms."
 msgstr ""
 
 #. module: ssi_school
@@ -4045,6 +4101,7 @@ msgstr ""
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__amount_payment
+#: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__amount_payment
 msgid "Payments Received"
 msgstr ""
 
@@ -4409,6 +4466,7 @@ msgstr ""
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__amount_residual
+#: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__amount_residual
 msgid "Residual"
 msgstr ""
 
@@ -4787,7 +4845,13 @@ msgstr ""
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__amount_paid
+#: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__amount_paid
 msgid "Settled"
+msgstr ""
+
+#. module: ssi_school
+#: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_other_credit
+msgid "Settled minus Deducted minus Payments Received. Normally zero."
 msgstr ""
 
 #. module: ssi_school
@@ -5896,12 +5960,32 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term_detail__price_total
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_product_summary__amount_total
 #: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_fee_analysis_view_tree
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
 msgid "Total"
 msgstr ""
 
 #. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+msgid "Total Deducted"
+msgstr ""
+
+#. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__amount_deduction
+#: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__amount_deduction
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
 msgid "Total Deduction"
+msgstr ""
+
+#. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+msgid "Total Deduction Pending"
+msgstr ""
+
+#. module: ssi_school
+#: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_deduction_pending
+msgid ""
+"Total Deduction minus Deducted: the deduction not yet deducted from the "
+"invoice."
 msgstr ""
 
 #. module: ssi_school
@@ -5912,8 +5996,53 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+msgid "Total Net"
+msgstr ""
+
+#. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+msgid "Total Other Credits"
+msgstr ""
+
+#. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+msgid "Total Outstanding"
+msgstr ""
+
+#. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+msgid "Total Payments Received"
+msgstr ""
+
+#. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_product_summary__uom_quantity
 msgid "Total Qty"
+msgstr ""
+
+#. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+msgid "Total Residual"
+msgstr ""
+
+#. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+msgid "Total Settled"
+msgstr ""
+
+#. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+msgid "Total Tax"
+msgstr ""
+
+#. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+msgid "Total Unrealized"
+msgstr ""
+
+#. module: ssi_school
+#: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
+msgid "Total Untaxed"
 msgstr ""
 
 #. module: ssi_school
@@ -5939,19 +6068,35 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_total
 msgid ""
 "Total billing amount of the payment terms that are neither cancelled nor "
-"voided."
+"voided. Extracurricular fees billed standalone are invoiced separately and "
+"are not included."
 msgstr ""
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_deduction
 msgid ""
 "Total effective deduction of this enrollment, both already and not yet "
-"deducted from the invoices. Filled by the extension modules through the "
+"deducted from the invoices. Sum of the Total Deduction of the payment terms."
+msgstr ""
+
+#. module: ssi_school
+#: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_deduction
+msgid ""
+"Total effective deduction of this term, both already and not yet deducted "
+"from the invoice. Filled by the extension modules through the "
 "``_get_amount_deduction`` hook."
 msgstr ""
 
 #. module: ssi_school
+#: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_residual
+msgid ""
+"Total minus Settled. It still includes the Deduction Pending that has not "
+"been deducted from the invoice yet."
+msgstr ""
+
+#. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_net
+#: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_net
 msgid ""
 "Total minus Total Deduction: the amount the student is expected to bear."
 msgstr ""
