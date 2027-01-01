@@ -68,6 +68,15 @@ scenarios:
         save_as: "journal"
         limit: 1
 
+      - step: "Setup - create general journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "recognition_journal"
+        values:
+          name: "Revenue Recognition Journal 09"
+          code: "RRJ09"
+          type: "general"
+
       - step: "Setup - get revenue account type"
         action: "ref"
         xml_id: "account.data_account_type_revenue"
@@ -225,7 +234,7 @@ scenarios:
           receivable_account_id: "REC: receivable_account.id"
           customer_invoice_type_id: "REC: ci_type.id"
           revenue_recognition: true
-          recognition_journal_id: "REC: journal.id"
+          recognition_journal_id: "REC: recognition_journal.id"
           term_ids:
             - - 0
               - 0
@@ -261,7 +270,7 @@ scenarios:
           receivable_account_id: "REC: receivable_account.id"
           customer_invoice_type_id: "REC: ci_type.id"
           revenue_recognition: true
-          recognition_journal_id: "REC: journal.id"
+          recognition_journal_id: "REC: recognition_journal.id"
 
       - step: "Compute payment from the template"
         action: "call"
@@ -295,6 +304,15 @@ scenarios:
         domain: [["type", "=", "sale"]]
         save_as: "journal"
         limit: 1
+
+      - step: "Setup - create recognition journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "recognition_journal"
+        values:
+          name: "Revenue Recognition Journal 01"
+          code: "RRJ01"
+          type: "general"
 
       - step: "Setup - get revenue account type"
         action: "ref"
@@ -459,7 +477,7 @@ scenarios:
           receivable_account_id: "REC: receivable_account.id"
           customer_invoice_type_id: "REC: ci_type.id"
           revenue_recognition: true
-          recognition_journal_id: "REC: journal.id"
+          recognition_journal_id: "REC: recognition_journal.id"
 
       - step: "Create term 1 (will be invoiced)"
         action: "create"
@@ -676,7 +694,7 @@ scenarios:
             expected: "posted"
           recognition_move_id.journal_id.id:
             type: "value"
-            expected: "REC: journal.id"
+            expected: "REC: recognition_journal.id"
 
       - step: "Assert the move is not named after the enrollment"
         action: "assert"
@@ -749,6 +767,15 @@ scenarios:
         domain: [["type", "=", "sale"]]
         save_as: "journal"
         limit: 1
+
+      - step: "Setup - create recognition journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "recognition_journal"
+        values:
+          name: "Revenue Recognition Journal 02"
+          code: "RRJ02"
+          type: "general"
 
       - step: "Setup - get revenue account type"
         action: "ref"
@@ -913,7 +940,7 @@ scenarios:
           receivable_account_id: "REC: receivable_account.id"
           customer_invoice_type_id: "REC: ci_type.id"
           revenue_recognition: true
-          recognition_journal_id: "REC: journal.id"
+          recognition_journal_id: "REC: recognition_journal.id"
 
       - step: "Create term 1 (will be invoiced)"
         action: "create"
@@ -1130,7 +1157,7 @@ scenarios:
             expected: "posted"
           recognition_move_id.journal_id.id:
             type: "value"
-            expected: "REC: journal.id"
+            expected: "REC: recognition_journal.id"
 
       - step: "Assert the move is not named after the enrollment"
         action: "assert"
@@ -1203,6 +1230,15 @@ scenarios:
         domain: [["type", "=", "sale"]]
         save_as: "journal"
         limit: 1
+
+      - step: "Setup - create recognition journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "recognition_journal"
+        values:
+          name: "Revenue Recognition Journal 03"
+          code: "RRJ03"
+          type: "general"
 
       - step: "Setup - get revenue account type"
         action: "ref"
@@ -1367,7 +1403,7 @@ scenarios:
           receivable_account_id: "REC: receivable_account.id"
           customer_invoice_type_id: "REC: ci_type.id"
           revenue_recognition: true
-          recognition_journal_id: "REC: journal.id"
+          recognition_journal_id: "REC: recognition_journal.id"
 
       - step: "Create term"
         action: "create"
@@ -1827,6 +1863,15 @@ scenarios:
         save_as: "journal"
         limit: 1
 
+      - step: "Setup - create recognition journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "recognition_journal"
+        values:
+          name: "Revenue Recognition Journal 04"
+          code: "RRJ04"
+          type: "general"
+
       - step: "Setup - get revenue account type"
         action: "ref"
         xml_id: "account.data_account_type_revenue"
@@ -2056,7 +2101,7 @@ scenarios:
         target: "enrollment"
         values:
           revenue_recognition: true
-          recognition_journal_id: "REC: journal.id"
+          recognition_journal_id: "REC: recognition_journal.id"
 
       - step: "Write the Final Account on the locked-but-not-yet-invoiced detail"
         action: "write"
@@ -2134,6 +2179,15 @@ scenarios:
         domain: [["type", "=", "sale"]]
         save_as: "journal"
         limit: 1
+
+      - step: "Setup - create recognition journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "recognition_journal"
+        values:
+          name: "Revenue Recognition Journal 05"
+          code: "RRJ05"
+          type: "general"
 
       - step: "Setup - get revenue account type"
         action: "ref"
@@ -2298,7 +2352,7 @@ scenarios:
           receivable_account_id: "REC: receivable_account.id"
           customer_invoice_type_id: "REC: ci_type.id"
           revenue_recognition: true
-          recognition_journal_id: "REC: journal.id"
+          recognition_journal_id: "REC: recognition_journal.id"
 
       - step:
           "Create a term left uninvoiced at Done time (e.g. next semester's tuition)"
@@ -2397,6 +2451,15 @@ scenarios:
         domain: [["type", "=", "sale"]]
         save_as: "journal"
         limit: 1
+
+      - step: "Setup - create recognition journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "recognition_journal"
+        values:
+          name: "Revenue Recognition Journal 06"
+          code: "RRJ06"
+          type: "general"
 
       - step: "Setup - get revenue account type"
         action: "ref"
@@ -2561,7 +2624,7 @@ scenarios:
           receivable_account_id: "REC: receivable_account.id"
           customer_invoice_type_id: "REC: ci_type.id"
           revenue_recognition: true
-          recognition_journal_id: "REC: journal.id"
+          recognition_journal_id: "REC: recognition_journal.id"
 
       - step: "Create term"
         action: "create"
@@ -2947,6 +3010,15 @@ scenarios:
         save_as: "journal"
         limit: 1
 
+      - step: "Setup - create recognition journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "recognition_journal"
+        values:
+          name: "Revenue Recognition Journal 07"
+          code: "RRJ07"
+          type: "general"
+
       - step: "Setup - get revenue account type"
         action: "ref"
         xml_id: "account.data_account_type_revenue"
@@ -3102,7 +3174,7 @@ scenarios:
           receivable_account_id: "REC: receivable_account.id"
           customer_invoice_type_id: "REC: ci_type.id"
           revenue_recognition: true
-          recognition_journal_id: "REC: journal.id"
+          recognition_journal_id: "REC: recognition_journal.id"
 
       - step: "Create term 1"
         action: "create"
@@ -3281,6 +3353,15 @@ scenarios:
         save_as: "journal"
         limit: 1
 
+      - step: "Setup - create recognition journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "recognition_journal"
+        values:
+          name: "Revenue Recognition Journal 08"
+          code: "RRJ08"
+          type: "general"
+
       - step: "Setup - get revenue account type"
         action: "ref"
         xml_id: "account.data_account_type_revenue"
@@ -3444,7 +3525,7 @@ scenarios:
           receivable_account_id: "REC: receivable_account.id"
           customer_invoice_type_id: "REC: ci_type.id"
           revenue_recognition: true
-          recognition_journal_id: "REC: journal.id"
+          recognition_journal_id: "REC: recognition_journal.id"
 
       - step: "Create term"
         action: "create"
@@ -3570,3 +3651,350 @@ scenarios:
           customer_invoice_id.state:
             type: "value"
             expected: "open"
+
+  - name: "Enrollment Rejects Invoice Journal As Recognition Journal"
+    steps:
+      - step: "Setup - create sale journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "journal"
+        values:
+          name: "Shared Journal RRN"
+          code: "RJN01"
+          type: "sale"
+
+      - step: "Setup - get revenue account type"
+        action: "ref"
+        xml_id: "account.data_account_type_revenue"
+        save_as: "revenue_type"
+
+      - step: "Setup - get receivable account type"
+        action: "ref"
+        xml_id: "account.data_account_type_receivable"
+        save_as: "receivable_type"
+
+      - step: "Setup - create deferred income account"
+        action: "create"
+        model: "account.account"
+        save_as: "deferred_account"
+        values:
+          name: "School Fee Deferred Income RRN"
+          code: "RRN4100"
+          user_type_id: "REC: revenue_type.id"
+
+      - step: "Setup - create final income account"
+        action: "create"
+        model: "account.account"
+        save_as: "final_account"
+        values:
+          name: "School Fee Final Income RRN"
+          code: "RRN4200"
+          user_type_id: "REC: revenue_type.id"
+
+      - step: "Setup - create receivable account"
+        action: "create"
+        model: "account.account"
+        save_as: "receivable_account"
+        values:
+          name: "School Receivable RRN"
+          code: "RRN1100"
+          user_type_id: "REC: receivable_type.id"
+          reconcile: true
+
+      - step: "Setup - create final usage type"
+        action: "create"
+        model: "product.usage_type"
+        save_as: "final_usage"
+        values:
+          name: "Final Revenue RRN"
+          code: "FINALRRN"
+          account_id: "REC: final_account.id"
+
+      - step: "Setup - create customer invoice type"
+        action: "create"
+        model: "customer_invoice_type"
+        save_as: "ci_type"
+        values:
+          name: "Customer Invoice Type RRN"
+          code: "CITRRN"
+          journal_id: "REC: journal.id"
+          receivable_account_id: "REC: receivable_account.id"
+
+      - step: "Setup - create product"
+        action: "create"
+        model: "product.product"
+        save_as: "product"
+        values:
+          name: "School Fee RRN"
+          type: "service"
+          list_price: 1000000.0
+
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "Grade Type RRN"
+          code: "GTRRN"
+          sequence: 10
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "2024/2025 RRN"
+          code: "AYRRN"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+
+      - step: "Setup - create academic term"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Semester RRN"
+          code: "SMRRN"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School RRN"
+          code: "SCHRRN"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade RRN"
+          code: "GRRN"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class"
+        values:
+          name: "Class RRN"
+          code: "CLRRN"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+
+      - step: "Setup - create student contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact"
+        values:
+          name: "Student Contact RRN"
+
+      - step: "Setup - create student"
+        action: "create"
+        model: "school_student"
+        save_as: "student"
+        values:
+          name: "Student RRN"
+          code: "STURRN"
+          contact_id: "REC: contact.id"
+          school_id: "REC: school.id"
+
+      - step: "Reject an enrollment whose recognition journal is the invoice one"
+        action: "create"
+        model: "school_enrollment"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Recognition Journal"
+        values:
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class.id"
+          student_id: "REC: student.id"
+          currency_id: "REC: company.currency_id.id"
+          receivable_journal_id: "REC: journal.id"
+          receivable_account_id: "REC: receivable_account.id"
+          customer_invoice_type_id: "REC: ci_type.id"
+          revenue_recognition: true
+          recognition_journal_id: "REC: journal.id"
+
+  - name: "Payment Template Rejects Invoice Journal As Recognition Journal"
+    steps:
+      - step: "Setup - create sale journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "journal"
+        values:
+          name: "Shared Journal RRT"
+          code: "RJT01"
+          type: "sale"
+
+      - step: "Setup - get revenue account type"
+        action: "ref"
+        xml_id: "account.data_account_type_revenue"
+        save_as: "revenue_type"
+
+      - step: "Setup - get receivable account type"
+        action: "ref"
+        xml_id: "account.data_account_type_receivable"
+        save_as: "receivable_type"
+
+      - step: "Setup - create deferred income account"
+        action: "create"
+        model: "account.account"
+        save_as: "deferred_account"
+        values:
+          name: "School Fee Deferred Income RRT"
+          code: "RRT4100"
+          user_type_id: "REC: revenue_type.id"
+
+      - step: "Setup - create final income account"
+        action: "create"
+        model: "account.account"
+        save_as: "final_account"
+        values:
+          name: "School Fee Final Income RRT"
+          code: "RRT4200"
+          user_type_id: "REC: revenue_type.id"
+
+      - step: "Setup - create receivable account"
+        action: "create"
+        model: "account.account"
+        save_as: "receivable_account"
+        values:
+          name: "School Receivable RRT"
+          code: "RRT1100"
+          user_type_id: "REC: receivable_type.id"
+          reconcile: true
+
+      - step: "Setup - create final usage type"
+        action: "create"
+        model: "product.usage_type"
+        save_as: "final_usage"
+        values:
+          name: "Final Revenue RRT"
+          code: "FINALRRT"
+          account_id: "REC: final_account.id"
+
+      - step: "Setup - create customer invoice type"
+        action: "create"
+        model: "customer_invoice_type"
+        save_as: "ci_type"
+        values:
+          name: "Customer Invoice Type RRT"
+          code: "CITRRT"
+          journal_id: "REC: journal.id"
+          receivable_account_id: "REC: receivable_account.id"
+
+      - step: "Setup - create product"
+        action: "create"
+        model: "product.product"
+        save_as: "product"
+        values:
+          name: "School Fee RRT"
+          type: "service"
+          list_price: 1000000.0
+
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "Grade Type RRT"
+          code: "GTRRT"
+          sequence: 10
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "2024/2025 RRT"
+          code: "AYRRT"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+
+      - step: "Setup - create academic term"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Semester RRT"
+          code: "SMRRT"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School RRT"
+          code: "SCHRRT"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade RRT"
+          code: "GRRT"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade class"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class"
+        values:
+          name: "Class RRT"
+          code: "CLRRT"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+
+      - step: "Setup - create student contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact"
+        values:
+          name: "Student Contact RRT"
+
+      - step: "Setup - create student"
+        action: "create"
+        model: "school_student"
+        save_as: "student"
+        values:
+          name: "Student RRT"
+          code: "STURRT"
+          contact_id: "REC: contact.id"
+          school_id: "REC: school.id"
+
+      - step: "Reject a template whose recognition journal is the invoice one"
+        action: "create"
+        model: "school_enrollment_payment_template"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Recognition Journal"
+        values:
+          name: "Payment Template RRT"
+          code: "PMTRRT"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          academic_term_id: "REC: academic_term.id"
+          journal_id: "REC: journal.id"
+          receivable_account_id: "REC: receivable_account.id"
+          customer_invoice_type_id: "REC: ci_type.id"
+          revenue_recognition: true
+          recognition_journal_id: "REC: journal.id"

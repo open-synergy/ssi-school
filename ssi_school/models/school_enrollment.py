@@ -969,6 +969,33 @@ class SchoolEnrollment(models.Model):
                 self.payment_template_id.recognition_journal_id
             )
 
+    @api.constrains("recognition_journal_id", "receivable_journal_id")
+    def _check_recognition_journal_differs(self):
+        """Keep the recognition journal apart from the invoice journal.
+
+        The recognition move is numbered by its journal sequence, which
+        collides with the numbers of the invoices posted in the same
+        journal.
+
+        :raises ValidationError: when both fields hold the same journal
+        :return: None
+        """
+        for record in self:
+            journal = record.recognition_journal_id
+            if journal and journal == record.receivable_journal_id:
+                error_message = (
+                    _(
+                        """
+Context: Set enrollment recognition journal
+Database ID: %s
+Problem: Recognition Journal '%s' is also the Receivable Journal
+Solution: Select a Recognition Journal other than the Receivable Journal
+"""
+                    )
+                    % (record.id, journal.name)
+                )
+                raise ValidationError(error_message)
+
     @api.constrains("academic_term_id", "academic_year_id")
     def _check_term_year_match(self):
         """Validate that the academic term belongs to the year.
