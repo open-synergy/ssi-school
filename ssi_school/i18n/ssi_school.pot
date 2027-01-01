@@ -603,7 +603,7 @@ msgstr ""
 
 #. module: ssi_school
 #: model:school_academic_year,name:ssi_school.school_academic_year1
-msgid "2026 (demo)"
+msgid "2027 (demo)"
 msgstr ""
 
 #. module: ssi_school
@@ -4728,12 +4728,12 @@ msgstr ""
 
 #. module: ssi_school
 #: model:school_academic_term,name:ssi_school.school_academic_term1
-msgid "Semester I 2026 (demo)"
+msgid "Semester I 2027 (demo)"
 msgstr ""
 
 #. module: ssi_school
 #: model:school_academic_term,name:ssi_school.school_academic_term2
-msgid "Semester II 2026 (demo)"
+msgid "Semester II 2027 (demo)"
 msgstr ""
 
 #. module: ssi_school
