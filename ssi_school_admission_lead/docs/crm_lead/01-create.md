@@ -1,8 +1,8 @@
 # Create CRM Lead
 
-> **Module:** ssi_school_admission_lead\
+> **Module:** `ssi_school_admission_lead`\
 > **Menu:** CRM > Leads\
-> **Extends:** crm.lead (Odoo core CRM) — no base Instruksi Kerja exists for this model
+> **Extends:** `ssi_lead` — model `crm.lead`, aksi `01-create`
 
 ## Additional Fields
 
