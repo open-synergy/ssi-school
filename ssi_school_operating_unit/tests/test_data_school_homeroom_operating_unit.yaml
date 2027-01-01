@@ -1,0 +1,551 @@
+options:
+  auto_refresh: true
+scenarios:
+  - name: "Homeroom OU Derive - create, write, onchange and explicit value"
+    steps:
+      - step: "Create partner for operating unit ou_x"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou_x_partner"
+        values:
+          name: "Homeroom OU HRDX1 Partner"
+
+      - step: "Create operating unit ou_x"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou_x"
+        values:
+          name: "Homeroom OU HRDX1"
+          code: "HRDX1"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou_x_partner.id"
+
+      - step: "Create partner for operating unit ou_y"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou_y_partner"
+        values:
+          name: "Homeroom OU HRDY1 Partner"
+
+      - step: "Create operating unit ou_y"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou_y"
+        values:
+          name: "Homeroom OU HRDY1"
+          code: "HRDY1"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou_y_partner.id"
+
+      - step: "Create partner for operating unit ou_z"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou_z_partner"
+        values:
+          name: "Homeroom OU HRDZ1 Partner"
+
+      - step: "Create operating unit ou_z"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou_z"
+        values:
+          name: "Homeroom OU HRDZ1"
+          code: "HRDZ1"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou_z_partner.id"
+
+      - step: "Create a user with default operating unit X"
+        action: "create"
+        model: "res.users"
+        save_as: "user_x"
+        values:
+          name: "homeroom_ou_derive_user"
+          login: "homeroom_ou_derive_user@example.com"
+          email: "homeroom_ou_derive_user@example.com"
+          default_operating_unit_id: "REC: ou_x.id"
+          assigned_operating_unit_ids:
+            [[6, 0, ["REC: ou_x.id", "REC: ou_y.id", "REC: ou_z.id"]]]
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school.school_homeroom_user_group"
+                - "REF: operating_unit.group_multi_operating_unit"
+
+      - step: "Create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "Grade Type HRD1"
+          code: "GTHRD1"
+          sequence: 10
+
+      - step: "Create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade HRD1"
+          code: "GHRD1"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "2025/2026 HRD1"
+          code: "AYHRD1"
+          date_start: "2025-07-01"
+          date_end: "2026-06-30"
+
+      - step: "Create academic term (first term, enrollment open)"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Semester HRD1"
+          code: "SMHRD1"
+          date_start: "2025-07-01"
+          date_end: "2025-12-31"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+
+      - step: "Create school_y"
+        action: "create"
+        model: "school"
+        save_as: "school_y"
+        values:
+          name: "School HRDSY1"
+          code: "HRDSY1"
+          grade_type_id: "REC: grade_type.id"
+          operating_unit_ids: [[6, 0, ["REC: ou_y.id"]]]
+
+      - step: "Create grade class of school_y"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "school_y_class"
+        values:
+          name: "Grade Class HRDSY1"
+          code: "GCHRDSY1"
+          school_id: "REC: school_y.id"
+          grade_id: "REC: grade.id"
+          capacity: 5
+
+      - step: "Create school_z"
+        action: "create"
+        model: "school"
+        save_as: "school_z"
+        values:
+          name: "School HRDSZ1"
+          code: "HRDSZ1"
+          grade_type_id: "REC: grade_type.id"
+          operating_unit_ids: [[6, 0, ["REC: ou_z.id"]]]
+
+      - step: "Create grade class of school_z"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "school_z_class"
+        values:
+          name: "Grade Class HRDSZ1"
+          code: "GCHRDSZ1"
+          school_id: "REC: school_z.id"
+          grade_id: "REC: grade.id"
+          capacity: 5
+
+      - step: "K1 - create a homeroom without an operating unit"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom"
+        as_user: "user_x"
+        values:
+          date: "2025-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school_y.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: school_y_class.id"
+          capacity: 5
+
+      - step: "K1 - the operating unit comes from the school"
+        action: "assert"
+        target: "homeroom"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_y"
+
+      - step: "K2 - change the school of the homeroom"
+        action: "write"
+        target: "homeroom"
+        as_user: "user_x"
+        values:
+          school_id: "REC: school_z.id"
+          grade_class_id: "REC: school_z_class.id"
+
+      - step: "K2 - the operating unit follows the new school"
+        action: "assert"
+        target: "homeroom"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_z"
+
+      - step: "K2 - the onchange fills the operating unit on a new form"
+        action: "form"
+        model: "school_homeroom"
+        as_user: "base.user_admin"
+        save: false
+        values:
+          school_id: "REC: school_y"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_y"
+
+      - step: "K3 - create a homeroom with an explicit operating unit"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_explicit"
+        as_user: "user_x"
+        values:
+          date: "2025-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school_y.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: school_y_class.id"
+          capacity: 5
+          operating_unit_id: "REC: ou_x.id"
+
+      - step: "K3 - the explicit operating unit wins"
+        action: "assert"
+        target: "homeroom_explicit"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_x"
+
+  - name: "Homeroom OU Derive - operating unit of generated enrollments"
+    steps:
+      - step: "Create partner for operating unit ou_x"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou_x_partner"
+        values:
+          name: "Homeroom OU HRGX2 Partner"
+
+      - step: "Create operating unit ou_x"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou_x"
+        values:
+          name: "Homeroom OU HRGX2"
+          code: "HRGX2"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou_x_partner.id"
+
+      - step: "Create partner for operating unit ou_y"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou_y_partner"
+        values:
+          name: "Homeroom OU HRGY2 Partner"
+
+      - step: "Create operating unit ou_y"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou_y"
+        values:
+          name: "Homeroom OU HRGY2"
+          code: "HRGY2"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou_y_partner.id"
+
+      - step: "Create partner for operating unit ou_z"
+        action: "create"
+        model: "res.partner"
+        save_as: "ou_z_partner"
+        values:
+          name: "Homeroom OU HRGZ2 Partner"
+
+      - step: "Create operating unit ou_z"
+        action: "create"
+        model: "operating.unit"
+        save_as: "ou_z"
+        values:
+          name: "Homeroom OU HRGZ2"
+          code: "HRGZ2"
+          company_id: "REF: base.main_company"
+          partner_id: "REC: ou_z_partner.id"
+
+      - step: "Create a user with default operating unit X"
+        action: "create"
+        model: "res.users"
+        save_as: "user_x"
+        values:
+          name: "homeroom_ou_generate_user"
+          login: "homeroom_ou_generate_user@example.com"
+          email: "homeroom_ou_generate_user@example.com"
+          default_operating_unit_id: "REC: ou_x.id"
+          assigned_operating_unit_ids:
+            [[6, 0, ["REC: ou_x.id", "REC: ou_y.id", "REC: ou_z.id"]]]
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school.school_homeroom_user_group"
+                - "REF: operating_unit.group_multi_operating_unit"
+
+      - step: "Create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "Grade Type HRG2"
+          code: "GTHRG2"
+          sequence: 10
+
+      - step: "Create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade HRG2"
+          code: "GHRG2"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "2025/2026 HRG2"
+          code: "AYHRG2"
+          date_start: "2025-07-01"
+          date_end: "2026-06-30"
+
+      - step: "Create academic term (first term, enrollment open)"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Semester HRG2"
+          code: "SMHRG2"
+          date_start: "2025-07-01"
+          date_end: "2025-12-31"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+
+      - step: "Create school_y"
+        action: "create"
+        model: "school"
+        save_as: "school_y"
+        values:
+          name: "School HRGSY2"
+          code: "HRGSY2"
+          grade_type_id: "REC: grade_type.id"
+          operating_unit_ids: [[6, 0, ["REC: ou_y.id"]]]
+
+      - step: "Create grade class of school_y"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "school_y_class"
+        values:
+          name: "Grade Class HRGSY2"
+          code: "GCHRGSY2"
+          school_id: "REC: school_y.id"
+          grade_id: "REC: grade.id"
+          capacity: 5
+
+      - step: "Create school_two"
+        action: "create"
+        model: "school"
+        save_as: "school_two"
+        values:
+          name: "School HRGST2"
+          code: "HRGST2"
+          grade_type_id: "REC: grade_type.id"
+          operating_unit_ids: [[6, 0, ["REC: ou_x.id", "REC: ou_y.id"]]]
+
+      - step: "Create grade class of school_two"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "school_two_class"
+        values:
+          name: "Grade Class HRGST2"
+          code: "GCHRGST2"
+          school_id: "REC: school_two.id"
+          grade_id: "REC: grade.id"
+          capacity: 5
+
+      - step: "K4 - create a homeroom whose operating unit differs from the school"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_one"
+        values:
+          date: "2025-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school_y.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: school_y_class.id"
+          capacity: 5
+          operating_unit_id: "REC: ou_x.id"
+
+      - step: "Create student contact of homeroom_one"
+        action: "create"
+        model: "res.partner"
+        save_as: "homeroom_one_contact"
+        values:
+          name: "Student Contact HRG4"
+
+      - step: "Create student of homeroom_one"
+        action: "create"
+        model: "school_student"
+        save_as: "homeroom_one_student"
+        values:
+          name: "Student HRG4"
+          code: "STHRG4"
+          contact_id: "REC: homeroom_one_contact.id"
+          school_id: "REC: school_y.id"
+
+      - step: "Confirm homeroom_one"
+        action: "call"
+        target: "homeroom_one"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve homeroom_one"
+        action: "call"
+        target: "homeroom_one"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Select the candidate of homeroom_one"
+        action: "write"
+        target: "homeroom_one"
+        values:
+          candidate_student_ids: [[6, 0, ["REC: homeroom_one_student.id"]]]
+
+      - step: "Generate enrollments of homeroom_one"
+        action: "call"
+        target: "homeroom_one"
+        method: "action_generate_enrollments"
+        context:
+          queue_job__no_delay: true
+
+      - step: "Search the enrollment generated from homeroom_one"
+        action: "search"
+        model: "school_enrollment"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom_one.id"]
+        save_as: "homeroom_one_enrollment"
+        expect_count: 1
+
+      - step: "Assert the operating unit of the homeroom_one enrollment"
+        action: "assert"
+        target: "homeroom_one_enrollment"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_y"
+
+      - step: "K5 - create a homeroom for a school with two operating units"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_two"
+        as_user: "user_x"
+        values:
+          date: "2025-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school_two.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: school_two_class.id"
+          capacity: 5
+
+      - step: "K5 - the homeroom keeps the user default operating unit"
+        action: "assert"
+        target: "homeroom_two"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_x"
+
+      - step: "Create student contact of homeroom_two"
+        action: "create"
+        model: "res.partner"
+        save_as: "homeroom_two_contact"
+        values:
+          name: "Student Contact HRG5"
+
+      - step: "Create student of homeroom_two"
+        action: "create"
+        model: "school_student"
+        save_as: "homeroom_two_student"
+        values:
+          name: "Student HRG5"
+          code: "STHRG5"
+          contact_id: "REC: homeroom_two_contact.id"
+          school_id: "REC: school_two.id"
+
+      - step: "Confirm homeroom_two"
+        action: "call"
+        target: "homeroom_two"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve homeroom_two"
+        action: "call"
+        target: "homeroom_two"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Select the candidate of homeroom_two"
+        action: "write"
+        target: "homeroom_two"
+        values:
+          candidate_student_ids: [[6, 0, ["REC: homeroom_two_student.id"]]]
+
+      - step: "Generate enrollments of homeroom_two"
+        action: "call"
+        target: "homeroom_two"
+        method: "action_generate_enrollments"
+        context:
+          queue_job__no_delay: true
+
+      - step: "Search the enrollment generated from homeroom_two"
+        action: "search"
+        model: "school_enrollment"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom_two.id"]
+        save_as: "homeroom_two_enrollment"
+        expect_count: 1
+
+      - step: "Assert the operating unit of the homeroom_two enrollment"
+        action: "assert"
+        target: "homeroom_two_enrollment"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_x"

@@ -11,5 +11,8 @@ from odoo.tests import tagged
 class TestSchoolOperatingUnit(
     YamlTransactionCase
 ):  # pylint: disable=too-few-public-methods
+    """Cover operating unit support on the school models."""
+
     def test_school_operating_unit(self):
+        """Run every school operating unit scenario."""
         self.run_yaml_scenario("test_data_school_operating_unit.yaml")

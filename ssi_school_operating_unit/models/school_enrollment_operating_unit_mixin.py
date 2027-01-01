@@ -5,8 +5,9 @@
 
 Plain functions (not an Odoo model), mirroring
 ``school_admission_operating_unit_mixin`` in
-``ssi_school_admission_operating_unit``, so the ``school_enrollment``
-``create``/``write`` overrides do not duplicate the derivation logic.
+``ssi_school_admission_operating_unit``, so the ``create``/``write``
+overrides of ``school_enrollment`` and ``school_homeroom`` do not
+duplicate the derivation logic.
 """
 
 
