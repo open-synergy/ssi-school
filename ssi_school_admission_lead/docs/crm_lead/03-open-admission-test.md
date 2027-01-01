@@ -1,10 +1,10 @@
 # Open Admission Test from CRM Lead
 
-> **Module:** ssi_school_admission_lead\
+> **Module:** `ssi_school_admission_lead`\
 > **Model:** `crm.lead`\
 > **Menu:** CRM > Leads\
 > **Actor:** user with CRM Lead access and read access to `school_admission_test`\
-> **Extends:** crm.lead (Odoo core CRM) — no base Instruksi Kerja exists for this model
+> **Extends:** `ssi_lead` — model `crm.lead`
 
 ## Pre-Condition
 
