@@ -1,9 +1,9 @@
 # Edit Admission
 
-> **Module:** ssi*school_admission\
+> **Module:** `ssi_school_admission`\
 > **Model:** `school_admission`\
 > **Menu:** School > Admission > Admissions\
-> **Actor:** user in group \_Admission — User*\
+> **Actor:** user in group `Admission — User`\
 > **Requires:** `01-create`\
 > **Inline Actions:** `action_compute_payment` (Compute Payment), `action_create_invoice`\
 > (Create Invoice), `action_delete_invoice` (Delete Invoice),

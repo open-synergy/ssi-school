@@ -140,8 +140,8 @@
                                 name="date_due"
                                 attrs="{'readonly': [('locked','=',True)]}"
                             />
-                        <field name="state" />
                         <field name="customer_invoice_id" />
+                        <field name="state" />
                         <field name="currency_id" invisible="1" />
                         <field name="locked" invisible="1" />
                         <field name="admission_state" invisible="1" />

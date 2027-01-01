@@ -360,7 +360,8 @@ class SchoolAdmission(models.Model):
         currency_field="currency_id",
         help=(
             "Total billing amount of the payment terms that are "
-            "neither cancelled nor voided."
+            "neither cancelled nor voided. Extracurricular fees "
+            "billed on their own documents are not included."
         ),
     )
     amount_paid = fields.Monetary(
@@ -397,9 +398,8 @@ class SchoolAdmission(models.Model):
         currency_field="currency_id",
         help=(
             "Total effective deduction of this admission, "
-            "both already and not yet deducted from the invoices. "
-            "Filled by the extension modules through the "
-            "``_get_amount_deduction`` hook."
+            "both already and not yet deducted from the invoices: "
+            "the sum of Total Deduction of the counted payment terms."
         ),
     )
     amount_net = fields.Monetary(
@@ -421,9 +421,8 @@ class SchoolAdmission(models.Model):
         currency_field="currency_id",
         help=(
             "Part of the deduction that is already reconciled "
-            "to the invoices of this admission. Filled by the "
-            "extension modules through the "
-            "``_get_amount_deducted`` hook."
+            "to the invoices of this admission: the sum of Deducted "
+            "of the counted payment terms."
         ),
     )
     amount_deduction_pending = fields.Monetary(
@@ -469,7 +468,9 @@ class SchoolAdmission(models.Model):
         compute_sudo=True,
         currency_field="currency_id",
         help=(
-            "Amount the student still has to pay: Residual " "minus Deduction Pending."
+            "Amount the student still has to pay: Residual "
+            "minus Deduction Pending. A negative value means the "
+            "admission is overpaid."
         ),
     )
     payment_status = fields.Selection(
@@ -505,63 +506,26 @@ class SchoolAdmission(models.Model):
         "payment_term_ids",
         "payment_term_ids.state",
         "payment_term_ids.amount_total",
-        "payment_term_ids.amount_unrealized",
-        "payment_term_ids.customer_invoice_id",
+        "payment_term_ids.amount_paid",
+        "payment_term_ids.amount_residual",
     )
     def _compute_amount(self):
         """Aggregate billing totals from the counted payment terms.
 
         A term counts toward the totals when its ``state`` is
-        neither ``cancelled`` nor ``voided``. ``amount_total`` sums
-        the ``amount_total`` of the counted terms; ``amount_paid``
-        sums, for the counted terms that carry a
-        ``customer_invoice_id``, ``amount_total`` minus
-        ``amount_unrealized`` -- terms without an invoice contribute
-        nothing; ``amount_residual`` is the difference between the
-        two.
+        neither ``cancelled`` nor ``voided``. ``amount_total``,
+        ``amount_paid`` and ``amount_residual`` are the sums of the
+        same fields of the counted terms.
 
         :return: None
         """
         for record in self:
-            amount_total = amount_paid = 0.0
             counted_terms = record.payment_term_ids.filtered(
                 lambda term: term.state not in ("cancelled", "voided")
             )
-            for term in counted_terms:
-                amount_total += term.amount_total
-                if term.customer_invoice_id:
-                    amount_paid += term.amount_total - term.amount_unrealized
-            record.amount_total = amount_total
-            record.amount_paid = amount_paid
-            record.amount_residual = amount_total - amount_paid
-
-    def _get_amount_deduction(self):
-        """Return the total effective deduction of the admission.
-
-        Extension hook. The base implementation returns ``0.0``;
-        extension modules call ``super()`` and add their own
-        deduction, both the part already deducted from the invoices
-        and the part not yet deducted.
-
-        :return: Total effective deduction.
-        :rtype: float
-        """
-        self.ensure_one()
-        return 0.0
-
-    def _get_amount_deducted(self):
-        """Return the deduction already reconciled to the invoices.
-
-        Extension hook. The base implementation returns ``0.0``;
-        extension modules call ``super()`` and add the deduction
-        that is already reconciled to the invoices of this
-        admission.
-
-        :return: Deduction already deducted from the invoices.
-        :rtype: float
-        """
-        self.ensure_one()
-        return 0.0
+            record.amount_total = sum(counted_terms.mapped("amount_total"))
+            record.amount_paid = sum(counted_terms.mapped("amount_paid"))
+            record.amount_residual = sum(counted_terms.mapped("amount_residual"))
 
     def _get_payment_journal_types(self):
         """Return the journal types that count as real payments.
@@ -575,66 +539,43 @@ class SchoolAdmission(models.Model):
     @api.depends(
         "currency_id",
         "amount_total",
-        "amount_paid",
         "amount_residual",
         "payment_term_ids.state",
-        "payment_term_ids.customer_invoice_id",
-        (
-            "payment_term_ids.customer_invoice_id."
-            "receivable_move_line_id.matched_credit_ids.amount"
-        ),
-        (
-            "payment_term_ids.customer_invoice_id."
-            "receivable_move_line_id.matched_credit_ids."
-            "credit_move_id.journal_id.type"
-        ),
+        "payment_term_ids.amount_deduction",
+        "payment_term_ids.amount_deducted",
+        "payment_term_ids.amount_payment",
+        "payment_term_ids.amount_other_credit",
     )
     def _compute_amount_deduction(self):
         """Compute the net billing breakdown of the admission.
 
-        ``amount_deduction`` and ``amount_deducted`` come from the
-        ``_get_amount_deduction`` and ``_get_amount_deducted`` hooks.
-        ``amount_payment`` sums the partial reconciliations of the
-        receivable journal item of every counted payment term
-        invoice whose paying journal type is one of
-        ``_get_payment_journal_types``. The remaining fields are
-        derived so that ``amount_paid`` always equals
-        ``amount_deducted + amount_payment + amount_other_credit``
-        and ``amount_outstanding`` equals
-        ``amount_net - amount_payment - amount_other_credit``.
-        Extension modules add dependencies by overriding this method
-        with their own ``@api.depends`` and calling ``super()``.
+        ``amount_deduction``, ``amount_deducted``, ``amount_payment``
+        and ``amount_other_credit`` are the sums of the same fields of
+        the payment terms that are neither cancelled nor voided; see
+        ``school_admission_payment_term._compute_amount_deduction``.
+        The remaining fields are derived from those sums. Extension
+        modules add dependencies by overriding this method with their
+        own ``@api.depends`` and calling ``super()``.
 
         :return: None
         """
         for record in self:
             round_ = record.currency_id.round
-            journal_types = record._get_payment_journal_types()
-            amount_deduction = round_(record._get_amount_deduction())
-            amount_deducted = round_(record._get_amount_deducted())
-            amount_payment = 0.0
             counted_terms = record.payment_term_ids.filtered(
                 lambda term: term.state not in ("cancelled", "voided")
             )
-            for term in counted_terms:
-                invoice = term.customer_invoice_id
-                partials = invoice.receivable_move_line_id.matched_credit_ids
-                for partial in partials:
-                    if partial.credit_move_id.journal_id.type in (journal_types):
-                        amount_payment += partial.amount
-            amount_payment = round_(amount_payment)
-            record.amount_deduction = amount_deduction
-            record.amount_net = round_(record.amount_total - amount_deduction)
-            record.amount_deducted = amount_deducted
-            record.amount_deduction_pending = round_(amount_deduction - amount_deducted)
-            record.amount_payment = amount_payment
-            amount_other_credit = round_(
-                record.amount_paid - amount_deducted - amount_payment
+            deduction = round_(sum(counted_terms.mapped("amount_deduction")))
+            deducted = round_(sum(counted_terms.mapped("amount_deducted")))
+            pending = round_(deduction - deducted)
+            record.amount_deduction = deduction
+            record.amount_net = round_(record.amount_total - deduction)
+            record.amount_deducted = deducted
+            record.amount_deduction_pending = pending
+            record.amount_payment = round_(sum(counted_terms.mapped("amount_payment")))
+            record.amount_other_credit = round_(
+                sum(counted_terms.mapped("amount_other_credit"))
             )
-            record.amount_other_credit = amount_other_credit
-            record.amount_outstanding = round_(
-                record.amount_residual - record.amount_deduction_pending
-            )
+            record.amount_outstanding = round_(record.amount_residual - pending)
 
     @api.depends(
         "currency_id",
@@ -1172,6 +1113,7 @@ Solution: Open the student profile from the Result tab instead of creating a new
         policy_field = [
             "confirm_ok",
             "approve_ok",
+            "open_ok",
             "done_ok",
             "cancel_ok",
             "reject_ok",

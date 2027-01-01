@@ -1,6 +1,6 @@
 # Delete Admission Fee Template
 
-> **Module:** ssi_school_admission\
+> **Module:** `ssi_school_admission`\
 > **Model:** `school_admission_fee_template`\
 > **Menu:** School > Configuration > Admission > Fee Templates\
 > **Actor:** user in group `Admission Fee Template`\

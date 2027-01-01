@@ -1,0 +1,824 @@
+options:
+  auto_refresh: true
+
+scenarios:
+  - name: "Billing breakdown per payment term"
+    steps:
+      - step: "Setup - get sale journal"
+        action: "search"
+        model: "account.journal"
+        domain: [["type", "=", "sale"]]
+        save_as: "ci_journal"
+        limit: 1
+
+      - step: "Setup - get receivable account type"
+        action: "ref"
+        xml_id: "account.data_account_type_receivable"
+        save_as: "rec_type"
+
+      - step: "Setup - get revenue account type"
+        action: "ref"
+        xml_id: "account.data_account_type_revenue"
+        save_as: "rev_type"
+
+      - step: "Setup - get liquidity account type"
+        action: "ref"
+        xml_id: "account.data_account_type_liquidity"
+        save_as: "liq_type"
+
+      - step: "Setup - create receivable account"
+        action: "create"
+        model: "account.account"
+        save_as: "ci_account"
+        values:
+          name: "ADTB1 Receivable"
+          code: "ADTB1R"
+          user_type_id: "REC: rec_type.id"
+          reconcile: true
+
+      - step: "Setup - create income account"
+        action: "create"
+        model: "account.account"
+        save_as: "account"
+        values:
+          name: "ADTB1 Income"
+          code: "ADTB1I"
+          user_type_id: "REC: rev_type.id"
+
+      - step: "Setup - create liquidity account"
+        action: "create"
+        model: "account.account"
+        save_as: "liq_account"
+        values:
+          name: "ADTB1 Liquidity"
+          code: "ADTB1L"
+          user_type_id: "REC: liq_type.id"
+
+      - step: "Setup - create bank journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "bank_journal"
+        values:
+          name: "ADTB1 Bank"
+          code: "ADTB1B"
+          type: "bank"
+          default_account_id: "REC: liq_account.id"
+
+      - step: "Setup - create general journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "general_journal"
+        values:
+          name: "ADTB1 General"
+          code: "ADTB1G"
+          type: "general"
+
+      - step: "Setup - create customer invoice type"
+        action: "create"
+        model: "customer_invoice_type"
+        save_as: "ci_type"
+        values:
+          name: "ADTB1 Invoice Type"
+          code: "ADTB1"
+          journal_id: "REC: ci_journal.id"
+          receivable_account_id: "REC: ci_account.id"
+
+      - step: "Setup - create product"
+        action: "create"
+        model: "product.product"
+        save_as: "product"
+        values:
+          name: "ADTB1 Admission Fee"
+          type: "service"
+          list_price: 1000000.0
+
+      - step: "Setup - create pricelist"
+        action: "create"
+        model: "product.pricelist"
+        save_as: "pricelist"
+        values:
+          name: "ADTB1 Pricelist"
+          currency_id: "REC: company.currency_id.id"
+
+      - step: "Setup - create grade type"
+        action: "create"
+        model: "school_grade_type"
+        save_as: "grade_type"
+        values:
+          name: "Grade Type ADTB1"
+          code: "GTADTB1"
+          sequence: 10
+
+      - step: "Setup - create academic year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "academic_year"
+        values:
+          name: "2024/2025 ADTB1"
+          code: "AYADTB1"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+
+      - step: "Setup - create academic term"
+        action: "create"
+        model: "school_academic_term"
+        save_as: "academic_term"
+        values:
+          name: "Semester ADTB1"
+          code: "SMADTB1"
+          date_start: "2024-07-01"
+          date_end: "2025-06-30"
+          year_id: "REC: academic_year.id"
+          enrollment_state: "open"
+
+      - step: "Setup - create school"
+        action: "create"
+        model: "school"
+        save_as: "school"
+        values:
+          name: "School ADTB1"
+          code: "SCHADTB1"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Setup - create grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade"
+        values:
+          name: "Grade ADTB1"
+          code: "GADTB1"
+          sequence: 10
+          type_id: "REC: grade_type.id"
+
+      - step: "Setup - create student contact"
+        action: "create"
+        model: "res.partner"
+        save_as: "student_contact"
+        values:
+          name: "Student Contact ADTB1"
+
+      - step: "Setup - create payment template"
+        action: "create"
+        model: "school_admission_payment_template"
+        save_as: "payment_template"
+        values:
+          customer_invoice_type_id: "REC: ci_type.id"
+          name: "Payment Template ADTB1"
+          code: "ADTB1001"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          academic_term_id: "REC: academic_term.id"
+          term_ids:
+            - - 0
+              - 0
+              - name: "Admission Term A ADTB1"
+                sequence: 10
+                detail_ids:
+                  - - 0
+                    - 0
+                    - product_id: "REC: product.id"
+                      name: "Admission Fee A ADTB1"
+                      account_id: "REC: account.id"
+                      uom_quantity: 1.0
+                      uom_id: "REF: uom.product_uom_unit"
+                      price_unit: 1000000.0
+            - - 0
+              - 0
+              - name: "Admission Term B ADTB1"
+                sequence: 20
+                detail_ids:
+                  - - 0
+                    - 0
+                    - product_id: "REC: product.id"
+                      name: "Admission Fee B ADTB1"
+                      account_id: "REC: account.id"
+                      uom_quantity: 1.0
+                      uom_id: "REF: uom.product_uom_unit"
+                      price_unit: 1000000.0
+            - - 0
+              - 0
+              - name: "Admission Term C ADTB1"
+                sequence: 30
+                detail_ids:
+                  - - 0
+                    - 0
+                    - product_id: "REC: product.id"
+                      name: "Admission Fee C ADTB1"
+                      account_id: "REC: account.id"
+                      uom_quantity: 1.0
+                      uom_id: "REF: uom.product_uom_unit"
+                      price_unit: 1000000.0
+
+      - step: "Create admission"
+        action: "create"
+        model: "school_admission"
+        save_as: "admission"
+        values:
+          user_id: "REF: base.user_admin"
+          customer_invoice_type_id: "REC: ci_type.id"
+          receivable_account_id: "REC: ci_account.id"
+          date: "2024-07-01"
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          student_id: "REC: student_contact.id"
+          payment_template_id: "REC: payment_template.id"
+          pricelist_id: "REC: pricelist.id"
+          currency_id: "REC: company.currency_id.id"
+          receivable_journal_id: "REC: ci_journal.id"
+
+      - step: "Confirm admission"
+        action: "call"
+        target: "admission"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+
+      - step: "Compute payment"
+        action: "call"
+        target: "admission"
+        method: "action_compute_payment"
+        as_user: "base.user_admin"
+
+      - step: "Assert admission is confirm before approve (forces refresh, T-04)"
+        action: "assert"
+        target: "admission"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve admission"
+        action: "call"
+        target: "admission"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Get term A"
+        action: "search"
+        model: "school_admission_payment_term"
+        domain:
+          [
+            ["admission_id", "=", "REC: admission.id"],
+            ["name", "=", "Admission Term A ADTB1"],
+          ]
+        save_as: "term_a"
+        expect_count: 1
+
+      - step: "Get term B"
+        action: "search"
+        model: "school_admission_payment_term"
+        domain:
+          [
+            ["admission_id", "=", "REC: admission.id"],
+            ["name", "=", "Admission Term B ADTB1"],
+          ]
+        save_as: "term_b"
+        expect_count: 1
+
+      - step: "Get term C"
+        action: "search"
+        model: "school_admission_payment_term"
+        domain:
+          [
+            ["admission_id", "=", "REC: admission.id"],
+            ["name", "=", "Admission Term C ADTB1"],
+          ]
+        save_as: "term_c"
+        expect_count: 1
+
+      - step: "Create the invoice of term A"
+        action: "call"
+        target: "term_a"
+        method: "action_create_invoice"
+        as_user: "base.user_admin"
+
+      - step: "Create the invoice of term B"
+        action: "call"
+        target: "term_b"
+        method: "action_create_invoice"
+        as_user: "base.user_admin"
+
+      - step: "Get the invoice of term A"
+        action: "search"
+        model: "customer_invoice"
+        domain: [["id", "=", "EVAL: registry['term_a'].customer_invoice_id.id"]]
+        save_as: "invoice_a"
+        expect_count: 1
+
+      - step: "Get the invoice of term B"
+        action: "search"
+        model: "customer_invoice"
+        domain: [["id", "=", "EVAL: registry['term_b'].customer_invoice_id.id"]]
+        save_as: "invoice_b"
+        expect_count: 1
+
+      - step: "Draft invoice settles nothing on term A"
+        action: "assert"
+        target: "term_a"
+        asserts:
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 1000000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_paid:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 0.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_residual:
+            type: "value"
+            expected: 1000000.0
+          amount_outstanding:
+            type: "value"
+            expected: 1000000.0
+
+      - step: "Draft invoices leave the admission unpaid"
+        action: "assert"
+        target: "admission"
+        asserts:
+          amount_paid:
+            type: "value"
+            expected: 0.0
+          amount_residual:
+            type: "value"
+            expected: 3000000.0
+          payment_status:
+            type: "value"
+            expected: "unpaid"
+
+      - step: "Confirm invoice A"
+        action: "call"
+        target: "invoice_a"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve invoice A"
+        action: "call"
+        target: "invoice_a"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "S1: create the credit as a plain journal entry"
+        action: "create"
+        model: "account.move"
+        save_as: "credit_move"
+        values:
+          journal_id: "REC: bank_journal.id"
+          date: 2026-08-28
+          ref: "ADTB1 credit"
+          line_ids:
+            - - 0
+              - 0
+              - name: "ADTB1 credit - Liquidity"
+                account_id: "REC: liq_account.id"
+                partner_id: "EVAL: registry['invoice_a'].partner_id.id"
+                debit: 400000.0
+                credit: 0.0
+            - - 0
+              - 0
+              - name: "ADTB1 credit - Receivable"
+                account_id: "REC: ci_account.id"
+                partner_id: "EVAL: registry['invoice_a'].partner_id.id"
+                debit: 0.0
+                credit: 400000.0
+
+      - step: "S1: post the credit"
+        action: "call"
+        target: "credit_move"
+        method: "action_post"
+        asserts:
+          state:
+            type: "value"
+            expected: "posted"
+
+      - step: "S1: find the credit's receivable journal item"
+        action: "search"
+        model: "account.move.line"
+        domain:
+          [
+            ["move_id", "=", "REC: credit_move.id"],
+            ["account_id", "=", "REC: ci_account.id"],
+          ]
+        save_as: "credit_line"
+        expect_count: 1
+
+      - step: "S1: find both receivable journal items"
+        action: "search"
+        model: "account.move.line"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              ["REC: credit_line.id", "REC: invoice_a.receivable_move_line_id.id"],
+            ],
+          ]
+        save_as: "reconcile_lines"
+        expect_count: 2
+
+      - step: "S1: reconcile the credit against the invoice"
+        action: "call"
+        target: "reconcile_lines"
+        method: "reconcile"
+
+      - step: "Term A is partially paid by bank"
+        action: "assert"
+        target: "term_a"
+        asserts:
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 1000000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_paid:
+            type: "value"
+            expected: 400000.0
+          amount_payment:
+            type: "value"
+            expected: 400000.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_residual:
+            type: "value"
+            expected: 600000.0
+          amount_outstanding:
+            type: "value"
+            expected: 600000.0
+
+      - step: "Term B draft invoice is unpaid"
+        action: "assert"
+        target: "term_b"
+        asserts:
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 1000000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_paid:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 0.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_residual:
+            type: "value"
+            expected: 1000000.0
+          amount_outstanding:
+            type: "value"
+            expected: 1000000.0
+
+      - step: "Term C has no invoice"
+        action: "assert"
+        target: "term_c"
+        asserts:
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 1000000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_paid:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 0.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_residual:
+            type: "value"
+            expected: 1000000.0
+          amount_outstanding:
+            type: "value"
+            expected: 1000000.0
+
+      - step: "Header is the sum of the terms"
+        action: "assert"
+        target: "admission"
+        asserts:
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 3000000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_paid:
+            type: "value"
+            expected: 400000.0
+          amount_payment:
+            type: "value"
+            expected: 400000.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_residual:
+            type: "value"
+            expected: 2600000.0
+          amount_outstanding:
+            type: "value"
+            expected: 2600000.0
+          amount_total:
+            type: "value"
+            expected: 3000000.0
+          payment_status:
+            type: "value"
+            expected: "partial"
+
+      - step: "Force invoice B into cancel (compute-only isolation)"
+        action: "write"
+        target: "invoice_b"
+        values:
+          state: "cancel"
+
+      - step: "Cancelled invoice settles nothing on term B"
+        action: "assert"
+        target: "term_b"
+        asserts:
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 1000000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_paid:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 0.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_residual:
+            type: "value"
+            expected: 1000000.0
+          amount_outstanding:
+            type: "value"
+            expected: 1000000.0
+
+      - step: "Mark term C as manual"
+        action: "call"
+        target: "term_c"
+        method: "action_mark_as_manual"
+
+      - step: "Manual term is settled outside the system"
+        action: "assert"
+        target: "term_c"
+        asserts:
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 1000000.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_paid:
+            type: "value"
+            expected: 1000000.0
+          amount_payment:
+            type: "value"
+            expected: 0.0
+          amount_other_credit:
+            type: "value"
+            expected: 1000000.0
+          amount_residual:
+            type: "value"
+            expected: 0.0
+          amount_outstanding:
+            type: "value"
+            expected: 0.0
+          state:
+            type: "value"
+            expected: "manual"
+
+      - step: "Header counts the manual term as settled"
+        action: "assert"
+        target: "admission"
+        asserts:
+          amount_paid:
+            type: "value"
+            expected: 1400000.0
+          amount_payment:
+            type: "value"
+            expected: 400000.0
+          amount_other_credit:
+            type: "value"
+            expected: 1000000.0
+          amount_residual:
+            type: "value"
+            expected: 1600000.0
+          amount_outstanding:
+            type: "value"
+            expected: 1600000.0
+          payment_status:
+            type: "value"
+            expected: "partial"
+
+      - step: >-
+          Force the admission into cancel (action_cancel refuses while a term is
+          invoiced; this direct write isolates the compute)
+        action: "write"
+        target: "admission"
+        values:
+          state: "cancel"
+
+      - step: "Cancelled term A carries nothing"
+        action: "assert"
+        target: "term_a"
+        asserts:
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 0.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_paid:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 0.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_residual:
+            type: "value"
+            expected: 0.0
+          amount_outstanding:
+            type: "value"
+            expected: 0.0
+
+      - step: "Cancelled term B carries nothing"
+        action: "assert"
+        target: "term_b"
+        asserts:
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 0.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_paid:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 0.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_residual:
+            type: "value"
+            expected: 0.0
+          amount_outstanding:
+            type: "value"
+            expected: 0.0
+
+      - step: "Cancelled term C carries nothing"
+        action: "assert"
+        target: "term_c"
+        asserts:
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 0.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_paid:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 0.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_residual:
+            type: "value"
+            expected: 0.0
+          amount_outstanding:
+            type: "value"
+            expected: 0.0
+
+      - step: "Cancelled admission bills nothing"
+        action: "assert"
+        target: "admission"
+        asserts:
+          amount_deduction:
+            type: "value"
+            expected: 0.0
+          amount_net:
+            type: "value"
+            expected: 0.0
+          amount_deducted:
+            type: "value"
+            expected: 0.0
+          amount_deduction_pending:
+            type: "value"
+            expected: 0.0
+          amount_paid:
+            type: "value"
+            expected: 0.0
+          amount_payment:
+            type: "value"
+            expected: 0.0
+          amount_other_credit:
+            type: "value"
+            expected: 0.0
+          amount_residual:
+            type: "value"
+            expected: 0.0
+          amount_outstanding:
+            type: "value"
+            expected: 0.0
+          amount_total:
+            type: "value"
+            expected: 0.0
+          payment_status:
+            type: "value"
+            expected: "no_payment"

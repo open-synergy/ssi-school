@@ -351,6 +351,9 @@ scenarios:
           state:
             type: "value"
             expected: "draft"
+          open_ok:
+            type: "value"
+            operator: "is_falsy"
 
       - step: "Confirm admission"
         action: "call"

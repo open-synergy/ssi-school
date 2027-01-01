@@ -1,6 +1,6 @@
 # Reject Admission Form
 
-> **Module:** ssi_school_admission\
+> **Module:** `ssi_school_admission`\
 > **Model:** `school_admission_form`\
 > **Menu:** School > Admission > Forms\
 > **Actor:** approver on the pending approval level\

@@ -1,9 +1,9 @@
 # Reload Template Policy — Admission Test
 
-> **Module:** ssi*school_admission\
+> **Module:** `ssi_school_admission`\
 > **Model:** `school_admission_test`\
 > **Menu:** School > Admission > Tests\
-> **Actor:** administrator in group \_Settings / Technical Settings*\
+> **Actor:** administrator in group `Settings / Technical Settings`\
 > **Requires:** `01-create`
 
 ## Pre-Condition

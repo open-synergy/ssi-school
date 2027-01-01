@@ -1,6 +1,6 @@
 # Approve Admission
 
-> **Module:** ssi_school_admission\
+> **Module:** `ssi_school_admission`\
 > **Model:** `school_admission`\
 > **Menu:** School > Admission > Admissions\
 > **Actor:** approver on the pending approval level\

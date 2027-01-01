@@ -1,9 +1,9 @@
 # Print Admission
 
-> **Module:** ssi*school_admission\
+> **Module:** `ssi_school_admission`\
 > **Model:** `school_admission`\
 > **Menu:** School > Admission > Admissions\
-> **Actor:** user in group \_Admission — Viewer*\
+> **Actor:** user in group `Admission — Viewer`\
 > **Requires:** `01-create`
 
 ## Pre-Condition

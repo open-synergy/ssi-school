@@ -180,6 +180,10 @@ scenarios:
         target: "admission"
         method: "action_confirm"
         as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
 
       - step: "Compute payment"
         action: "call"

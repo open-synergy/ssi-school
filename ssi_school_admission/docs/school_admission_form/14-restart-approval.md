@@ -1,9 +1,9 @@
 # Restart Approval Process — Admission Form
 
-> **Module:** ssi*school_admission\
+> **Module:** `ssi_school_admission`\
 > **Model:** `school_admission_form`\
 > **Menu:** School > Admission > Forms\
-> **Actor:** user in group \_Admission Form — User*\
+> **Actor:** user in group `Admission Form — User`\
 > **Requires:** `04-confirm`
 
 ## Pre-Condition

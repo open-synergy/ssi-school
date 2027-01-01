@@ -126,6 +126,121 @@ class SchoolAdmissionPaymentTerm(models.Model):
         self.ensure_one()
         return self.detail_ids.filtered(lambda detail: not detail.voided)
 
+    def _get_amount_deduction(self):
+        """Return the total effective deduction of this term.
+
+        Extension hook. The base implementation returns ``0.0``;
+        extension modules call ``super()`` and add their own
+        deduction, both the part already deducted from the invoice
+        and the part not yet deducted.
+
+        :return: total effective deduction
+        :rtype: float
+        """
+        self.ensure_one()
+        return 0.0
+
+    def _get_amount_deducted(self):
+        """Return the deduction already reconciled to the invoice.
+
+        Extension hook. The base implementation returns ``0.0``;
+        extension modules call ``super()`` and add the deduction
+        that is already reconciled to the invoice of this term.
+
+        :return: deduction already deducted from the invoice
+        :rtype: float
+        """
+        self.ensure_one()
+        return 0.0
+
+    def _get_payment_journal_types(self):
+        """Return the journal types that count as real payments.
+
+        Delegates to the owning admission.
+
+        :return: journal types whose reconciled credits are payments
+        :rtype: list
+        """
+        self.ensure_one()
+        return self.admission_id._get_payment_journal_types()
+
+    def _get_payment_amount(self):
+        """Sum the payments reconciled to the invoice of this term.
+
+        Partial reconciliations of the receivable journal item are
+        summed in the invoice currency when the paying journal type
+        is one of ``_get_payment_journal_types``.
+
+        :return: payments received on the invoice
+        :rtype: float
+        """
+        self.ensure_one()
+        journal_types = self._get_payment_journal_types()
+        move_line = self.customer_invoice_id.receivable_move_line_id
+        partials = move_line.matched_credit_ids.filtered(
+            lambda partial: partial.credit_move_id.journal_id.type in journal_types
+        )
+        return sum(partials.mapped("debit_amount_currency"))
+
+    @api.depends(
+        "currency_id",
+        "state",
+        "amount_total",
+        "amount_unrealized",
+        "customer_invoice_id",
+        "customer_invoice_id.state",
+        (
+            "customer_invoice_id.receivable_move_line_id."
+            "matched_credit_ids.debit_amount_currency"
+        ),
+        (
+            "customer_invoice_id.receivable_move_line_id."
+            "matched_credit_ids.credit_move_id.journal_id.type"
+        ),
+    )
+    def _compute_amount_deduction(self):
+        """Compute the billing breakdown of this payment term.
+
+        A cancelled or voided term carries zero on every field. The
+        settled amount follows the invoice once it is open or done; a
+        manually controlled term is treated as settled outside the
+        system, with its whole deduction already deducted.
+        ``amount_paid`` always equals ``amount_deducted +
+        amount_payment + amount_other_credit`` and
+        ``amount_outstanding`` equals ``amount_net - amount_payment -
+        amount_other_credit``. Extension modules add dependencies by
+        overriding this method with their own ``@api.depends`` and
+        calling ``super()``.
+
+        :return: None
+        """
+        for record in self:
+            currency = record.currency_id or record.env.company.currency_id
+            round_ = currency.round
+            total = paid = deduction = deducted = payment = 0.0
+            if record.state not in ("cancelled", "voided"):
+                total = record.amount_total
+                deduction = round_(record._get_amount_deduction())
+                if record.state == "manual":
+                    paid = total
+                    deducted = deduction
+                else:
+                    deducted = round_(record._get_amount_deducted())
+                    if record.customer_invoice_id.state in ("open", "done"):
+                        paid = round_(total - record.amount_unrealized)
+                        payment = round_(record._get_payment_amount())
+            residual = round_(total - paid)
+            pending = round_(deduction - deducted)
+            record.amount_paid = paid
+            record.amount_residual = residual
+            record.amount_deduction = deduction
+            record.amount_net = round_(total - deduction)
+            record.amount_deducted = deducted
+            record.amount_deduction_pending = pending
+            record.amount_payment = payment
+            record.amount_other_credit = round_(paid - deducted - payment)
+            record.amount_outstanding = round_(residual - pending)
+
     admission_id = fields.Many2one(
         string="Admission",
         comodel_name="school_admission",
@@ -203,6 +318,109 @@ class SchoolAdmissionPaymentTerm(models.Model):
             "Portion of this term still outstanding on the linked "
             "customer invoice. Zero when the term has no customer "
             "invoice yet."
+        ),
+    )
+    amount_paid = fields.Monetary(
+        string="Settled",
+        compute="_compute_amount_deduction",
+        store=True,
+        compute_sudo=True,
+        currency_field="currency_id",
+        help=(
+            "Amount realized on this term: total minus the invoice "
+            "residual once the invoice is open or done, the whole total "
+            "for a manually controlled term. "
+            "Zero when the term is cancelled or voided."
+        ),
+    )
+    amount_residual = fields.Monetary(
+        string="Residual",
+        compute="_compute_amount_deduction",
+        store=True,
+        compute_sudo=True,
+        currency_field="currency_id",
+        help=("Total minus Settled. " "Zero when the term is cancelled or voided."),
+    )
+    amount_deduction = fields.Monetary(
+        string="Total Deduction",
+        compute="_compute_amount_deduction",
+        store=True,
+        compute_sudo=True,
+        currency_field="currency_id",
+        help=(
+            "Total effective deduction of this term, both already and "
+            "not yet deducted from the invoice. Filled by the extension "
+            "modules through the ``_get_amount_deduction`` hook. "
+            "Zero when the term is cancelled or voided."
+        ),
+    )
+    amount_net = fields.Monetary(
+        string="Net Total",
+        compute="_compute_amount_deduction",
+        store=True,
+        compute_sudo=True,
+        currency_field="currency_id",
+        help=(
+            "Total minus Total Deduction. " "Zero when the term is cancelled or voided."
+        ),
+    )
+    amount_deducted = fields.Monetary(
+        string="Deducted",
+        compute="_compute_amount_deduction",
+        store=True,
+        compute_sudo=True,
+        currency_field="currency_id",
+        help=(
+            "Part of the deduction already reconciled to the invoice. "
+            "Filled through the ``_get_amount_deducted`` hook; equal to "
+            "Total Deduction for a manually controlled term. "
+            "Zero when the term is cancelled or voided."
+        ),
+    )
+    amount_deduction_pending = fields.Monetary(
+        string="Deduction Pending",
+        compute="_compute_amount_deduction",
+        store=True,
+        compute_sudo=True,
+        currency_field="currency_id",
+        help=(
+            "Total Deduction minus Deducted. "
+            "Zero when the term is cancelled or voided."
+        ),
+    )
+    amount_payment = fields.Monetary(
+        string="Payments Received",
+        compute="_compute_amount_deduction",
+        store=True,
+        compute_sudo=True,
+        currency_field="currency_id",
+        help=(
+            "Amount reconciled to the open or done invoice from bank or "
+            "cash journals. "
+            "Zero when the term is cancelled or voided."
+        ),
+    )
+    amount_other_credit = fields.Monetary(
+        string="Other Credits",
+        compute="_compute_amount_deduction",
+        store=True,
+        compute_sudo=True,
+        currency_field="currency_id",
+        help=(
+            "Settled minus Deducted minus Payments Received. "
+            "Zero when the term is cancelled or voided."
+        ),
+    )
+    amount_outstanding = fields.Monetary(
+        string="Outstanding",
+        compute="_compute_amount_deduction",
+        store=True,
+        compute_sudo=True,
+        currency_field="currency_id",
+        help=(
+            "Residual minus Deduction Pending. A negative value means "
+            "the term is overpaid. "
+            "Zero when the term is cancelled or voided."
         ),
     )
     customer_invoice_id = fields.Many2one(

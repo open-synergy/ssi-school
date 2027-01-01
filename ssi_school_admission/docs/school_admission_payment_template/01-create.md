@@ -1,6 +1,6 @@
 # Create Admission Payment Template
 
-> **Module:** ssi_school_admission\
+> **Module:** `ssi_school_admission`\
 > **Model:** `school_admission_payment_template`\
 > **Menu:** School > Configuration > Admission > Payment Templates\
 > **Actor:** user in group `Admission Payment Template`\
@@ -24,18 +24,27 @@
    - **Grade**: Select the grade level this template applies to. The list is filtered by
      the selected School's Grade Type. Automatically reset to empty whenever **School**
      is changed. Optional.
-4. On the **Payment Terms** tab, add one or more payment periods. Repeat as many times
-   as needed:
+4. On the **Payment Terms** tab, add one or more payment terms. Repeat as many times as
+   needed:
    - Click **Add a line**.
-   - Fill in **Term Name**, **Sequence**, **Invoice Date Duration**, and **Due Date
-     Duration**. Leave a duration field empty to skip auto-computing that term's
-     corresponding estimated date on the admission record.
-   - On the **Detail** tab of the term, add one or more fee lines. Repeat as many times
-     as needed:
-     - Click **Add a line**.
-     - Fill in **Product**, **Description**, **Account**, **Quantity**, **UoM**,
-       **Price**, and **Taxes**. The **Product** selection is restricted to the products
-       allowed by the **Product Configuration** tab below.
+   - Fill in each term with:
+     - **Term Name** _(required)_: Enter the name of the payment term.
+     - **Sequence**: Defines the order of the term. Change if needed.
+     - **Invoice Date Duration**: Duration used to compute the estimated invoice date on
+       the admission record. Leave empty to skip auto-computing it. Optional.
+     - **Due Date Duration**: Duration used to compute the estimated due date on the
+       admission record. Leave empty to skip auto-computing it. Optional.
+   - On the **Detail** tab of the term, click **Add a line**. Repeat as many times as
+     needed and fill in each fee line with:
+     - **Product** _(required)_: Select the product representing the fee item. The
+       selection is restricted to the products allowed by the **Product Configuration**
+       tab below.
+     - **Description**: Automatically filled from **Product**. Change if needed.
+     - **Account** _(required)_: Select the revenue account for posting this fee item.
+     - **Quantity**: Defaults to **1**. Change if needed.
+     - **UoM**: Automatically filled from **Product**. Change if needed.
+     - **Unit Price**: Enter the unit price of the fee item.
+     - **Taxes**: Select the taxes applied to this fee item. Optional.
 5. On the **Product Configuration** tab:
    - **Product Selection Method**: Automatically defaulted to **Domain**. Change to
      **Manual** or **Python Code** if needed.

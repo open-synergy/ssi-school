@@ -40,3 +40,7 @@ module name-wizard-tanpa-kata-wizard|wizards/school_admission_test_create_admiss
 # ada perujuk bernama sama di modul LAIN, rename method ini dibatalkan
 # sesuai Keputusan Desain -- item ini hanya boleh menyentuh satu modul.
 module method-api-onchange-bernama-onchange-field|models/school_admission_test.py _onchange_grade_id -- dibatalkan: nama `_onchange_grade_id` juga dipakai method onchange tak terkait di modul lain (ssi_school_admission_lead); Keputusan Desain issue #329 melarang rename bila ada perujuk nama sama di modul lain
+
+# issue #531: tree payment term berdiri sendiri adalah daftar baca
+# lintas dokumen.
+module tree-model-ber-field-sequence-kolom-pertama-field-name-seque|views/school_admission_payment_term.xml tree school_admission_payment_term -- daftar baca lintas dokumen: sequence hanya bermakna di dalam satu dokumen, jadi tree tidak memakai widget handle

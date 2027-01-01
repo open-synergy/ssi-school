@@ -1,6 +1,6 @@
 # Finish Admission Form
 
-> **Module:** ssi_school_admission\
+> **Module:** `ssi_school_admission`\
 > **Model:** `school_admission_form`\
 > **Menu:** School > Admission > Forms\
 > **Actor:** — (automatic, no button)\

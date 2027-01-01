@@ -15,6 +15,7 @@ class SchoolAdmissionProductSummary(models.Model):
     _name = "school_admission_product_summary"
     _description = "School Admission Product Summary"
     _order = "sequence, product_id, id"
+    _rec_name = "product_id"
 
     admission_id = fields.Many2one(
         string="Admission",
