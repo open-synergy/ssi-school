@@ -1,6 +1,6 @@
 # Edit Admission Payment Template
 
-> **Module:** ssi_school_admission\
+> **Module:** `ssi_school_admission`\
 > **Model:** `school_admission_payment_template`\
 > **Menu:** School > Configuration > Admission > Payment Templates\
 > **Actor:** user in group `Admission Payment Template`\

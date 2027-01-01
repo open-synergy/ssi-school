@@ -123,9 +123,32 @@ odoo.define("ssi_school_admission.school_admission_payment_template_tour", funct
                     el.dispatchEvent(new Event("change", {bubbles: true}));
                 },
             },
-            // Flow 4 -- Invoice Date Duration / Due Date Duration
-            // are left empty (IK: "Leave a duration field empty
-            // to skip auto-computing").
+            // Flow 4 -- Term fields: Sequence is filled, both durations
+            // are left empty (IK: "Leave empty to skip auto-computing").
+            {
+                content: "Fill in the term Sequence",
+                trigger: ".o_field_widget[name='sequence']",
+                run: function () {
+                    var el = this.$anchor[0];
+                    el.value = "10";
+                    el.dispatchEvent(new InputEvent("input", {bubbles: true}));
+                    el.dispatchEvent(new Event("change", {bubbles: true}));
+                },
+            },
+            {
+                content: "Invoice Date Duration is available",
+                trigger: ".o_field_widget[name='date_invoice_duration_id']",
+                run: function () {
+                    // Assertion only.
+                },
+            },
+            {
+                content: "Due Date Duration is available",
+                trigger: ".o_field_widget[name='date_due_duration_id']",
+                run: function () {
+                    // Assertion only.
+                },
+            },
             {
                 content: "Open the Detail tab in the term dialog",
                 trigger: ".o_notebook .nav-link:contains(Detail)",
@@ -160,6 +183,51 @@ odoo.define("ssi_school_admission.school_admission_payment_template_tour", funct
                 trigger:
                     ".ui-autocomplete .ui-menu-item a:contains(TOUR ADM PMT TPL PRODUCT)",
                 in_modal: false,
+            },
+            {
+                content: "Description is available",
+                trigger: ".o_field_widget[name='name']",
+                run: function () {
+                    // Assertion only.
+                },
+            },
+            {
+                content: "Account is available",
+                trigger: ".o_field_widget[name='account_id']",
+                run: function () {
+                    // Assertion only.
+                },
+            },
+            {
+                content: "Quantity is available",
+                trigger: ".o_field_widget[name='uom_quantity']",
+                run: function () {
+                    // Assertion only.
+                },
+            },
+            {
+                content: "UoM is available",
+                trigger: ".o_field_widget[name='uom_id']",
+                run: function () {
+                    // Assertion only.
+                },
+            },
+            {
+                content: "Fill in the Unit Price",
+                trigger: ".o_field_widget[name='price_unit']",
+                run: function () {
+                    var el = this.$anchor[0];
+                    el.value = "500000";
+                    el.dispatchEvent(new InputEvent("input", {bubbles: true}));
+                    el.dispatchEvent(new Event("change", {bubbles: true}));
+                },
+            },
+            {
+                content: "Taxes is available",
+                trigger: ".o_field_widget[name='tax_ids']",
+                run: function () {
+                    // Assertion only.
+                },
             },
             {
                 content: "Save & Close the detail line dialog",
@@ -498,6 +566,9 @@ odoo.define("ssi_school_admission.school_admission_payment_template_tour", funct
                     $unarchive[0].click();
                 },
             },
+            // Flow 4 ends the flow: Unarchive fires immediately in
+            // 14.0 core (list_controller.js), only Archive wraps
+            // Dialog.confirm(...).
             {
                 content: "Unarchive completes (row leaves the Archived list)",
                 trigger:

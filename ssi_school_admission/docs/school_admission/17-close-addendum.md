@@ -1,9 +1,9 @@
 # Close Addendum — Admission
 
-> **Module:** ssi*school_admission\
+> **Module:** `ssi_school_admission`\
 > **Model:** `school_admission`\
 > **Menu:** School > Admission > Admissions\
-> **Actor:** user in group \_Admission — Validator*\
+> **Actor:** user in group `Admission — Validator`\
 > **Requires:** `05-approve`
 
 ## Pre-Condition

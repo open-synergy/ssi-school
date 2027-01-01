@@ -1,6 +1,6 @@
 # Reject Admission Test
 
-> **Module:** ssi_school_admission\
+> **Module:** `ssi_school_admission`\
 > **Model:** `school_admission_test`\
 > **Menu:** School > Admission > Tests\
 > **Actor:** approver on the pending approval level\

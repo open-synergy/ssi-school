@@ -406,9 +406,9 @@ odoo.define("ssi_school_admission.school_admission_fee_template_tour", function 
                     $unarchive[0].click();
                 },
             },
-            // No dialog step: Unarchive fires immediately in 14.0
-            // core (list_controller.js), only Archive wraps
-            // Dialog.confirm(...) -- known IK inaccuracy.
+            // Flow 4 ends the flow: Unarchive fires immediately in
+            // 14.0 core (list_controller.js), only Archive wraps
+            // Dialog.confirm(...).
             {
                 content: "Unarchive completes (row leaves the Archived list)",
                 trigger:

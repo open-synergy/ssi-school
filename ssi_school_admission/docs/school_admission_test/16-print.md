@@ -1,9 +1,9 @@
 # Print Admission Test
 
-> **Module:** ssi*school_admission\
+> **Module:** `ssi_school_admission`\
 > **Model:** `school_admission_test`\
 > **Menu:** School > Admission > Tests\
-> **Actor:** user in group \_Admission Test — Viewer*\
+> **Actor:** user in group `Admission Test — Viewer`\
 > **Requires:** `01-create`
 
 ## Pre-Condition

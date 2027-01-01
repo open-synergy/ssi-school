@@ -138,9 +138,18 @@ class TestUiSchoolAdmissionTest(HttpSavepointCase):
                 vals["operating_unit_id"] = cls.operating_unit.id
             return cls.env["school_admission_test"].create(vals)
 
-        def _bypass(record):
-            """Advance a fixture past a policy gate as Pre-Condition setup."""
-            return record.with_context(bypass_policy_check=True)
+        def _run_as_approver(record, method):
+            """Run a workflow action as the approver, then drop the cache.
+
+            ``admin`` belongs to the validator group named by the shipped
+            approval template. The cache is invalidated because the policy
+            fields are computed before the transition.
+
+            :param record: fixture record to advance
+            :param method: name of the workflow action to call
+            """
+            getattr(record.with_user(cls.admin_user), method)()
+            record.invalidate_cache()
 
         # 01-create.md -- eligible Student to pick from the dropdown.
         cls.student_create = cls.env["res.partner"].create(
@@ -172,26 +181,24 @@ class TestUiSchoolAdmissionTest(HttpSavepointCase):
 
         # 05-approve.md
         cls.admission_test_approve = _create_test("TOUR ADM TEST Approve Student")
-        _bypass(cls.admission_test_approve).action_confirm()
+        _run_as_approver(cls.admission_test_approve, "action_confirm")
 
         # 06-reject.md
         cls.admission_test_reject = _create_test("TOUR ADM TEST Reject Student")
-        _bypass(cls.admission_test_reject).action_confirm()
+        _run_as_approver(cls.admission_test_reject, "action_confirm")
 
         # 09-finish.md -- On Progress record to finish.
         cls.admission_test_finish = _create_test("TOUR ADM TEST Finish Student")
-        _bypass(cls.admission_test_finish).action_confirm()
-        _bypass(cls.admission_test_finish).action_approve_approval()
+        _run_as_approver(cls.admission_test_finish, "action_confirm")
+        _run_as_approver(cls.admission_test_finish, "action_approve_approval")
 
         # 10-cancel.md
         cls.admission_test_cancel = _create_test("TOUR ADM TEST Cancel Student")
 
         # 12-restart.md -- Rejected record to restart.
         cls.admission_test_restart = _create_test("TOUR ADM TEST Restart Student")
-        _bypass(cls.admission_test_restart).action_confirm()
-        _bypass(cls.admission_test_restart).action_reject_approval()
-        if cls.admission_test_restart.state != "reject":
-            cls.admission_test_restart.sudo().write({"state": "reject"})
+        _run_as_approver(cls.admission_test_restart, "action_confirm")
+        _run_as_approver(cls.admission_test_restart, "action_reject_approval")
 
         # 13-reset-number.md
         cls.admission_test_reset_number = _create_test(
@@ -203,16 +210,16 @@ class TestUiSchoolAdmissionTest(HttpSavepointCase):
         cls.admission_test_restart_approval = _create_test(
             "TOUR ADM TEST Restart Approval Student"
         )
-        _bypass(cls.admission_test_restart_approval).action_confirm()
+        _run_as_approver(cls.admission_test_restart_approval, "action_confirm")
 
         # 15-create-school-admission.md -- Done and Passed.
         cls.admission_test_create_admission = _create_test(
             "TOUR ADM TEST Create Admission Student"
         )
-        _bypass(cls.admission_test_create_admission).action_confirm()
-        _bypass(cls.admission_test_create_admission).action_approve_approval()
+        _run_as_approver(cls.admission_test_create_admission, "action_confirm")
+        _run_as_approver(cls.admission_test_create_admission, "action_approve_approval")
         cls.admission_test_create_admission.write({"passed": True})
-        _bypass(cls.admission_test_create_admission).action_done()
+        _run_as_approver(cls.admission_test_create_admission, "action_done")
 
         # 16-print.md
         cls.admission_test_print = _create_test("TOUR ADM TEST Print Student")

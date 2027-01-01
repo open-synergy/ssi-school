@@ -18,6 +18,7 @@ class SchoolAdmissionFeeAnalysis(models.Model):
     _description = "School Admission Fee Analysis"
     _auto = False
     _order = "id desc"
+    _rec_name = "term_name"
 
     detail_id = fields.Many2one(
         string="Detail",

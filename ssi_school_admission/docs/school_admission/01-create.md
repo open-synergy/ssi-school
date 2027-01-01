@@ -1,9 +1,9 @@
 # Create Admission
 
-> **Module:** ssi*school_admission\
+> **Module:** `ssi_school_admission`\
 > **Model:** `school_admission`\
 > **Menu:** School > Admission > Admissions\
-> **Actor:** user in group \_Admission — User*\
+> **Actor:** user in group `Admission — User`\
 > **State:** `—` → `draft`\
 > **Requires:** `ssi_school_admission/school_admission_test/15-create-school-admission`\
 > **Inline Actions:** `action_compute_payment` (Compute Payment),

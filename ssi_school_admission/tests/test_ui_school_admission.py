@@ -298,9 +298,18 @@ class TestUiSchoolAdmission(HttpSavepointCase):
             vals.update(extra_vals)
             return cls.env["school_admission"].create(vals)
 
-        def _bypass(record):
-            """Advance a fixture past a policy gate as Pre-Condition setup."""
-            return record.with_context(bypass_policy_check=True)
+        def _run_as_approver(record, method):
+            """Run a workflow action as the approver, then drop the cache.
+
+            ``admin`` belongs to the validator group named by the shipped
+            approval template. The cache is invalidated because the policy
+            fields are computed before the transition.
+
+            :param record: fixture record to advance
+            :param method: name of the workflow action to call
+            """
+            getattr(record.with_user(cls.admin_user), method)()
+            record.invalidate_cache()
 
         # 01-create.md -- eligible Student to pick from the dropdown.
         cls.student_create = cls.env["res.partner"].create(
@@ -323,26 +332,24 @@ class TestUiSchoolAdmission(HttpSavepointCase):
 
         # 05-approve.md
         cls.admission_approve = _create_admission("TOUR ADM Approve Student")
-        _bypass(cls.admission_approve).action_confirm()
+        _run_as_approver(cls.admission_approve, "action_confirm")
 
         # 06-reject.md
         cls.admission_reject = _create_admission("TOUR ADM Reject Student")
-        _bypass(cls.admission_reject).action_confirm()
+        _run_as_approver(cls.admission_reject, "action_confirm")
 
         # 09-finish.md -- On Progress record to finish.
         cls.admission_finish = _create_admission("TOUR ADM Finish Student")
-        _bypass(cls.admission_finish).action_confirm()
-        _bypass(cls.admission_finish).action_approve_approval()
+        _run_as_approver(cls.admission_finish, "action_confirm")
+        _run_as_approver(cls.admission_finish, "action_approve_approval")
 
         # 10-cancel.md
         cls.admission_cancel = _create_admission("TOUR ADM Cancel Student")
 
         # 12-restart.md -- Rejected record to restart.
         cls.admission_restart = _create_admission("TOUR ADM Restart Student")
-        _bypass(cls.admission_restart).action_confirm()
-        _bypass(cls.admission_restart).action_reject_approval()
-        if cls.admission_restart.state != "reject":
-            cls.admission_restart.sudo().write({"state": "reject"})
+        _run_as_approver(cls.admission_restart, "action_confirm")
+        _run_as_approver(cls.admission_restart, "action_reject_approval")
 
         # 13-reset-number.md
         cls.admission_reset_number = _create_admission("TOUR ADM Reset Number Student")
@@ -352,7 +359,7 @@ class TestUiSchoolAdmission(HttpSavepointCase):
         cls.admission_restart_approval = _create_admission(
             "TOUR ADM Restart Approval Student"
         )
-        _bypass(cls.admission_restart_approval).action_confirm()
+        _run_as_approver(cls.admission_restart_approval, "action_confirm")
 
         # 15-create-due-invoice.md -- On Progress, one Uninvoiced term
         # whose Date Invoice is on or before today. Every field
@@ -368,8 +375,8 @@ class TestUiSchoolAdmission(HttpSavepointCase):
             receivable_journal_id=cls.ci_journal.id,
             receivable_account_id=cls.ci_account.id,
         )
-        _bypass(cls.admission_invoice).action_confirm()
-        _bypass(cls.admission_invoice).action_approve_approval()
+        _run_as_approver(cls.admission_invoice, "action_confirm")
+        _run_as_approver(cls.admission_invoice, "action_approve_approval")
         cls.env["school_admission_payment_term"].create(
             {
                 "admission_id": cls.admission_invoice.id,
@@ -391,8 +398,8 @@ class TestUiSchoolAdmission(HttpSavepointCase):
             receivable_journal_id=cls.ci_journal.id,
             receivable_account_id=cls.ci_account.id,
         )
-        _bypass(cls.admission_force_delete).action_confirm()
-        _bypass(cls.admission_force_delete).action_approve_approval()
+        _run_as_approver(cls.admission_force_delete, "action_confirm")
+        _run_as_approver(cls.admission_force_delete, "action_approve_approval")
         force_delete_term = cls.env["school_admission_payment_term"].create(
             {
                 "admission_id": cls.admission_force_delete.id,
@@ -405,8 +412,8 @@ class TestUiSchoolAdmission(HttpSavepointCase):
         # 16-create-enrollment.md -- On Progress (school_student created
         # automatically by action_approve_approval).
         cls.admission_enrollment = _create_admission("TOUR ADM Enrollment Student")
-        _bypass(cls.admission_enrollment).action_confirm()
-        _bypass(cls.admission_enrollment).action_approve_approval()
+        _run_as_approver(cls.admission_enrollment, "action_confirm")
+        _run_as_approver(cls.admission_enrollment, "action_approve_approval")
 
         # 22-create-student-profile.md -- Draft record, no student yet.
         cls.admission_student_profile = _create_admission(
@@ -417,8 +424,8 @@ class TestUiSchoolAdmission(HttpSavepointCase):
         # term. Post-open locking only affects terms that existed BEFORE
         # the admission opened, so this term is added afterwards.
         cls.admission_addendum = _create_admission("TOUR ADM Addendum Student")
-        _bypass(cls.admission_addendum).action_confirm()
-        _bypass(cls.admission_addendum).action_approve_approval()
+        _run_as_approver(cls.admission_addendum, "action_confirm")
+        _run_as_approver(cls.admission_addendum, "action_approve_approval")
         cls.env["school_admission_payment_term"].create(
             {
                 "admission_id": cls.admission_addendum.id,

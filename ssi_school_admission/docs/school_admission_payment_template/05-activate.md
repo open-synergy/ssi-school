@@ -1,6 +1,6 @@
 # Activate Admission Payment Template
 
-> **Module:** ssi_school_admission\
+> **Module:** `ssi_school_admission`\
 > **Model:** `school_admission_payment_template`\
 > **Menu:** School > Configuration > Admission > Payment Templates\
 > **Actor:** user in group `Admission Payment Template`\
@@ -18,7 +18,6 @@
 2. Enable the **Archived** filter in the search bar.
 3. Select one or more records to reactivate (check the checkbox).
 4. Click **Action** > **Unarchive**.
-5. Click **OK** to confirm.
 
 ## Post-Condition
 

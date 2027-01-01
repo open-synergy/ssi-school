@@ -1,9 +1,9 @@
 # Confirm Admission Test
 
-> **Module:** ssi*school_admission\
+> **Module:** `ssi_school_admission`\
 > **Model:** `school_admission_test`\
 > **Menu:** School > Admission > Tests\
-> **Actor:** user in group \_Admission Test — User*\
+> **Actor:** user in group `Admission Test — User`\
 > **State:** `draft` → `confirm`\
 > **Requires:** `01-create`
 

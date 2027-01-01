@@ -148,6 +148,9 @@ scenarios:
         action: "assert"
         target: "summary"
         asserts:
+          display_name:
+            type: "value"
+            expected: "Admission Fee APS1"
           amount_untaxed:
             type: "value"
             expected: 1000000.0

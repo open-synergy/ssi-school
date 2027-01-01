@@ -239,9 +239,18 @@ class TestUiSchoolAdmissionForm(HttpSavepointCase):
                 form._compute_fee_from_template()
             return form
 
-        def _bypass(record):
-            """Advance a fixture past a policy gate as Pre-Condition setup."""
-            return record.with_context(bypass_policy_check=True)
+        def _run_as_approver(record, method):
+            """Run a workflow action as the approver, then drop the cache.
+
+            ``admin`` belongs to the validator group named by the shipped
+            approval template. The cache is invalidated because the policy
+            fields are computed before the transition.
+
+            :param record: fixture record to advance
+            :param method: name of the workflow action to call
+            """
+            getattr(record.with_user(cls.admin_user), method)()
+            record.invalidate_cache()
 
         # 01-create.md -- no pre-existing record; an eligible Student
         # (res.partner) to pick from the dropdown.
@@ -260,21 +269,19 @@ class TestUiSchoolAdmissionForm(HttpSavepointCase):
 
         # 05-approve.md -- FREE form so approval lands directly on Done.
         cls.form_approve = _create_form("TOUR ADM FORM Approve Student", free=True)
-        _bypass(cls.form_approve).action_confirm()
+        _run_as_approver(cls.form_approve, "action_confirm")
 
         # 06-reject.md
         cls.form_reject = _create_form("TOUR ADM FORM Reject Student")
-        _bypass(cls.form_reject).action_confirm()
+        _run_as_approver(cls.form_reject, "action_confirm")
 
         # 10-cancel.md
         cls.form_cancel = _create_form("TOUR ADM FORM Cancel Student")
 
         # 12-restart.md -- Rejected record to restart.
         cls.form_restart = _create_form("TOUR ADM FORM Restart Student")
-        _bypass(cls.form_restart).action_confirm()
-        _bypass(cls.form_restart).action_reject_approval()
-        if cls.form_restart.state != "reject":
-            cls.form_restart.sudo().write({"state": "reject"})
+        _run_as_approver(cls.form_restart, "action_confirm")
+        _run_as_approver(cls.form_restart, "action_reject_approval")
 
         # 13-reset-number.md -- Draft record with a manually-set number.
         cls.form_reset_number = _create_form("TOUR ADM FORM Reset Number Student")
@@ -284,21 +291,21 @@ class TestUiSchoolAdmissionForm(HttpSavepointCase):
         cls.form_restart_approval = _create_form(
             "TOUR ADM FORM Restart Approval Student"
         )
-        _bypass(cls.form_restart_approval).action_confirm()
+        _run_as_approver(cls.form_restart_approval, "action_confirm")
 
         # 15-create-admission.md / 16-create-admission-test.md -- Done,
         # FREE forms (no reconciliation needed to reach Done).
         cls.form_create_admission = _create_form(
             "TOUR ADM FORM Create Admission Student", free=True
         )
-        _bypass(cls.form_create_admission).action_confirm()
-        _bypass(cls.form_create_admission).action_approve_approval()
+        _run_as_approver(cls.form_create_admission, "action_confirm")
+        _run_as_approver(cls.form_create_admission, "action_approve_approval")
 
         cls.form_create_test = _create_form(
             "TOUR ADM FORM Create Test Student", free=True
         )
-        _bypass(cls.form_create_test).action_confirm()
-        _bypass(cls.form_create_test).action_approve_approval()
+        _run_as_approver(cls.form_create_test, "action_confirm")
+        _run_as_approver(cls.form_create_test, "action_approve_approval")
 
         # 17-print.md -- any record; Print does not depend on status.
         cls.form_print = _create_form("TOUR ADM FORM Print Student")

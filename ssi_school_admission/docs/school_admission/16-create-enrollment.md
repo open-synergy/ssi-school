@@ -1,9 +1,9 @@
 # Create Enrollment — Admission
 
-> **Module:** ssi*school_admission\
+> **Module:** `ssi_school_admission`\
 > **Model:** `school_admission`\
 > **Menu:** School > Admission > Admissions\
-> **Actor:** user in group \_Admission — User*\
+> **Actor:** user in group `Admission — User`\
 > **Requires:** `05-approve`
 
 ## Pre-Condition

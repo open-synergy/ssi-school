@@ -175,6 +175,9 @@ scenarios:
         action: "assert"
         target: "row"
         asserts:
+          display_name:
+            type: "value"
+            expected: "Term AFA1"
           price_subtotal:
             type: "value"
             expected: 1000000.0

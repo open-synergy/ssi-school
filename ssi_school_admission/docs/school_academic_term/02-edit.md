@@ -1,6 +1,6 @@
 # Edit School Academic Term
 
-> **Module:** ssi_school_admission\
+> **Module:** `ssi_school_admission`\
 > **Extends:** ssi_school — model `school_academic_term`, aksi `02-edit`
 
 ## Additional Fields
