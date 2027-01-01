@@ -6,6 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-29 13:03+0000\n"
 "Last-Translator: \"Claude (MCP Weblate)\" <claude-tutur@tutur.undagi.io>\n"
 "Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-school-14/"
 "ssi_school/id/>\n"
@@ -14,7 +15,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"PO-Revision-Date: 2026-12-29 13:03+0000\n"
 "X-Generator: Weblate 2026.12.2\n"
 
 #. module: ssi_school
@@ -24,14 +24,17 @@ msgid ""
 "\n"
 "Context: Cancel customer invoice\n"
 "Database ID: %s\n"
-"Problem: Line '%s' was already released by the Revenue Recognition of enrollment '%s'\n"
-"Solution: Revenue Recognition entries cannot be undone by cancelling this invoice\n"
+"Problem: Line '%s' was already released by the Revenue Recognition of "
+"enrollment '%s'\n"
+"Solution: Revenue Recognition entries cannot be undone by cancelling this "
+"invoice\n"
 msgstr ""
 "\n"
 "Konteks: Batalkan faktur pelanggan\n"
 "ID Database: %s\n"
 "Masalah: Baris '%s' sudah diakui oleh Pengakuan Pendapatan pendaftaran '%s'\n"
-"Solusi: Entri Pengakuan Pendapatan tidak dapat dibatalkan dengan membatalkan faktur ini\n"
+"Solusi: Entri Pengakuan Pendapatan tidak dapat dibatalkan dengan membatalkan "
+"faktur ini\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/models/school_enrollment.py:0
@@ -41,13 +44,15 @@ msgid ""
 "Context: Cancel enrollment\n"
 "Database ID: %s\n"
 "Problem: Payment term '%s' is already linked to an invoice\n"
-"Solution: Delete or disconnect the invoice on the payment term before cancelling this enrollment\n"
+"Solution: Delete or disconnect the invoice on the payment term before "
+"cancelling this enrollment\n"
 msgstr ""
 "\n"
 "Konteks: Batalkan pendaftaran\n"
 "ID Database: %s\n"
 "Masalah: Termin pembayaran '%s' sudah terhubung ke faktur\n"
-"Solusi: Hapus atau lepaskan faktur pada termin pembayaran sebelum membatalkan pendaftaran ini\n"
+"Solusi: Hapus atau lepaskan faktur pada termin pembayaran sebelum "
+"membatalkan pendaftaran ini\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/models/school_student_mutation.py:0
@@ -101,8 +106,10 @@ msgstr ""
 "\n"
 "Konteks: Ubah status penggantian wali kelas menjadi %s\n"
 "ID Database: %s\n"
-"Masalah: Penggantian guru lain untuk Rombel '%s' sudah berstatus draf atau menunggu persetujuan\n"
-"Solusi: Selesaikan, tolak, atau batalkan penggantian guru lainnya terlebih dahulu\n"
+"Masalah: Penggantian guru lain untuk Rombel '%s' sudah berstatus draf atau "
+"menunggu persetujuan\n"
+"Solusi: Selesaikan, tolak, atau batalkan penggantian guru lainnya terlebih "
+"dahulu\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/models/school_student.py:0
@@ -189,7 +196,8 @@ msgstr ""
 "Konteks: Selesaikan penggantian wali kelas\n"
 "ID Database: %s\n"
 "Masalah: Rombel '%s' sudah tidak terbuka\n"
-"Solusi: Batalkan dokumen ini; Rombel harus tetap terbuka sampai penggantian selesai\n"
+"Solusi: Batalkan dokumen ini; Rombel harus tetap terbuka sampai penggantian "
+"selesai\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/models/school_homeroom_teacher_change.py:0
@@ -206,7 +214,8 @@ msgstr ""
 "Konteks: Selesaikan penggantian wali kelas\n"
 "ID Database: %s\n"
 "Masalah: Wali kelas telah berubah sejak dokumen ini dibuat\n"
-"Solusi: Batalkan dokumen ini dan buat dokumen baru untuk wali kelas saat ini\n"
+"Solusi: Batalkan dokumen ini dan buat dokumen baru untuk wali kelas saat "
+"ini\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/wizards/school_enrollment_copy_payment_term.py:0
@@ -216,13 +225,15 @@ msgid ""
 "Context: Copy payment terms between enrollments\n"
 "Database ID: %s\n"
 "Problem: No target enrollment selected\n"
-"Solution: Select at least one draft enrollment from the list view before running this wizard\n"
+"Solution: Select at least one draft enrollment from the list view before "
+"running this wizard\n"
 msgstr ""
 "\n"
 "Konteks: Salin termin pembayaran antar pendaftaran\n"
 "ID Database: %s\n"
 "Masalah: Belum ada pendaftaran tujuan yang dipilih\n"
-"Solusi: Pilih setidaknya satu pendaftaran draf dari tampilan daftar sebelum menjalankan wizard ini\n"
+"Solusi: Pilih setidaknya satu pendaftaran draf dari tampilan daftar sebelum "
+"menjalankan wizard ini\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/wizards/school_enrollment_copy_payment_term.py:0
@@ -233,8 +244,10 @@ msgid ""
 "Database ID: %s\n"
 "Problem: The following target enrollment(s) cannot receive payment terms:\n"
 "%s\n"
-"Solution: Deselect the listed enrollment(s), or make sure they are draft, allowed by\n"
-"the copy payment term policy, and share the same academic term/school/grade as the\n"
+"Solution: Deselect the listed enrollment(s), or make sure they are draft, "
+"allowed by\n"
+"the copy payment term policy, and share the same academic term/school/grade "
+"as the\n"
 "source\n"
 msgstr ""
 "\n"
@@ -242,8 +255,10 @@ msgstr ""
 "ID Database: %s\n"
 "Masalah: Pendaftaran tujuan berikut tidak dapat menerima termin pembayaran:\n"
 "%s\n"
-"Solusi: Batalkan pilihan pendaftaran yang tercantum, atau pastikan statusnya draf, diizinkan oleh\n"
-"kebijakan salin termin pembayaran, dan memiliki periode akademik/sekolah/tingkat yang sama dengan\n"
+"Solusi: Batalkan pilihan pendaftaran yang tercantum, atau pastikan statusnya "
+"draf, diizinkan oleh\n"
+"kebijakan salin termin pembayaran, dan memiliki periode akademik/sekolah/"
+"tingkat yang sama dengan\n"
 "sumber\n"
 
 #. module: ssi_school
@@ -253,14 +268,18 @@ msgid ""
 "\n"
 "Context: Create customer invoice from payment term\n"
 "Database ID: %s\n"
-"Problem: Payment term '%s' has no invoiceable detail line -- every line was voided\n"
-"Solution: Nothing to invoice; the amount was already billed on the term it moved to\n"
+"Problem: Payment term '%s' has no invoiceable detail line -- every line was "
+"voided\n"
+"Solution: Nothing to invoice; the amount was already billed on the term it "
+"moved to\n"
 msgstr ""
 "\n"
 "Konteks: Buat faktur pelanggan dari termin pembayaran\n"
 "ID Database: %s\n"
-"Masalah: Termin pembayaran '%s' tidak memiliki baris detail yang dapat difaktur -- semua baris telah dialihkan\n"
-"Solusi: Tidak ada yang dapat difaktur; jumlahnya sudah ditagihkan pada termin yang menjadi tujuannya\n"
+"Masalah: Termin pembayaran '%s' tidak memiliki baris detail yang dapat "
+"difaktur -- semua baris telah dialihkan\n"
+"Solusi: Tidak ada yang dapat difaktur; jumlahnya sudah ditagihkan pada "
+"termin yang menjadi tujuannya\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/models/school_enrollment.py:0
@@ -302,13 +321,15 @@ msgid ""
 "Context: Create due invoice for enrollments\n"
 "Database ID: %s\n"
 "Problem: No enrollment selected\n"
-"Solution: Select at least one enrollment from the list view before running this wizard\n"
+"Solution: Select at least one enrollment from the list view before running "
+"this wizard\n"
 msgstr ""
 "\n"
 "Konteks: Buat faktur jatuh tempo untuk pendaftaran\n"
 "ID Database: %s\n"
 "Masalah: Belum ada pendaftaran yang dipilih\n"
-"Solusi: Pilih setidaknya satu pendaftaran dari tampilan daftar sebelum menjalankan wizard ini\n"
+"Solusi: Pilih setidaknya satu pendaftaran dari tampilan daftar sebelum "
+"menjalankan wizard ini\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/wizards/school_enrollment_create_due_invoice.py:0
@@ -319,7 +340,8 @@ msgid ""
 "Database ID: %s\n"
 "Problem: The following enrollment(s) are not allowed to create due invoice:\n"
 "%s\n"
-"Solution: Deselect the listed enrollment(s), or make sure they are open and allowed\n"
+"Solution: Deselect the listed enrollment(s), or make sure they are open and "
+"allowed\n"
 "by the create due invoice policy\n"
 msgstr ""
 "\n"
@@ -327,7 +349,8 @@ msgstr ""
 "ID Database: %s\n"
 "Masalah: Pendaftaran berikut tidak diizinkan membuat faktur jatuh tempo:\n"
 "%s\n"
-"Solusi: Batalkan pilihan pendaftaran yang tercantum, atau pastikan statusnya terbuka dan diizinkan\n"
+"Solusi: Batalkan pilihan pendaftaran yang tercantum, atau pastikan statusnya "
+"terbuka dan diizinkan\n"
 "oleh kebijakan buat faktur jatuh tempo\n"
 
 #. module: ssi_school
@@ -359,7 +382,8 @@ msgstr ""
 "\n"
 "Konteks: Hapus faktur pelanggan dari termin pembayaran\n"
 "ID Database: %s\n"
-"Masalah: Faktur pelanggan '%s' tidak lagi berstatus draf dan tidak dapat dihapus\n"
+"Masalah: Faktur pelanggan '%s' tidak lagi berstatus draf dan tidak dapat "
+"dihapus\n"
 "Solusi: Gunakan Lepaskan Faktur untuk melepaskannya dari termin pembayaran\n"
 
 #. module: ssi_school
@@ -370,13 +394,15 @@ msgid ""
 "Context: Delete payment term\n"
 "Database ID: %s\n"
 "Problem: Payment term '%s' is locked and cannot be deleted\n"
-"Solution: Locked payment terms are permanent; use a Payment Term Amendment or Transfer document\n"
+"Solution: Locked payment terms are permanent; use a Payment Term Amendment "
+"or Transfer document\n"
 msgstr ""
 "\n"
 "Konteks: Hapus termin pembayaran\n"
 "ID Database: %s\n"
 "Masalah: Termin pembayaran '%s' terkunci dan tidak dapat dihapus\n"
-"Solusi: Termin pembayaran yang terkunci bersifat permanen; gunakan dokumen Perubahan Termin Pembayaran atau Transfer Termin Pembayaran\n"
+"Solusi: Termin pembayaran yang terkunci bersifat permanen; gunakan dokumen "
+"Perubahan Termin Pembayaran atau Transfer Termin Pembayaran\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/models/school_enrollment_payment_term_detail.py:0
@@ -386,13 +412,15 @@ msgid ""
 "Context: Delete payment term detail\n"
 "Database ID: %s\n"
 "Problem: Payment term detail '%s' is locked and cannot be deleted\n"
-"Solution: Locked detail lines are permanent; use a Payment Term Amendment or Transfer document\n"
+"Solution: Locked detail lines are permanent; use a Payment Term Amendment or "
+"Transfer document\n"
 msgstr ""
 "\n"
 "Konteks: Hapus detail termin pembayaran\n"
 "ID Database: %s\n"
 "Masalah: Detail termin pembayaran '%s' terkunci dan tidak dapat dihapus\n"
-"Solusi: Baris detail yang terkunci bersifat permanen; gunakan dokumen Perubahan Termin Pembayaran atau Transfer Termin Pembayaran\n"
+"Solusi: Baris detail yang terkunci bersifat permanen; gunakan dokumen "
+"Perubahan Termin Pembayaran atau Transfer Termin Pembayaran\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/models/school_enrollment.py:0
@@ -401,14 +429,18 @@ msgid ""
 "\n"
 "Context: Finish enrollment\n"
 "Database ID: %s\n"
-"Problem: Payment term '%s' has a customer invoice that is not yet Unpaid/Paid\n"
-"Solution: Confirm and open the customer invoice before finishing this enrollment\n"
+"Problem: Payment term '%s' has a customer invoice that is not yet Unpaid/"
+"Paid\n"
+"Solution: Confirm and open the customer invoice before finishing this "
+"enrollment\n"
 msgstr ""
 "\n"
 "Konteks: Selesaikan pendaftaran\n"
 "ID Database: %s\n"
-"Masalah: Termin pembayaran '%s' memiliki faktur pelanggan yang belum berstatus Belum Dibayar/Lunas\n"
-"Solusi: Konfirmasi dan buka faktur pelanggan sebelum menyelesaikan pendaftaran ini\n"
+"Masalah: Termin pembayaran '%s' memiliki faktur pelanggan yang belum "
+"berstatus Belum Dibayar/Lunas\n"
+"Solusi: Konfirmasi dan buka faktur pelanggan sebelum menyelesaikan "
+"pendaftaran ini\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/models/school_enrollment.py:0
@@ -433,14 +465,18 @@ msgid ""
 "\n"
 "Context: Force delete customer invoice\n"
 "Database ID: %s\n"
-"Problem: Line '%s' was already released by the Revenue Recognition of enrollment '%s'\n"
-"Solution: Revenue Recognition entries cannot be undone by deleting this invoice\n"
+"Problem: Line '%s' was already released by the Revenue Recognition of "
+"enrollment '%s'\n"
+"Solution: Revenue Recognition entries cannot be undone by deleting this "
+"invoice\n"
 msgstr ""
 "\n"
 "Konteks: Hapus paksa faktur pelanggan\n"
 "ID Database: %s\n"
-"Masalah: Baris '%s' sudah dirilis oleh Pengakuan Pendapatan pendaftaran '%s'\n"
-"Solusi: Entri Pengakuan Pendapatan tidak dapat dibatalkan dengan menghapus faktur ini\n"
+"Masalah: Baris '%s' sudah dirilis oleh Pengakuan Pendapatan pendaftaran "
+"'%s'\n"
+"Solusi: Entri Pengakuan Pendapatan tidak dapat dibatalkan dengan menghapus "
+"faktur ini\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/models/school_enrollment_payment_term.py:0
@@ -449,14 +485,18 @@ msgid ""
 "\n"
 "Context: Force delete customer invoice of payment term\n"
 "Database ID: %s\n"
-"Problem: Payment term '%s' is not invoiced or paid, or has no customer invoice\n"
-"Solution: Only a term that holds a customer invoice can have it force deleted\n"
+"Problem: Payment term '%s' is not invoiced or paid, or has no customer "
+"invoice\n"
+"Solution: Only a term that holds a customer invoice can have it force "
+"deleted\n"
 msgstr ""
 "\n"
 "Konteks: Hapus paksa faktur pelanggan pada termin pembayaran\n"
 "ID Database: %s\n"
-"Masalah: Termin pembayaran '%s' belum difakturkan atau dibayar, atau tidak memiliki faktur pelanggan\n"
-"Solusi: Hanya termin yang memiliki faktur pelanggan yang dapat dihapus paksa\n"
+"Masalah: Termin pembayaran '%s' belum difakturkan atau dibayar, atau tidak "
+"memiliki faktur pelanggan\n"
+"Solusi: Hanya termin yang memiliki faktur pelanggan yang dapat dihapus "
+"paksa\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/models/school_enrollment_payment_term.py:0
@@ -465,7 +505,8 @@ msgid ""
 "\n"
 "Context: Force delete customer invoice of payment term\n"
 "Database ID: %s\n"
-"Problem: You are not allowed to force delete the invoice of payment term '%s'\n"
+"Problem: You are not allowed to force delete the invoice of payment term "
+"'%s'\n"
 "Solution: Check the force delete term policy prerequisite\n"
 msgstr ""
 "\n"
@@ -502,13 +543,15 @@ msgid ""
 "Context: Open enrollment\n"
 "Database ID: %s\n"
 "Problem: Academic Term '%s' is not open for enrollment\n"
-"Solution: Open the enrollment window on the academic term before opening this enrollment\n"
+"Solution: Open the enrollment window on the academic term before opening "
+"this enrollment\n"
 msgstr ""
 "\n"
 "Konteks: Buka pendaftaran\n"
 "ID Database: %s\n"
 "Masalah: Periode Akademik '%s' belum dibuka untuk pendaftaran\n"
-"Solusi: Buka jendela pendaftaran pada periode akademik sebelum membuka pendaftaran ini\n"
+"Solusi: Buka jendela pendaftaran pada periode akademik sebelum membuka "
+"pendaftaran ini\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/models/school_enrollment.py:0
@@ -550,13 +593,15 @@ msgid ""
 "Context: Set Homeroom academic term\n"
 "Database ID: %s\n"
 "Problem: Academic Term '%s' does not belong to Academic Year '%s'\n"
-"Solution: Select an Academic Term that belongs to the selected Academic Year\n"
+"Solution: Select an Academic Term that belongs to the selected Academic "
+"Year\n"
 msgstr ""
 "\n"
 "Konteks: Atur periode akademik Rombel\n"
 "ID Database: %s\n"
 "Masalah: Periode Akademik '%s' tidak termasuk Tahun Ajaran '%s'\n"
-"Solusi: Pilih Periode Akademik yang termasuk dalam Tahun Ajaran yang dipilih\n"
+"Solusi: Pilih Periode Akademik yang termasuk dalam Tahun Ajaran yang "
+"dipilih\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/models/school_homeroom.py:0
@@ -566,13 +611,16 @@ msgid ""
 "Context: Set Homeroom grade class\n"
 "Database ID: %s\n"
 "Problem: Grade Class '%s' does not match the selected Grade/School\n"
-"Solution: Select a Grade Class that belongs to the selected Grade and School\n"
+"Solution: Select a Grade Class that belongs to the selected Grade and "
+"School\n"
 msgstr ""
 "\n"
 "Konteks: Atur kelas tingkat Rombel\n"
 "ID Database: %s\n"
-"Masalah: Kelas Tingkat '%s' tidak sesuai dengan Tingkat/Sekolah yang dipilih\n"
-"Solusi: Pilih Kelas Tingkat yang termasuk dalam Tingkat dan Sekolah yang dipilih\n"
+"Masalah: Kelas Tingkat '%s' tidak sesuai dengan Tingkat/Sekolah yang "
+"dipilih\n"
+"Solusi: Pilih Kelas Tingkat yang termasuk dalam Tingkat dan Sekolah yang "
+"dipilih\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/models/school_academic_term.py:0
@@ -666,13 +714,15 @@ msgid ""
 "Context: Set enrollment academic term\n"
 "Database ID: %s\n"
 "Problem: Academic Term '%s' does not belong to Academic Year '%s'\n"
-"Solution: Select an Academic Term that belongs to the selected Academic Year\n"
+"Solution: Select an Academic Term that belongs to the selected Academic "
+"Year\n"
 msgstr ""
 "\n"
 "Konteks: Atur periode akademik pendaftaran\n"
 "ID Database: %s\n"
 "Masalah: Periode Akademik '%s' tidak termasuk Tahun Ajaran '%s'\n"
-"Solusi: Pilih Periode Akademik yang termasuk dalam Tahun Ajaran yang dipilih\n"
+"Solusi: Pilih Periode Akademik yang termasuk dalam Tahun Ajaran yang "
+"dipilih\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/models/school_enrollment.py:0
@@ -682,13 +732,16 @@ msgid ""
 "Context: Set enrollment grade class\n"
 "Database ID: %s\n"
 "Problem: Grade Class '%s' does not match the selected Grade/School\n"
-"Solution: Select a Grade Class that belongs to the selected Grade and School\n"
+"Solution: Select a Grade Class that belongs to the selected Grade and "
+"School\n"
 msgstr ""
 "\n"
 "Konteks: Atur kelas tingkat pendaftaran\n"
 "ID Database: %s\n"
-"Masalah: Kelas Tingkat '%s' tidak sesuai dengan Tingkat/Sekolah yang dipilih\n"
-"Solusi: Pilih Kelas Tingkat yang termasuk dalam Tingkat dan Sekolah yang dipilih\n"
+"Masalah: Kelas Tingkat '%s' tidak sesuai dengan Tingkat/Sekolah yang "
+"dipilih\n"
+"Solusi: Pilih Kelas Tingkat yang termasuk dalam Tingkat dan Sekolah yang "
+"dipilih\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/models/school_homeroom_teacher_change.py:0
@@ -737,8 +790,10 @@ msgstr ""
 "\n"
 "Konteks: Atur tanggal efektif penggantian wali kelas\n"
 "ID Database: %s\n"
-"Masalah: Tanggal Efektif %s setelah hari ini, sebelum awal periode akademik, atau tidak setelah awal periode guru saat ini\n"
-"Solusi: Pilih Tanggal Efektif yang tidak di masa depan, berada dalam periode akademik, dan setelah periode guru saat ini\n"
+"Masalah: Tanggal Efektif %s setelah hari ini, sebelum awal periode akademik, "
+"atau tidak setelah awal periode guru saat ini\n"
+"Solusi: Pilih Tanggal Efektif yang tidak di masa depan, berada dalam periode "
+"akademik, dan setelah periode guru saat ini\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/models/school.py:0
@@ -764,13 +819,15 @@ msgid ""
 "Context: Update payment term\n"
 "Database ID: %s\n"
 "Problem: Payment term '%s' is locked and cannot be modified\n"
-"Solution: Use a Payment Term Amendment or Transfer document instead of editing this one\n"
+"Solution: Use a Payment Term Amendment or Transfer document instead of "
+"editing this one\n"
 msgstr ""
 "\n"
 "Konteks: Perbarui termin pembayaran\n"
 "ID Database: %s\n"
 "Masalah: Termin pembayaran '%s' terkunci dan tidak dapat diubah\n"
-"Solusi: Gunakan dokumen Perubahan Termin Pembayaran atau Transfer Termin Pembayaran, bukan mengubah yang ini\n"
+"Solusi: Gunakan dokumen Perubahan Termin Pembayaran atau Transfer Termin "
+"Pembayaran, bukan mengubah yang ini\n"
 
 #. module: ssi_school
 #: code:addons/ssi_school/models/school_enrollment_payment_term_detail.py:0
@@ -780,13 +837,15 @@ msgid ""
 "Context: Update payment term detail\n"
 "Database ID: %s\n"
 "Problem: Payment term detail '%s' is locked and cannot be modified\n"
-"Solution: Use a Payment Term Amendment or Transfer document instead of editing this one\n"
+"Solution: Use a Payment Term Amendment or Transfer document instead of "
+"editing this one\n"
 msgstr ""
 "\n"
 "Konteks: Perbarui detail termin pembayaran\n"
 "ID Database: %s\n"
 "Masalah: Detail termin pembayaran '%s' terkunci dan tidak dapat diubah\n"
-"Solusi: Gunakan dokumen Perubahan Termin Pembayaran atau Transfer Termin Pembayaran, bukan mengubah yang ini\n"
+"Solusi: Gunakan dokumen Perubahan Termin Pembayaran atau Transfer Termin "
+"Pembayaran, bukan mengubah yang ini\n"
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__customer_invoice_id
@@ -822,13 +881,15 @@ msgstr "- %s: periode akademik/sekolah/tingkat tidak sama dengan sumber"
 #: code:addons/ssi_school/wizards/school_enrollment_create_due_invoice.py:0
 #, python-format
 msgid "- %s: not allowed to create due invoice (check state/policy)"
-msgstr "- %s: tidak diizinkan membuat faktur jatuh tempo (periksa status/kebijakan)"
+msgstr ""
+"- %s: tidak diizinkan membuat faktur jatuh tempo (periksa status/kebijakan)"
 
 #. module: ssi_school
 #: code:addons/ssi_school/wizards/school_enrollment_copy_payment_term.py:0
 #, python-format
 msgid "- %s: not allowed to receive payment terms (check state/policy)"
-msgstr "- %s: tidak diizinkan menerima termin pembayaran (periksa status/kebijakan)"
+msgstr ""
+"- %s: tidak diizinkan menerima termin pembayaran (periksa status/kebijakan)"
 
 #. module: ssi_school
 #: model:school_grade,name:ssi_school.school_grade10_type
@@ -852,7 +913,9 @@ msgstr "Tingkat 1 (demo)"
 
 #. module: ssi_school
 #: model:school_academic_year,name:ssi_school.school_academic_year1
-msgid "2026 (demo)"
+#, fuzzy
+#| msgid "2026 (demo)"
+msgid "2027 (demo)"
 msgstr "Tahun Ajaran 2026 (demo)"
 
 #. module: ssi_school
@@ -914,8 +977,11 @@ msgstr "<span class=\"o_stat_text\">Guru</span>"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__payment_template_id
-msgid "A payment template that can be applied to auto-populate the billing terms."
-msgstr "Templat pembayaran yang dapat diterapkan untuk mengisi otomatis termin penagihan."
+msgid ""
+"A payment template that can be applied to auto-populate the billing terms."
+msgstr ""
+"Templat pembayaran yang dapat diterapkan untuk mengisi otomatis termin "
+"penagihan."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student__blood_type
@@ -924,7 +990,8 @@ msgstr "Golongan darah ABO siswa, disinkronkan dari kontak."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__blood_type
-msgid "ABO blood type of the teacher, synchronized from the employee's home address."
+msgid ""
+"ABO blood type of the teacher, synchronized from the employee's home address."
 msgstr "Golongan darah ABO guru, disinkronkan dari alamat rumah karyawan."
 
 #. module: ssi_school
@@ -999,8 +1066,12 @@ msgstr "Tanggal akuntansi diwarisi dari pendaftaran induk."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__recognition_date
-msgid "Accounting date of the Revenue Recognition entry, taken from the end date of the enrollment's own Academic Term."
-msgstr "Tanggal akuntansi entri Pengakuan Pendapatan, diambil dari tanggal selesai Periode Akademik milik pendaftaran."
+msgid ""
+"Accounting date of the Revenue Recognition entry, taken from the end date of "
+"the enrollment's own Academic Term."
+msgstr ""
+"Tanggal akuntansi entri Pengakuan Pendapatan, diambil dari tanggal selesai "
+"Periode Akademik milik pendaftaran."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school__message_needaction
@@ -1218,18 +1289,32 @@ msgstr "Jumlah"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_paid
-msgid "Amount already realized on the invoiced payment terms that are neither cancelled nor voided. It includes every credit reconciled to the invoices: payments received, deductions, and other credits."
-msgstr "Jumlah yang sudah direalisasikan pada termin pembayaran yang difaktur dan tidak dibatalkan maupun dialihkan. Termasuk setiap kredit yang direkonsiliasi ke faktur: pembayaran yang diterima, potongan, dan kredit lainnya."
+msgid ""
+"Amount already realized on the invoiced payment terms that are neither "
+"cancelled nor voided. It includes every credit reconciled to the invoices: "
+"payments received, deductions, and other credits."
+msgstr ""
+"Jumlah yang sudah direalisasikan pada termin pembayaran yang difaktur dan "
+"tidak dibatalkan maupun dialihkan. Termasuk setiap kredit yang "
+"direkonsiliasi ke faktur: pembayaran yang diterima, potongan, dan kredit "
+"lainnya."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_payment
-msgid "Amount reconciled to the invoices of the counted payment terms from bank or cash journals. Credit notes, write-offs, and other journals are not counted as payments."
-msgstr "Jumlah yang direkonsiliasi ke faktur dari termin pembayaran yang dihitung, berasal dari jurnal bank atau kas. Nota kredit, penghapusan piutang, dan jurnal lainnya tidak dihitung sebagai pembayaran."
+msgid ""
+"Amount reconciled to the invoices of the counted payment terms from bank or "
+"cash journals. Credit notes, write-offs, and other journals are not counted "
+"as payments."
+msgstr ""
+"Jumlah yang direkonsiliasi ke faktur dari termin pembayaran yang dihitung, "
+"berasal dari jurnal bank atau kas. Nota kredit, penghapusan piutang, dan "
+"jurnal lainnya tidak dihitung sebagai pembayaran."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_outstanding
 msgid "Amount the student still has to pay: Residual minus Deduction Pending."
-msgstr "Jumlah yang masih harus dibayar siswa: Sisa dikurangi Potongan Tertunda."
+msgstr ""
+"Jumlah yang masih harus dibayar siswa: Sisa dikurangi Potongan Tertunda."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term_detail__analytic_account_id
@@ -1320,28 +1405,53 @@ msgstr "Konfirmasi Otomatis Faktur Pelanggan"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__product_summary_ids
-msgid "Automatically maintained summary of all payment term details grouped by product. Recomputed on every change to payment terms or their detail lines."
-msgstr "Ringkasan detail termin pembayaran yang dikelola otomatis, dikelompokkan per produk. Dihitung ulang setiap ada perubahan pada termin pembayaran atau baris detailnya."
+msgid ""
+"Automatically maintained summary of all payment term details grouped by "
+"product. Recomputed on every change to payment terms or their detail lines."
+msgstr ""
+"Ringkasan detail termin pembayaran yang dikelola otomatis, dikelompokkan per "
+"produk. Dihitung ulang setiap ada perubahan pada termin pembayaran atau "
+"baris detailnya."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_academic_term__first_term
-msgid "Automatically set to True if this semester/term is the first within the academic year."
-msgstr "Otomatis bernilai True jika periode ini adalah yang pertama dalam tahun ajaran."
+msgid ""
+"Automatically set to True if this semester/term is the first within the "
+"academic year."
+msgstr ""
+"Otomatis bernilai True jika periode ini adalah yang pertama dalam tahun "
+"ajaran."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_academic_term__last_term
-msgid "Automatically set to True if this semester/term is the last within the academic year."
-msgstr "Otomatis bernilai True jika periode ini adalah yang terakhir dalam tahun ajaran."
+msgid ""
+"Automatically set to True if this semester/term is the last within the "
+"academic year."
+msgstr ""
+"Otomatis bernilai True jika periode ini adalah yang terakhir dalam tahun "
+"ajaran."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term_detail__locked
-msgid "Automatically set to True when the enrollment is opened. Locked detail lines can no longer be edited or deleted; changes go through a Payment Term Amendment or Transfer document."
-msgstr "Otomatis bernilai True saat pendaftaran dibuka. Baris detail yang terkunci tidak dapat lagi diubah atau dihapus; perubahan dilakukan melalui dokumen Perubahan Termin Pembayaran atau Transfer Termin Pembayaran."
+msgid ""
+"Automatically set to True when the enrollment is opened. Locked detail lines "
+"can no longer be edited or deleted; changes go through a Payment Term "
+"Amendment or Transfer document."
+msgstr ""
+"Otomatis bernilai True saat pendaftaran dibuka. Baris detail yang terkunci "
+"tidak dapat lagi diubah atau dihapus; perubahan dilakukan melalui dokumen "
+"Perubahan Termin Pembayaran atau Transfer Termin Pembayaran."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__locked
-msgid "Automatically set to True when the enrollment is opened. Locked payment terms can no longer be edited or deleted; changes go through a Payment Term Amendment or Transfer document."
-msgstr "Otomatis bernilai True saat pendaftaran dibuka. Termin pembayaran yang terkunci tidak dapat lagi diubah atau dihapus; perubahan dilakukan melalui dokumen Perubahan Termin Pembayaran atau Transfer Termin Pembayaran."
+msgid ""
+"Automatically set to True when the enrollment is opened. Locked payment "
+"terms can no longer be edited or deleted; changes go through a Payment Term "
+"Amendment or Transfer document."
+msgstr ""
+"Otomatis bernilai True saat pendaftaran dibuka. Termin pembayaran yang "
+"terkunci tidak dapat lagi diubah atau dihapus; perubahan dilakukan melalui "
+"dokumen Perubahan Termin Pembayaran atau Transfer Termin Pembayaran."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_grade_class__available_seat
@@ -1368,7 +1478,8 @@ msgstr "Rekening bank siswa, dikelola melalui kontak yang terhubung."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__bank_ids
-msgid "Bank accounts of the teacher, managed through the employee's home address."
+msgid ""
+"Bank accounts of the teacher, managed through the employee's home address."
 msgstr "Rekening bank guru, dikelola melalui alamat rumah karyawan."
 
 #. module: ssi_school
@@ -1378,13 +1489,32 @@ msgstr "Penagihan"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_fee_analysis__term_state
-msgid "Billing status of the payment term: Draft = enrollment still in draft/confirm, Uninvoiced = enrollment open/done but no customer invoice yet, Invoiced = customer invoice created, Manually Controlled = managed manually, Cancelled = enrollment cancelled."
-msgstr "Status penagihan termin pembayaran: Draf = pendaftaran masih draf/konfirmasi, Belum Difaktur = pendaftaran terbuka/selesai tetapi belum ada faktur pelanggan, Difaktur = faktur pelanggan sudah dibuat, Dikendalikan Manual = dikelola secara manual, Dibatalkan = pendaftaran dibatalkan."
+msgid ""
+"Billing status of the payment term: Draft = enrollment still in draft/"
+"confirm, Uninvoiced = enrollment open/done but no customer invoice yet, "
+"Invoiced = customer invoice created, Manually Controlled = managed manually, "
+"Cancelled = enrollment cancelled."
+msgstr ""
+"Status penagihan termin pembayaran: Draf = pendaftaran masih draf/"
+"konfirmasi, Belum Difaktur = pendaftaran terbuka/selesai tetapi belum ada "
+"faktur pelanggan, Difaktur = faktur pelanggan sudah dibuat, Dikendalikan "
+"Manual = dikelola secara manual, Dibatalkan = pendaftaran dibatalkan."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__state
-msgid "Billing status: Draft = enrollment still in draft/confirm, Uninvoiced = enrollment open/done but no customer invoice yet, Invoiced = customer invoice created, Paid = the linked customer invoice is fully paid, Voided = every detail line has had its amount moved to another payment term, Manually Controlled = managed manually, Cancelled = enrollment cancelled."
-msgstr "Status penagihan: Draf = pendaftaran masih draf/konfirmasi, Belum Difaktur = pendaftaran terbuka/selesai tetapi belum ada faktur pelanggan, Difaktur = faktur pelanggan sudah dibuat, Lunas = faktur pelanggan terkait sudah dibayar penuh, Dialihkan = seluruh baris detail sudah dialihkan jumlahnya ke termin pembayaran lain, Dikendalikan Manual = dikelola secara manual, Dibatalkan = pendaftaran dibatalkan."
+msgid ""
+"Billing status: Draft = enrollment still in draft/confirm, Uninvoiced = "
+"enrollment open/done but no customer invoice yet, Invoiced = customer "
+"invoice created, Paid = the linked customer invoice is fully paid, Voided = "
+"every detail line has had its amount moved to another payment term, Manually "
+"Controlled = managed manually, Cancelled = enrollment cancelled."
+msgstr ""
+"Status penagihan: Draf = pendaftaran masih draf/konfirmasi, Belum Difaktur = "
+"pendaftaran terbuka/selesai tetapi belum ada faktur pelanggan, Difaktur = "
+"faktur pelanggan sudah dibuat, Lunas = faktur pelanggan terkait sudah "
+"dibayar penuh, Dialihkan = seluruh baris detail sudah dialihkan jumlahnya ke "
+"termin pembayaran lain, Dikendalikan Manual = dikelola secara manual, "
+"Dibatalkan = pendaftaran dibatalkan."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_student__birth_city
@@ -1447,8 +1577,12 @@ msgstr "Cabang Jakarta"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school__branch_id
-msgid "Branch that oversees this school unit. Leave empty when the unit is directly overseen by the center."
-msgstr "Cabang yang membawahi unit sekolah ini. Kosongkan jika unit langsung dibawahi oleh pusat."
+msgid ""
+"Branch that oversees this school unit. Leave empty when the unit is directly "
+"overseen by the center."
+msgstr ""
+"Cabang yang membawahi unit sekolah ini. Kosongkan jika unit langsung "
+"dibawahi oleh pusat."
 
 #. module: ssi_school
 #: model:ir.actions.act_window,name:ssi_school.school_branch_action
@@ -1628,8 +1762,15 @@ msgstr "Perubahan"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_hr_job__is_teacher
-msgid "Checked when the job family of this job position is one of the teacher job families configured on its company. It follows the current configuration and is never checked for a job position without a company or a job family level."
-msgstr "Dicentang bila rumpun jabatan dari posisi kerja ini termasuk salah satu rumpun jabatan guru yang dikonfigurasi pada perusahaannya. Mengikuti konfigurasi saat ini dan tidak pernah dicentang untuk posisi kerja tanpa perusahaan atau tanpa tingkat rumpun jabatan."
+msgid ""
+"Checked when the job family of this job position is one of the teacher job "
+"families configured on its company. It follows the current configuration and "
+"is never checked for a job position without a company or a job family level."
+msgstr ""
+"Dicentang bila rumpun jabatan dari posisi kerja ini termasuk salah satu "
+"rumpun jabatan guru yang dikonfigurasi pada perusahaannya. Mengikuti "
+"konfigurasi saat ini dan tidak pernah dicentang untuk posisi kerja tanpa "
+"perusahaan atau tanpa tingkat rumpun jabatan."
 
 #. module: ssi_school
 #: model:school_student,name:ssi_school.school_student_7
@@ -1655,7 +1796,8 @@ msgstr "Kota lahir siswa, disinkronkan dari kontak."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__birth_city
-msgid "City of birth of the teacher, synchronized from the employee's home address."
+msgid ""
+"City of birth of the teacher, synchronized from the employee's home address."
 msgstr "Kota lahir guru, disinkronkan dari alamat rumah karyawan."
 
 #. module: ssi_school
@@ -1665,7 +1807,8 @@ msgstr "Kota alamat siswa, disinkronkan dari kontak."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__city_id
-msgid "City of the teacher's address, synchronized from the employee's home address."
+msgid ""
+"City of the teacher's address, synchronized from the employee's home address."
 msgstr "Kota alamat guru, disinkronkan dari alamat rumah karyawan."
 
 #. module: ssi_school
@@ -1834,8 +1977,12 @@ msgstr "Data kontak ibu siswa."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school__partner_id
-msgid "Contact that holds the identity of this school, such as its address. Leave empty when not needed."
-msgstr "Kontak yang menyimpan identitas sekolah ini, seperti alamatnya. Biarkan kosong bila tidak diperlukan."
+msgid ""
+"Contact that holds the identity of this school, such as its address. Leave "
+"empty when not needed."
+msgstr ""
+"Kontak yang menyimpan identitas sekolah ini, seperti alamatnya. Biarkan "
+"kosong bila tidak diperlukan."
 
 #. module: ssi_school
 #: model:ir.actions.act_window,name:ssi_school.school_enrollment_wizard_copy_payment_term_action
@@ -1863,7 +2010,9 @@ msgstr "Negara lahir siswa, disinkronkan dari kontak."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__birth_country_id
-msgid "Country of birth of the teacher, synchronized from the employee's home address."
+msgid ""
+"Country of birth of the teacher, synchronized from the employee's home "
+"address."
 msgstr "Negara lahir guru, disinkronkan dari alamat rumah karyawan."
 
 #. module: ssi_school
@@ -1873,7 +2022,9 @@ msgstr "Negara alamat siswa, disinkronkan dari kontak."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__country_id
-msgid "Country of the teacher's address, synchronized from the employee's home address."
+msgid ""
+"Country of the teacher's address, synchronized from the employee's home "
+"address."
 msgstr "Negara alamat guru, disinkronkan dari alamat rumah karyawan."
 
 #. module: ssi_school
@@ -1995,18 +2146,28 @@ msgstr "Jenis Tingkat Saat Ini"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student__age
-msgid "Current age of the student, computed live from the contact's date of birth."
-msgstr "Usia siswa saat ini, dihitung secara langsung dari tanggal lahir pada kontak."
+msgid ""
+"Current age of the student, computed live from the contact's date of birth."
+msgstr ""
+"Usia siswa saat ini, dihitung secara langsung dari tanggal lahir pada kontak."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__age
-msgid "Current age of the teacher, computed live from the employee's home address date of birth."
-msgstr "Usia guru saat ini, dihitung secara langsung dari tanggal lahir pada alamat rumah karyawan."
+msgid ""
+"Current age of the teacher, computed live from the employee's home address "
+"date of birth."
+msgstr ""
+"Usia guru saat ini, dihitung secara langsung dari tanggal lahir pada alamat "
+"rumah karyawan."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student__state
-msgid "Current status of the student, from waiting for enrollment to actively enrolled, graduated, or exited."
-msgstr "Status siswa saat ini, mulai dari menunggu pendaftaran hingga aktif terdaftar, lulus, atau keluar."
+msgid ""
+"Current status of the student, from waiting for enrollment to actively "
+"enrolled, graduated, or exited."
+msgstr ""
+"Status siswa saat ini, mulai dari menunggu pendaftaran hingga aktif "
+"terdaftar, lulus, atau keluar."
 
 #. module: ssi_school
 #: model:ir.model,name:ssi_school.model_customer_invoice
@@ -2028,13 +2189,21 @@ msgstr "Jenis Faktur Pelanggan"
 #. module: ssi_school
 #: code:addons/ssi_school/models/school_enrollment_payment_term.py:0
 #, python-format
-msgid "Customer invoice %(number)s (total %(amount)s, state %(state)s) of payment term %(term)s was force deleted by %(user)s."
-msgstr "Faktur pelanggan %(number)s (total %(amount)s, status %(state)s) pada termin pembayaran %(term)s dihapus paksa oleh %(user)s."
+msgid ""
+"Customer invoice %(number)s (total %(amount)s, state %(state)s) of payment "
+"term %(term)s was force deleted by %(user)s."
+msgstr ""
+"Faktur pelanggan %(number)s (total %(amount)s, status %(state)s) pada termin "
+"pembayaran %(term)s dihapus paksa oleh %(user)s."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template__customer_invoice_type_id
-msgid "Customer invoice type used for every customer invoice generated from the payment terms of an enrollment that uses this template."
-msgstr "Jenis faktur pelanggan yang digunakan untuk setiap faktur pelanggan yang dibuat dari termin pembayaran pendaftaran yang menggunakan templat ini."
+msgid ""
+"Customer invoice type used for every customer invoice generated from the "
+"payment terms of an enrollment that uses this template."
+msgstr ""
+"Jenis faktur pelanggan yang digunakan untuk setiap faktur pelanggan yang "
+"dibuat dari termin pembayaran pendaftaran yang menggunakan templat ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__date
@@ -2068,7 +2237,8 @@ msgstr "Tanggal lahir siswa, disinkronkan dari kontak."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__birthdate_date
-msgid "Date of birth of the teacher, synchronized from the employee's home address."
+msgid ""
+"Date of birth of the teacher, synchronized from the employee's home address."
 msgstr "Tanggal lahir guru, disinkronkan dari alamat rumah karyawan."
 
 #. module: ssi_school
@@ -2109,18 +2279,28 @@ msgstr "Bawaan"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template__recognition_journal_id
-msgid "Default journal for the Revenue Recognition entry, copied into the enrollment when this template is selected."
-msgstr "Jurnal bawaan untuk entri Pengakuan Pendapatan, disalin ke pendaftaran saat templat ini dipilih."
+msgid ""
+"Default journal for the Revenue Recognition entry, copied into the "
+"enrollment when this template is selected."
+msgstr ""
+"Jurnal bawaan untuk entri Pengakuan Pendapatan, disalin ke pendaftaran saat "
+"templat ini dipilih."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template__receivable_account_id
-msgid "Default receivable account copied into the enrollment when this template is selected."
-msgstr "Akun piutang bawaan yang disalin ke pendaftaran saat templat ini dipilih."
+msgid ""
+"Default receivable account copied into the enrollment when this template is "
+"selected."
+msgstr ""
+"Akun piutang bawaan yang disalin ke pendaftaran saat templat ini dipilih."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template__journal_id
-msgid "Default receivable journal copied into the enrollment when this template is selected."
-msgstr "Jurnal piutang bawaan yang disalin ke pendaftaran saat templat ini dipilih."
+msgid ""
+"Default receivable journal copied into the enrollment when this template is "
+"selected."
+msgstr ""
+"Jurnal piutang bawaan yang disalin ke pendaftaran saat templat ini dipilih."
 
 #. module: ssi_school
 #: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_payment_term_view_tree
@@ -2136,7 +2316,9 @@ msgstr "Deskripsi"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template_term_detail__name
-msgid "Description or label of the fee. Automatically populated from the product name."
+msgid ""
+"Description or label of the fee. Automatically populated from the product "
+"name."
 msgstr "Deskripsi atau label biaya. Otomatis diisi dari nama produk."
 
 #. module: ssi_school
@@ -2219,7 +2401,9 @@ msgstr "Nama Tampilan"
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_grade_type__sequence
 msgid "Display order of the grade type. Lower values appear first in the list."
-msgstr "Urutan tampilan jenis tingkat. Nilai lebih kecil ditampilkan lebih dulu dalam daftar."
+msgstr ""
+"Urutan tampilan jenis tingkat. Nilai lebih kecil ditampilkan lebih dulu "
+"dalam daftar."
 
 #. module: ssi_school
 #: model:ir.model.fields.selection,name:ssi_school.selection__school_enrollment_payment_template__product_selection_method__domain
@@ -2262,8 +2446,12 @@ msgstr "Termin Draf"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_wizard_copy_payment_term__target_enrollment_ids
-msgid "Draft enrollments selected from the list view that will receive the copied payment terms."
-msgstr "Pendaftaran draf yang dipilih dari tampilan daftar dan akan menerima termin pembayaran yang disalin."
+msgid ""
+"Draft enrollments selected from the list view that will receive the copied "
+"payment terms."
+msgstr ""
+"Pendaftaran draf yang dipilih dari tampilan daftar dan akan menerima termin "
+"pembayaran yang disalin."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__drop_out_ok
@@ -2312,18 +2500,33 @@ msgstr "Duplikat Termin"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template_term__date_invoice_duration_id
-msgid "Duration applied to the enrollment date to compute the estimated invoice date of this term. Leave empty to skip auto-computing the estimated invoice date."
-msgstr "Durasi yang diterapkan pada tanggal pendaftaran untuk menghitung estimasi tanggal faktur termin ini. Kosongkan untuk melewati perhitungan otomatis estimasi tanggal faktur."
+msgid ""
+"Duration applied to the enrollment date to compute the estimated invoice "
+"date of this term. Leave empty to skip auto-computing the estimated invoice "
+"date."
+msgstr ""
+"Durasi yang diterapkan pada tanggal pendaftaran untuk menghitung estimasi "
+"tanggal faktur termin ini. Kosongkan untuk melewati perhitungan otomatis "
+"estimasi tanggal faktur."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template_term__date_due_duration_id
-msgid "Duration applied to this term's estimated invoice date to compute its estimated due date. Leave empty to skip auto-computing the estimated due date."
-msgstr "Durasi yang diterapkan pada estimasi tanggal faktur termin ini untuk menghitung estimasi tanggal jatuh temponya. Kosongkan untuk melewati perhitungan otomatis estimasi tanggal jatuh tempo."
+msgid ""
+"Duration applied to this term's estimated invoice date to compute its "
+"estimated due date. Leave empty to skip auto-computing the estimated due "
+"date."
+msgstr ""
+"Durasi yang diterapkan pada estimasi tanggal faktur termin ini untuk "
+"menghitung estimasi tanggal jatuh temponya. Kosongkan untuk melewati "
+"perhitungan otomatis estimasi tanggal jatuh tempo."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_wizard_create_due_invoice__date_start
-msgid "Earliest estimated invoice date to process. Leave empty for no lower bound."
-msgstr "Estimasi tanggal faktur paling awal yang akan diproses. Kosongkan untuk tanpa batas bawah."
+msgid ""
+"Earliest estimated invoice date to process. Leave empty for no lower bound."
+msgstr ""
+"Estimasi tanggal faktur paling awal yang akan diproses. Kosongkan untuk "
+"tanpa batas bawah."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_homeroom_teacher_change__date_effective
@@ -2358,7 +2561,8 @@ msgstr "Alamat email siswa, disinkronkan dari kontak."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__email
-msgid "Email address of the teacher, synchronized from the employee's home address."
+msgid ""
+"Email address of the teacher, synchronized from the employee's home address."
 msgstr "Alamat email guru, disinkronkan dari alamat rumah karyawan."
 
 #. module: ssi_school
@@ -2509,7 +2713,8 @@ msgstr "Suku siswa, disinkronkan dari kontak."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__ethnicity_id
-msgid "Ethnicity of the teacher, synchronized from the employee's home address."
+msgid ""
+"Ethnicity of the teacher, synchronized from the employee's home address."
 msgstr "Suku guru, disinkronkan dari alamat rumah karyawan."
 
 #. module: ssi_school
@@ -2529,13 +2734,21 @@ msgstr "Program Keahlian"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_grade_class__expertise_concentration
-msgid "Expertise concentration of this class, used by vocational schools. Leave empty when not applicable."
-msgstr "Konsentrasi keahlian kelas ini, digunakan oleh sekolah kejuruan. Biarkan kosong bila tidak berlaku."
+msgid ""
+"Expertise concentration of this class, used by vocational schools. Leave "
+"empty when not applicable."
+msgstr ""
+"Konsentrasi keahlian kelas ini, digunakan oleh sekolah kejuruan. Biarkan "
+"kosong bila tidak berlaku."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_grade_class__expertise_program
-msgid "Expertise program of this class, used by vocational schools. Leave empty when not applicable."
-msgstr "Program keahlian kelas ini, digunakan oleh sekolah kejuruan. Biarkan kosong bila tidak berlaku."
+msgid ""
+"Expertise program of this class, used by vocational schools. Leave empty "
+"when not applicable."
+msgstr ""
+"Program keahlian kelas ini, digunakan oleh sekolah kejuruan. Biarkan kosong "
+"bila tidak berlaku."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__fail_ok
@@ -2577,7 +2790,8 @@ msgstr "Akun Akhir"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_revenue_recognition_line__credit_account_id
-msgid "Final Account of the originating detail, credited by this Recognition Line."
+msgid ""
+"Final Account of the originating detail, credited by this Recognition Line."
 msgstr "Akun akhir dari detail asal, dikreditkan oleh baris Pengakuan ini."
 
 #. module: ssi_school
@@ -2685,8 +2899,12 @@ msgstr "Hapus Paksa Faktur"
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom__note
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom_teacher_change__note
 #: model:ir.model.fields,help:ssi_school.field_school_student_mutation__note
-msgid "Free-form note attached to the document, used for any additional remarks or information related to the transaction."
-msgstr "Catatan bebas yang dilampirkan pada dokumen, digunakan untuk keterangan atau informasi tambahan terkait transaksi."
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr ""
+"Catatan bebas yang dilampirkan pada dokumen, digunakan untuk keterangan atau "
+"informasi tambahan terkait transaksi."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_student__gender
@@ -2767,8 +2985,12 @@ msgstr "Jenis Tingkat"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student_mutation__allowed_destination_grade_class_ids
-msgid "Grade classes eligible as mutation destination: same grade and school as the enrollment, excluding the source class."
-msgstr "Kelas tingkat yang memenuhi syarat sebagai tujuan mutasi: tingkat dan sekolah yang sama dengan pendaftaran, tidak termasuk kelas asal."
+msgid ""
+"Grade classes eligible as mutation destination: same grade and school as the "
+"enrollment, excluding the source class."
+msgstr ""
+"Kelas tingkat yang memenuhi syarat sebagai tujuan mutasi: tingkat dan "
+"sekolah yang sama dengan pendaftaran, tidak termasuk kelas asal."
 
 #. module: ssi_school
 #: model:ir.ui.menu,name:ssi_school.school_grade_menu
@@ -2887,8 +3109,12 @@ msgstr "Riwayat Wali Kelas"
 #. module: ssi_school
 #: code:addons/ssi_school/models/school_homeroom_teacher_change.py:0
 #, python-format
-msgid "Homeroom teacher changed from %(old)s to %(new)s, effective %(date)s (document %(doc)s)."
-msgstr "Wali kelas diganti dari %(old)s menjadi %(new)s, berlaku efektif %(date)s (dokumen %(doc)s)."
+msgid ""
+"Homeroom teacher changed from %(old)s to %(new)s, effective %(date)s "
+"(document %(doc)s)."
+msgstr ""
+"Wali kelas diganti dari %(old)s menjadi %(new)s, berlaku efektif %(date)s "
+"(dokumen %(doc)s)."
 
 #. module: ssi_school
 #: model:ir.actions.act_window,name:ssi_school.school_homeroom_action
@@ -2898,8 +3124,12 @@ msgstr "Rombel"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template__product_selection_method
-msgid "How the allowed products for this template's fee lines are determined: a manual list, a search domain, or Python code."
-msgstr "Cara menentukan produk yang diizinkan pada baris biaya templat ini: daftar manual, domain pencarian, atau kode Python."
+msgid ""
+"How the allowed products for this template's fee lines are determined: a "
+"manual list, a search domain, or Python code."
+msgstr ""
+"Cara menentukan produk yang diizinkan pada baris biaya templat ini: daftar "
+"manual, domain pencarian, atau kode Python."
 
 #. module: ssi_school
 #: model:school_grade_class,name:ssi_school.school_grade_class1
@@ -3091,33 +3321,63 @@ msgstr "Jika dicentang, beberapa pesan mengalami kesalahan pengiriman."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template__revenue_recognition
-msgid "If enabled, enrollments using this template post one journal entry when they reach Done, moving the amount of every invoiced payment term detail that carries a Final Account from its temporary account to that Final Account."
-msgstr "Jika diaktifkan, pendaftaran yang menggunakan templat ini membukukan satu entri jurnal saat mencapai status Selesai, memindahkan jumlah setiap detail termin pembayaran yang difaktur dan memiliki Akun Akhir dari akun sementaranya ke Akun Akhir tersebut."
+msgid ""
+"If enabled, enrollments using this template post one journal entry when they "
+"reach Done, moving the amount of every invoiced payment term detail that "
+"carries a Final Account from its temporary account to that Final Account."
+msgstr ""
+"Jika diaktifkan, pendaftaran yang menggunakan templat ini membukukan satu "
+"entri jurnal saat mencapai status Selesai, memindahkan jumlah setiap detail "
+"termin pembayaran yang difaktur dan memiliki Akun Akhir dari akun "
+"sementaranya ke Akun Akhir tersebut."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template__auto_confirm_customer_invoice
-msgid "If enabled, the customer invoice created from a payment term is immediately confirmed instead of being left in draft."
-msgstr "Jika diaktifkan, faktur pelanggan yang dibuat dari termin pembayaran langsung dikonfirmasi, tidak dibiarkan dalam status draf."
+msgid ""
+"If enabled, the customer invoice created from a payment term is immediately "
+"confirmed instead of being left in draft."
+msgstr ""
+"Jika diaktifkan, faktur pelanggan yang dibuat dari termin pembayaran "
+"langsung dikonfirmasi, tidak dibiarkan dalam status draf."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__auto_confirm_customer_invoice
-msgid "If enabled, the customer invoice created from a payment term of this enrollment is immediately confirmed instead of being left in draft."
-msgstr "Jika diaktifkan, faktur pelanggan yang dibuat dari termin pembayaran pendaftaran ini langsung dikonfirmasi, tidak dibiarkan dalam status draf."
+msgid ""
+"If enabled, the customer invoice created from a payment term of this "
+"enrollment is immediately confirmed instead of being left in draft."
+msgstr ""
+"Jika diaktifkan, faktur pelanggan yang dibuat dari termin pembayaran "
+"pendaftaran ini langsung dikonfirmasi, tidak dibiarkan dalam status draf."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__manually_control
-msgid "If enabled, this billing term is managed manually and does not require a customer invoice."
-msgstr "Jika diaktifkan, termin penagihan ini dikelola secara manual dan tidak memerlukan faktur pelanggan."
+msgid ""
+"If enabled, this billing term is managed manually and does not require a "
+"customer invoice."
+msgstr ""
+"Jika diaktifkan, termin penagihan ini dikelola secara manual dan tidak "
+"memerlukan faktur pelanggan."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__revenue_recognition
-msgid "If enabled, this enrollment posts one journal entry when it reaches Done, moving the amount of every invoiced payment term detail that carries a Final Account from its temporary account to that Final Account."
-msgstr "Jika diaktifkan, pendaftaran ini membukukan satu entri jurnal saat mencapai status Selesai, memindahkan jumlah setiap detail termin pembayaran yang difaktur dan memiliki Akun Akhir dari akun sementaranya ke Akun Akhir tersebut."
+msgid ""
+"If enabled, this enrollment posts one journal entry when it reaches Done, "
+"moving the amount of every invoiced payment term detail that carries a Final "
+"Account from its temporary account to that Final Account."
+msgstr ""
+"Jika diaktifkan, pendaftaran ini membukukan satu entri jurnal saat mencapai "
+"status Selesai, memindahkan jumlah setiap detail termin pembayaran yang "
+"difaktur dan memiliki Akun Akhir dari akun sementaranya ke Akun Akhir "
+"tersebut."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template__is_default
-msgid "If enabled, this template is used automatically when a Homeroom generates enrollments matching its Academic Term/School/Grade scope."
-msgstr "Jika diaktifkan, templat ini digunakan otomatis saat Rombel membuat pendaftaran yang sesuai dengan cakupan Periode Akademik/Sekolah/Tingkatnya."
+msgid ""
+"If enabled, this template is used automatically when a Homeroom generates "
+"enrollments matching its Academic Term/School/Grade scope."
+msgstr ""
+"Jika diaktifkan, templat ini digunakan otomatis saat Rombel membuat "
+"pendaftaran yang sesuai dengan cakupan Periode Akademik/Sekolah/Tingkatnya."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_student__image_1920
@@ -3132,13 +3392,23 @@ msgstr "Dalam Proses"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student__is_transfer_in
-msgid "Indicates that this student transferred in from another school, and may therefore be enrolled directly into any grade of any term, regardless of the computed current/next grade."
-msgstr "Menandakan bahwa siswa ini pindah masuk dari sekolah lain, sehingga dapat didaftarkan langsung ke tingkat mana pun pada periode mana pun, terlepas dari tingkat saat ini/berikutnya yang dihitung."
+msgid ""
+"Indicates that this student transferred in from another school, and may "
+"therefore be enrolled directly into any grade of any term, regardless of the "
+"computed current/next grade."
+msgstr ""
+"Menandakan bahwa siswa ini pindah masuk dari sekolah lain, sehingga dapat "
+"didaftarkan langsung ke tingkat mana pun pada periode mana pun, terlepas "
+"dari tingkat saat ini/berikutnya yang dihitung."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__last_term
-msgid "Indicates whether this is the last term of the academic year, derived from the term data."
-msgstr "Menandakan apakah ini periode terakhir dalam tahun ajaran, diturunkan dari data periode."
+msgid ""
+"Indicates whether this is the last term of the academic year, derived from "
+"the term data."
+msgstr ""
+"Menandakan apakah ini periode terakhir dalam tahun ajaran, diturunkan dari "
+"data periode."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_student__initial_grade_id
@@ -3203,13 +3473,23 @@ msgstr "Posisi Kerja"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_res_config_settings__teacher_job_family_ids
-msgid "Job families whose job positions are treated as teacher positions in the selected company."
-msgstr "Rumpun jabatan yang posisi kerjanya diperlakukan sebagai posisi guru pada perusahaan yang dipilih."
+msgid ""
+"Job families whose job positions are treated as teacher positions in the "
+"selected company."
+msgstr ""
+"Rumpun jabatan yang posisi kerjanya diperlakukan sebagai posisi guru pada "
+"perusahaan yang dipilih."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_res_company__teacher_job_family_ids
-msgid "Job families whose job positions are treated as teacher positions in this company. A job position is flagged as teacher when its job family level belongs to one of these job families."
-msgstr "Rumpun jabatan yang posisi kerjanya diperlakukan sebagai posisi guru pada perusahaan ini. Sebuah posisi kerja ditandai sebagai guru bila tingkat rumpun jabatannya termasuk salah satu rumpun jabatan ini."
+msgid ""
+"Job families whose job positions are treated as teacher positions in this "
+"company. A job position is flagged as teacher when its job family level "
+"belongs to one of these job families."
+msgstr ""
+"Rumpun jabatan yang posisi kerjanya diperlakukan sebagai posisi guru pada "
+"perusahaan ini. Sebuah posisi kerja ditandai sebagai guru bila tingkat "
+"rumpun jabatannya termasuk salah satu rumpun jabatan ini."
 
 #. module: ssi_school
 #: model:school_student,name:ssi_school.school_student_6
@@ -3223,8 +3503,13 @@ msgstr "Entri jurnal Pengakuan Pendapatan dari pendaftaran induk."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__recognition_move_id
-msgid "Journal entry that moved the recognized amounts to their Final Accounts, created when this enrollment reaches Done with Revenue Recognition enabled."
-msgstr "Entri jurnal yang memindahkan jumlah yang diakui ke Akun Akhirnya masing-masing, dibuat saat pendaftaran ini mencapai status Selesai dengan Pengakuan Pendapatan aktif."
+msgid ""
+"Journal entry that moved the recognized amounts to their Final Accounts, "
+"created when this enrollment reaches Done with Revenue Recognition enabled."
+msgstr ""
+"Entri jurnal yang memindahkan jumlah yang diakui ke Akun Akhirnya masing-"
+"masing, dibuat saat pendaftaran ini mencapai status Selesai dengan Pengakuan "
+"Pendapatan aktif."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_revenue_recognition_line__name
@@ -3349,8 +3634,11 @@ msgstr "Terakhir Diperbarui pada"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_wizard_create_due_invoice__date_end
-msgid "Latest estimated invoice date to process. Leave empty to process up to today."
-msgstr "Estimasi tanggal faktur paling akhir yang akan diproses. Kosongkan untuk memproses hingga hari ini."
+msgid ""
+"Latest estimated invoice date to process. Leave empty to process up to today."
+msgstr ""
+"Estimasi tanggal faktur paling akhir yang akan diproses. Kosongkan untuk "
+"memproses hingga hari ini."
 
 #. module: ssi_school
 #: model:school_student,name:ssi_school.school_student_4
@@ -3359,8 +3647,12 @@ msgstr "Latifah Ismail (demo)"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template__term_ids
-msgid "List of payment periods in this template that will be applied to the enrollment."
-msgstr "Daftar periode pembayaran dalam templat ini yang akan diterapkan pada pendaftaran."
+msgid ""
+"List of payment periods in this template that will be applied to the "
+"enrollment."
+msgstr ""
+"Daftar periode pembayaran dalam templat ini yang akan diterapkan pada "
+"pendaftaran."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_academic_year__term_ids
@@ -3369,13 +3661,21 @@ msgstr "Daftar periode yang termasuk dalam tahun ajaran ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__allowed_student_ids
-msgid "List of students eligible for selection in this enrollment, computed based on the selected grade and term."
-msgstr "Daftar siswa yang memenuhi syarat untuk dipilih dalam pendaftaran ini, dihitung berdasarkan tingkat dan periode yang dipilih."
+msgid ""
+"List of students eligible for selection in this enrollment, computed based "
+"on the selected grade and term."
+msgstr ""
+"Daftar siswa yang memenuhi syarat untuk dipilih dalam pendaftaran ini, "
+"dihitung berdasarkan tingkat dan periode yang dipilih."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom__allowed_student_ids
-msgid "List of students eligible to be added as candidates for this Homeroom, computed from the selected school, grade, and term."
-msgstr "Daftar siswa yang memenuhi syarat untuk ditambahkan sebagai calon Rombel ini, dihitung dari sekolah, tingkat, dan periode yang dipilih."
+msgid ""
+"List of students eligible to be added as candidates for this Homeroom, "
+"computed from the selected school, grade, and term."
+msgstr ""
+"Daftar siswa yang memenuhi syarat untuk ditambahkan sebagai calon Rombel "
+"ini, dihitung dari sekolah, tingkat, dan periode yang dipilih."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_payment_term__locked
@@ -3436,7 +3736,8 @@ msgstr "Dikendalikan Manual"
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template__product_ids
 msgid "Manually selected products allowed on this template's fee lines."
-msgstr "Produk yang dipilih secara manual dan diizinkan pada baris biaya templat ini."
+msgstr ""
+"Produk yang dipilih secara manual dan diizinkan pada baris biaya templat ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_student__marital
@@ -3451,7 +3752,8 @@ msgstr "Status pernikahan siswa, disinkronkan dari kontak."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__marital
-msgid "Marital status of the teacher, synchronized from the employee's home address."
+msgid ""
+"Marital status of the teacher, synchronized from the employee's home address."
 msgstr "Status pernikahan guru, disinkronkan dari alamat rumah karyawan."
 
 #. module: ssi_school
@@ -3516,8 +3818,12 @@ msgstr ""
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_grade_class__capacity
-msgid "Maximum number of students this class can hold. Leave at 0 for unlimited capacity (no enrollment cap is enforced)."
-msgstr "Jumlah maksimum siswa yang dapat ditampung kelas ini. Isi 0 untuk kapasitas tanpa batas (tidak ada batas pendaftaran yang diberlakukan)."
+msgid ""
+"Maximum number of students this class can hold. Leave at 0 for unlimited "
+"capacity (no enrollment cap is enforced)."
+msgstr ""
+"Jumlah maksimum siswa yang dapat ditampung kelas ini. Isi 0 untuk kapasitas "
+"tanpa batas (tidak ada batas pendaftaran yang diberlakukan)."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school__message_has_error
@@ -3585,7 +3891,8 @@ msgstr "Nomor seluler siswa, disinkronkan dari kontak."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__mobile
-msgid "Mobile number of the teacher, synchronized from the employee's home address."
+msgid ""
+"Mobile number of the teacher, synchronized from the employee's home address."
 msgstr "Nomor seluler guru, disinkronkan dari alamat rumah karyawan."
 
 #. module: ssi_school
@@ -3639,8 +3946,12 @@ msgstr "NUPTK"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__nuptk
-msgid "NUPTK (Nomor Unik Pendidik dan Tenaga Kependidikan) of the teacher, synchronized from the employee's home address."
-msgstr "NUPTK (Nomor Unik Pendidik dan Tenaga Kependidikan) guru, disinkronkan dari alamat rumah karyawan."
+msgid ""
+"NUPTK (Nomor Unik Pendidik dan Tenaga Kependidikan) of the teacher, "
+"synchronized from the employee's home address."
+msgstr ""
+"NUPTK (Nomor Unik Pendidik dan Tenaga Kependidikan) guru, disinkronkan dari "
+"alamat rumah karyawan."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school__name
@@ -3672,13 +3983,17 @@ msgstr "Nama termin pembayaran baru yang akan dibuat."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__name
-msgid "Name of the payment period, e.g. 'Registration Fee' or 'Monthly Tuition'."
-msgstr "Nama periode pembayaran, misalnya 'Biaya Pendaftaran' atau 'SPP Bulanan'."
+msgid ""
+"Name of the payment period, e.g. 'Registration Fee' or 'Monthly Tuition'."
+msgstr ""
+"Nama periode pembayaran, misalnya 'Biaya Pendaftaran' atau 'SPP Bulanan'."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template_term__name
-msgid "Name of the payment period, e.g. 'Registration Fee' or 'Tuition Semester 1'."
-msgstr "Nama periode pembayaran, misalnya 'Biaya Pendaftaran' atau 'SPP Semester 1'."
+msgid ""
+"Name of the payment period, e.g. 'Registration Fee' or 'Tuition Semester 1'."
+msgstr ""
+"Nama periode pembayaran, misalnya 'Biaya Pendaftaran' atau 'SPP Semester 1'."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student__origin_school
@@ -3688,8 +4003,20 @@ msgstr "Nama sekolah asal siswa pindahan ini."
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_res_partner__nisn
 #: model:ir.model.fields,help:ssi_school.field_res_users__nisn
-msgid "National student number (Nomor Induk Siswa Nasional) of this contact, stored as an ID number record under the NISN category. Emptying this field archives the related ID number record instead of deleting it, so the history is preserved. When the contact already has more than one ID number under the NISN category, writing through this field is rejected with a validation error and the ID Numbers tab must be used instead."
-msgstr "Nomor Induk Siswa Nasional (NISN) dari kontak ini, disimpan sebagai catatan nomor ID dalam kategori NISN. Mengosongkan kolom ini mengarsipkan catatan nomor ID terkait, bukan menghapusnya, sehingga riwayatnya tetap tersimpan. Jika kontak sudah memiliki lebih dari satu nomor ID dalam kategori NISN, penulisan melalui kolom ini ditolak dengan galat validasi dan tab Nomor ID harus digunakan sebagai gantinya."
+msgid ""
+"National student number (Nomor Induk Siswa Nasional) of this contact, stored "
+"as an ID number record under the NISN category. Emptying this field archives "
+"the related ID number record instead of deleting it, so the history is "
+"preserved. When the contact already has more than one ID number under the "
+"NISN category, writing through this field is rejected with a validation "
+"error and the ID Numbers tab must be used instead."
+msgstr ""
+"Nomor Induk Siswa Nasional (NISN) dari kontak ini, disimpan sebagai catatan "
+"nomor ID dalam kategori NISN. Mengosongkan kolom ini mengarsipkan catatan "
+"nomor ID terkait, bukan menghapusnya, sehingga riwayatnya tetap tersimpan. "
+"Jika kontak sudah memiliki lebih dari satu nomor ID dalam kategori NISN, "
+"penulisan melalui kolom ini ditolak dengan galat validasi dan tab Nomor ID "
+"harus digunakan sebagai gantinya."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_student__nationality_id
@@ -3704,7 +4031,8 @@ msgstr "Kewarganegaraan siswa, disinkronkan dari kontak."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__nationality_id
-msgid "Nationality of the teacher, synchronized from the employee's home address."
+msgid ""
+"Nationality of the teacher, synchronized from the employee's home address."
 msgstr "Kewarganegaraan guru, disinkronkan dari alamat rumah karyawan."
 
 #. module: ssi_school
@@ -3810,8 +4138,22 @@ msgstr "Belum Ada Pembayaran"
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_res_partner__nuptk
 #: model:ir.model.fields,help:ssi_school.field_res_users__nuptk
-msgid "Nomor Unik Pendidik dan Tenaga Kependidikan (NUPTK), the unique number of an educator or education staff member, stored as an ID number record under the NUPTK category. Emptying this field archives the related ID number record instead of deleting it, so the history is preserved. When the contact already has more than one ID number under the NUPTK category, writing through this field is rejected with a validation error and the ID Numbers tab must be used instead."
-msgstr "Nomor Unik Pendidik dan Tenaga Kependidikan (NUPTK), nomor unik seorang pendidik atau tenaga kependidikan, disimpan sebagai catatan nomor ID dengan kategori NUPTK. Mengosongkan field ini akan mengarsipkan catatan nomor ID terkait dan tidak menghapusnya, sehingga riwayatnya tetap terjaga. Bila kontak sudah memiliki lebih dari satu nomor ID dengan kategori NUPTK, penulisan melalui field ini ditolak dengan galat validasi dan tab Nomor ID harus digunakan."
+msgid ""
+"Nomor Unik Pendidik dan Tenaga Kependidikan (NUPTK), the unique number of an "
+"educator or education staff member, stored as an ID number record under the "
+"NUPTK category. Emptying this field archives the related ID number record "
+"instead of deleting it, so the history is preserved. When the contact "
+"already has more than one ID number under the NUPTK category, writing "
+"through this field is rejected with a validation error and the ID Numbers "
+"tab must be used instead."
+msgstr ""
+"Nomor Unik Pendidik dan Tenaga Kependidikan (NUPTK), nomor unik seorang "
+"pendidik atau tenaga kependidikan, disimpan sebagai catatan nomor ID dengan "
+"kategori NUPTK. Mengosongkan field ini akan mengarsipkan catatan nomor ID "
+"terkait dan tidak menghapusnya, sehingga riwayatnya tetap terjaga. Bila "
+"kontak sudah memiliki lebih dari satu nomor ID dengan kategori NUPTK, "
+"penulisan melalui field ini ditolak dengan galat validasi dan tab Nomor ID "
+"harus digunakan."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school__note
@@ -3932,8 +4274,12 @@ msgstr "Jumlah unit sekolah yang dibawahi oleh cabang ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_grade_class__student_count
-msgid "Number of students currently actively enrolled (enrollment state Open) in this class."
-msgstr "Jumlah siswa yang saat ini aktif terdaftar (status pendaftaran Terbuka) di kelas ini."
+msgid ""
+"Number of students currently actively enrolled (enrollment state Open) in "
+"this class."
+msgstr ""
+"Jumlah siswa yang saat ini aktif terdaftar (status pendaftaran Terbuka) di "
+"kelas ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom__candidate_count
@@ -3981,8 +4327,12 @@ msgstr "Dalam proses"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__recognition_line_ids
-msgid "One debit/credit pair per invoiced payment term detail released by the Revenue Recognition entry."
-msgstr "Satu pasangan debit/kredit untuk setiap detail termin pembayaran yang difaktur dan dilepaskan oleh entri Pengakuan Pendapatan."
+msgid ""
+"One debit/credit pair per invoiced payment term detail released by the "
+"Revenue Recognition entry."
+msgstr ""
+"Satu pasangan debit/kredit untuk setiap detail termin pembayaran yang "
+"difaktur dan dilepaskan oleh entri Pengakuan Pendapatan."
 
 #. module: ssi_school
 #: model_terms:ir.ui.view,arch_db:ssi_school.school_academic_term_view_form
@@ -4006,28 +4356,44 @@ msgstr "Penjelasan opsional mengenai alasan mutasi kelas ini dilakukan."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_grade__sequence
-msgid "Order of the class level within the education level type. Lower values represent lower grades."
-msgstr "Urutan tingkat kelas dalam jenis jenjang pendidikan. Nilai lebih kecil mewakili tingkat yang lebih rendah."
+msgid ""
+"Order of the class level within the education level type. Lower values "
+"represent lower grades."
+msgstr ""
+"Urutan tingkat kelas dalam jenis jenjang pendidikan. Nilai lebih kecil "
+"mewakili tingkat yang lebih rendah."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template_term_detail__sequence
 msgid "Order of the line within the payment period. Lower values appear first."
-msgstr "Urutan baris dalam periode pembayaran. Nilai lebih kecil ditampilkan lebih dulu."
+msgstr ""
+"Urutan baris dalam periode pembayaran. Nilai lebih kecil ditampilkan lebih "
+"dulu."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term_wizard_duplicate__sequence
-msgid "Order of the new payment term within the enrollment. Lower values appear first."
-msgstr "Urutan termin pembayaran baru dalam pendaftaran. Nilai lebih kecil ditampilkan lebih dulu."
+msgid ""
+"Order of the new payment term within the enrollment. Lower values appear "
+"first."
+msgstr ""
+"Urutan termin pembayaran baru dalam pendaftaran. Nilai lebih kecil "
+"ditampilkan lebih dulu."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__sequence
-msgid "Order of the payment period within the enrollment. Lower values appear first."
-msgstr "Urutan periode pembayaran dalam pendaftaran. Nilai lebih kecil ditampilkan lebih dulu."
+msgid ""
+"Order of the payment period within the enrollment. Lower values appear first."
+msgstr ""
+"Urutan periode pembayaran dalam pendaftaran. Nilai lebih kecil ditampilkan "
+"lebih dulu."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template_term__sequence
-msgid "Order of the payment period within the template. Lower values appear first."
-msgstr "Urutan periode pembayaran dalam templat. Nilai lebih kecil ditampilkan lebih dulu."
+msgid ""
+"Order of the payment period within the template. Lower values appear first."
+msgstr ""
+"Urutan periode pembayaran dalam templat. Nilai lebih kecil ditampilkan lebih "
+"dulu."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_student__origin_school
@@ -4051,8 +4417,14 @@ msgstr "Belum Dilunasi"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_residual
-msgid "Outstanding amount still to be paid, i.e. the total amount minus the settled amount. It still includes the Deduction Pending that has not been deducted from the invoices yet."
-msgstr "Jumlah yang masih harus dibayar, yaitu jumlah total dikurangi jumlah yang sudah diselesaikan. Masih termasuk Potongan Tertunda yang belum dipotong dari faktur."
+msgid ""
+"Outstanding amount still to be paid, i.e. the total amount minus the settled "
+"amount. It still includes the Deduction Pending that has not been deducted "
+"from the invoices yet."
+msgstr ""
+"Jumlah yang masih harus dibayar, yaitu jumlah total dikurangi jumlah yang "
+"sudah diselesaikan. Masih termasuk Potongan Tertunda yang belum dipotong "
+"dari faktur."
 
 #. module: ssi_school
 #: model:ir.model.fields.selection,name:ssi_school.selection__school_enrollment__payment_status__paid
@@ -4064,8 +4436,13 @@ msgstr "Lunas"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_deducted
-msgid "Part of the deduction that is already reconciled to the invoices of this enrollment. Filled by the extension modules through the ``_get_amount_deducted`` hook."
-msgstr "Bagian potongan yang sudah direkonsiliasi ke faktur pendaftaran ini. Diisi oleh modul ekstensi melalui hook ``_get_amount_deducted``."
+msgid ""
+"Part of the deduction that is already reconciled to the invoices of this "
+"enrollment. Filled by the extension modules through the "
+"``_get_amount_deducted`` hook."
+msgstr ""
+"Bagian potongan yang sudah direkonsiliasi ke faktur pendaftaran ini. Diisi "
+"oleh modul ekstensi melalui hook ``_get_amount_deducted``."
 
 #. module: ssi_school
 #: model:ir.model.fields.selection,name:ssi_school.selection__school_enrollment__payment_status__partial
@@ -4159,8 +4536,12 @@ msgstr "Termin Pembayaran"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__payment_status
-msgid "Payment status derived from the realized amounts of the payment terms that are neither cancelled nor voided."
-msgstr "Status pembayaran diturunkan dari jumlah realisasi termin pembayaran yang tidak dibatalkan maupun dialihkan."
+msgid ""
+"Payment status derived from the realized amounts of the payment terms that "
+"are neither cancelled nor voided."
+msgstr ""
+"Status pembayaran diturunkan dari jumlah realisasi termin pembayaran yang "
+"tidak dibatalkan maupun dialihkan."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__amount_payment
@@ -4191,7 +4572,8 @@ msgstr "Nomor telepon siswa, disinkronkan dari kontak."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__phone
-msgid "Phone number of the teacher, synchronized from the employee's home address."
+msgid ""
+"Phone number of the teacher, synchronized from the employee's home address."
 msgstr "Nomor telepon guru, disinkronkan dari alamat rumah karyawan."
 
 #. module: ssi_school
@@ -4204,18 +4586,27 @@ msgstr "Templat Kebijakan"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__create_invoice_ok
-msgid "Policy that determines whether invoices may be created for payment terms that are due, via the Create Due Invoice wizard."
-msgstr "Kebijakan yang menentukan apakah faktur boleh dibuat untuk termin pembayaran yang jatuh tempo, melalui wizard Buat Faktur Jatuh Tempo."
+msgid ""
+"Policy that determines whether invoices may be created for payment terms "
+"that are due, via the Create Due Invoice wizard."
+msgstr ""
+"Kebijakan yang menentukan apakah faktur boleh dibuat untuk termin pembayaran "
+"yang jatuh tempo, melalui wizard Buat Faktur Jatuh Tempo."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__copy_payment_term_ok
-msgid "Policy that determines whether payment terms may be copied into this enrollment."
-msgstr "Kebijakan yang menentukan apakah termin pembayaran boleh disalin ke pendaftaran ini."
+msgid ""
+"Policy that determines whether payment terms may be copied into this "
+"enrollment."
+msgstr ""
+"Kebijakan yang menentukan apakah termin pembayaran boleh disalin ke "
+"pendaftaran ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__drop_out_ok
 msgid "Policy that determines whether the Drop Out action button is visible."
-msgstr "Kebijakan yang menentukan apakah tombol tindakan Putus Sekolah terlihat."
+msgstr ""
+"Kebijakan yang menentukan apakah tombol tindakan Putus Sekolah terlihat."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__fail_ok
@@ -4229,7 +4620,8 @@ msgstr "Kebijakan yang menentukan apakah tombol Isi Acak terlihat."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom__generate_enrollments_ok
-msgid "Policy that determines whether the Generate Enrollments button is visible."
+msgid ""
+"Policy that determines whether the Generate Enrollments button is visible."
 msgstr "Kebijakan yang menentukan apakah tombol Buat Pendaftaran terlihat."
 
 #. module: ssi_school
@@ -4244,13 +4636,22 @@ msgstr "Kebijakan yang menentukan apakah tombol tindakan Lulus terlihat."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__force_delete_term_ok
-msgid "Policy that determines whether the customer invoice of an invoiced or paid payment term may be force deleted, whatever the invoice state."
-msgstr "Kebijakan yang menentukan apakah faktur pelanggan pada termin pembayaran yang sudah difakturkan atau dibayar boleh dihapus paksa, apa pun status fakturnya."
+msgid ""
+"Policy that determines whether the customer invoice of an invoiced or paid "
+"payment term may be force deleted, whatever the invoice state."
+msgstr ""
+"Kebijakan yang menentukan apakah faktur pelanggan pada termin pembayaran "
+"yang sudah difakturkan atau dibayar boleh dihapus paksa, apa pun status "
+"fakturnya."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_unrealized
-msgid "Portion of this term still outstanding on the linked customer invoice. Zero when the term has no customer invoice yet."
-msgstr "Bagian termin ini yang masih belum dilunasi pada faktur pelanggan terkait. Nol jika termin belum memiliki faktur pelanggan."
+msgid ""
+"Portion of this term still outstanding on the linked customer invoice. Zero "
+"when the term has no customer invoice yet."
+msgstr ""
+"Bagian termin ini yang masih belum dilunasi pada faktur pelanggan terkait. "
+"Nol jika termin belum memiliki faktur pelanggan."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student__zip
@@ -4259,7 +4660,9 @@ msgstr "Kode pos alamat siswa, disinkronkan dari kontak."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__zip
-msgid "Postal code of the teacher's address, synchronized from the employee's home address."
+msgid ""
+"Postal code of the teacher's address, synchronized from the employee's home "
+"address."
 msgstr "Kode pos alamat guru, disinkronkan dari alamat rumah karyawan."
 
 #. module: ssi_school
@@ -4337,12 +4740,15 @@ msgstr "Produk"
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term_detail__allowed_product_ids
 msgid "Products allowed on this line, per the enrollment's payment template."
-msgstr "Produk yang diizinkan pada baris ini, sesuai templat pembayaran pendaftaran."
+msgstr ""
+"Produk yang diizinkan pada baris ini, sesuai templat pembayaran pendaftaran."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template_term_detail__allowed_product_ids
-msgid "Products allowed on this line, per the template's Product Configuration."
-msgstr "Produk yang diizinkan pada baris ini, sesuai Konfigurasi Produk templat."
+msgid ""
+"Products allowed on this line, per the template's Product Configuration."
+msgstr ""
+"Produk yang diizinkan pada baris ini, sesuai Konfigurasi Produk templat."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__promote_to_grade_id
@@ -4356,7 +4762,9 @@ msgstr "Provinsi alamat siswa, disinkronkan dari kontak."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__state_id
-msgid "Province/state of the teacher's address, synchronized from the employee's home address."
+msgid ""
+"Province/state of the teacher's address, synchronized from the employee's "
+"home address."
 msgstr "Provinsi alamat guru, disinkronkan dari alamat rumah karyawan."
 
 #. module: ssi_school
@@ -4367,7 +4775,9 @@ msgstr "Kode Python"
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template__product_python_code
 msgid "Python code that sets `result` to the allowed product recordset."
-msgstr "Kode Python yang menetapkan `result` ke kumpulan rekaman produk yang diizinkan."
+msgstr ""
+"Kode Python yang menetapkan `result` ke kumpulan rekaman produk yang "
+"diizinkan."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_fee_analysis__uom_quantity
@@ -4480,8 +4890,12 @@ msgstr "Agama guru, disinkronkan dari alamat rumah karyawan."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_grade_class__available_seat
-msgid "Remaining seats in this class (Capacity minus Student Count). Not meaningful when Capacity is 0 (unlimited)."
-msgstr "Sisa kursi di kelas ini (Kapasitas dikurangi Jumlah Siswa). Tidak bermakna jika Kapasitas 0 (tanpa batas)."
+msgid ""
+"Remaining seats in this class (Capacity minus Student Count). Not meaningful "
+"when Capacity is 0 (unlimited)."
+msgstr ""
+"Sisa kursi di kelas ini (Kapasitas dikurangi Jumlah Siswa). Tidak bermakna "
+"jika Kapasitas 0 (tanpa batas)."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom__seat_available
@@ -4495,8 +4909,12 @@ msgstr "Ganti"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_wizard_copy_payment_term__mode
-msgid "Replace: delete existing payment terms on each target before copying. Add: append source terms to each target's existing terms."
-msgstr "Ganti: hapus termin pembayaran yang ada pada setiap tujuan sebelum menyalin. Tambah: tambahkan termin sumber ke termin yang sudah ada pada setiap tujuan."
+msgid ""
+"Replace: delete existing payment terms on each target before copying. Add: "
+"append source terms to each target's existing terms."
+msgstr ""
+"Ganti: hapus termin pembayaran yang ada pada setiap tujuan sebelum menyalin. "
+"Tambah: tambahkan termin sumber ke termin yang sudah ada pada setiap tujuan."
 
 #. module: ssi_school
 #: model_terms:ir.ui.view,arch_db:ssi_school.school_homeroom_teacher_change_view_form
@@ -4567,7 +4985,8 @@ msgid ""
 msgstr ""
 "Kebijakan mulai ulang persetujuan\n"
 "\n"
-"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang Persetujuan'"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang "
+"Persetujuan'"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__restart_ok
@@ -4591,13 +5010,29 @@ msgstr "Pengakuan Pendapatan"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template_term_detail__final_account_id
-msgid "Revenue account this fee line is recognized to once the enrollment finishes and Revenue Recognition posts, auto-filled from the product's account configuration for Final Usage. Left empty, the resulting detail line is never recognized -- e.g. a deposit/holding fee."
-msgstr "Akun pendapatan tempat baris biaya ini diakui setelah pendaftaran selesai dan Pengakuan Pendapatan dibukukan, diisi otomatis dari konfigurasi akun produk untuk Penggunaan Akhir. Jika dikosongkan, detail yang dihasilkan tidak pernah diakui -- misalnya biaya deposit/tahan."
+msgid ""
+"Revenue account this fee line is recognized to once the enrollment finishes "
+"and Revenue Recognition posts, auto-filled from the product's account "
+"configuration for Final Usage. Left empty, the resulting detail line is "
+"never recognized -- e.g. a deposit/holding fee."
+msgstr ""
+"Akun pendapatan tempat baris biaya ini diakui setelah pendaftaran selesai "
+"dan Pengakuan Pendapatan dibukukan, diisi otomatis dari konfigurasi akun "
+"produk untuk Penggunaan Akhir. Jika dikosongkan, detail yang dihasilkan "
+"tidak pernah diakui -- misalnya biaya deposit/tahan."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term_detail__final_account_id
-msgid "Revenue account this line is recognized to once the enrollment finishes and Revenue Recognition posts, auto-filled from the product's account configuration for Final Usage. Left empty, this line is never recognized -- e.g. a deposit/holding fee."
-msgstr "Akun pendapatan tempat baris ini diakui setelah pendaftaran selesai dan Pengakuan Pendapatan dibukukan, diisi otomatis dari konfigurasi akun produk untuk Penggunaan Akhir. Jika dikosongkan, baris ini tidak pernah diakui -- misalnya biaya deposit/tahan."
+msgid ""
+"Revenue account this line is recognized to once the enrollment finishes and "
+"Revenue Recognition posts, auto-filled from the product's account "
+"configuration for Final Usage. Left empty, this line is never recognized -- "
+"e.g. a deposit/holding fee."
+msgstr ""
+"Akun pendapatan tempat baris ini diakui setelah pendaftaran selesai dan "
+"Pengakuan Pendapatan dibukukan, diisi otomatis dari konfigurasi akun produk "
+"untuk Penggunaan Akhir. Jika dikosongkan, baris ini tidak pernah diakui -- "
+"misalnya biaya deposit/tahan."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment__reviewer_id
@@ -4614,7 +5049,9 @@ msgstr "Golongan darah rhesus siswa, disinkronkan dari kontak."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__blood_type_rhesus
-msgid "Rhesus blood type of the teacher, synchronized from the employee's home address."
+msgid ""
+"Rhesus blood type of the teacher, synchronized from the employee's home "
+"address."
 msgstr "Golongan darah Rhesus guru, disinkronkan dari alamat rumah karyawan."
 
 #. module: ssi_school
@@ -4799,7 +5236,8 @@ msgstr "Sekolah"
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template__product_domain
 msgid "Search domain used to determine allowed products."
-msgstr "Domain pencarian yang digunakan untuk menentukan produk yang diizinkan."
+msgstr ""
+"Domain pencarian yang digunakan untuk menentukan produk yang diizinkan."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_homeroom__seat_available
@@ -4813,7 +5251,9 @@ msgstr "Baris kedua alamat siswa, disinkronkan dari kontak."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__street2
-msgid "Second line of the teacher's address, synchronized from the employee's home address."
+msgid ""
+"Second line of the teacher's address, synchronized from the employee's home "
+"address."
 msgstr "Baris kedua alamat guru, disinkronkan dari alamat rumah karyawan."
 
 #. module: ssi_school
@@ -4823,12 +5263,16 @@ msgstr "Pilih kategori untuk produk saat ini"
 
 #. module: ssi_school
 #: model:school_academic_term,name:ssi_school.school_academic_term1
-msgid "Semester I 2026 (demo)"
+#, fuzzy
+#| msgid "Semester I 2026 (demo)"
+msgid "Semester I 2027 (demo)"
 msgstr "Semester I Tahun 2026 (demo)"
 
 #. module: ssi_school
 #: model:school_academic_term,name:ssi_school.school_academic_term2
-msgid "Semester II 2026 (demo)"
+#, fuzzy
+#| msgid "Semester II 2026 (demo)"
+msgid "Semester II 2027 (demo)"
 msgstr "Semester II Tahun 2026 (demo)"
 
 #. module: ssi_school
@@ -4864,8 +5308,23 @@ msgstr "Setel hasil menjadi Lulus?"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term_detail__voided
-msgid "Set when this line's full amount has been moved to another payment term. A voided line no longer counts toward the term total, is never billed on a customer invoice, and is excluded from product summary and fee analysis; it stays visible on its original term only as a trace of where the amount went. This is not a way to reduce the billed amount -- price_unit keeps its original value. Can only be set through the ORM; this module provides no button/action that enables it."
-msgstr "Diisi saat seluruh jumlah baris ini telah dialihkan ke termin pembayaran lain. Baris yang dialihkan tidak lagi dihitung dalam total termin, tidak pernah ditagihkan pada faktur pelanggan, dan dikecualikan dari ringkasan produk serta analisis biaya; baris tetap terlihat pada termin asalnya hanya sebagai jejak ke mana jumlahnya berpindah. Ini bukan cara untuk mengurangi jumlah yang ditagihkan -- price_unit tetap mempertahankan nilai awalnya. Hanya dapat diatur melalui ORM; modul ini tidak menyediakan tombol/aksi yang mengaktifkannya."
+msgid ""
+"Set when this line's full amount has been moved to another payment term. A "
+"voided line no longer counts toward the term total, is never billed on a "
+"customer invoice, and is excluded from product summary and fee analysis; it "
+"stays visible on its original term only as a trace of where the amount went. "
+"This is not a way to reduce the billed amount -- price_unit keeps its "
+"original value. Can only be set through the ORM; this module provides no "
+"button/action that enables it."
+msgstr ""
+"Diisi saat seluruh jumlah baris ini telah dialihkan ke termin pembayaran "
+"lain. Baris yang dialihkan tidak lagi dihitung dalam total termin, tidak "
+"pernah ditagihkan pada faktur pelanggan, dan dikecualikan dari ringkasan "
+"produk serta analisis biaya; baris tetap terlihat pada termin asalnya hanya "
+"sebagai jejak ke mana jumlahnya berpindah. Ini bukan cara untuk mengurangi "
+"jumlah yang ditagihkan -- price_unit tetap mempertahankan nilai awalnya. "
+"Hanya dapat diatur melalui ORM; modul ini tidak menyediakan tombol/aksi yang "
+"mengaktifkannya."
 
 #. module: ssi_school
 #: model:ir.actions.act_window,name:ssi_school.res_config_settings_action
@@ -4880,28 +5339,54 @@ msgstr "Sudah Diselesaikan"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_other_credit
-msgid "Settled minus Deducted minus Payments Received: credits reconciled to the invoices that are neither deductions nor payments. Normally zero."
-msgstr "Sudah Diselesaikan dikurangi Dipotong dikurangi Pembayaran Diterima: kredit yang direkonsiliasi ke faktur dan bukan potongan maupun pembayaran. Biasanya nol."
+msgid ""
+"Settled minus Deducted minus Payments Received: credits reconciled to the "
+"invoices that are neither deductions nor payments. Normally zero."
+msgstr ""
+"Sudah Diselesaikan dikurangi Dipotong dikurangi Pembayaran Diterima: kredit "
+"yang direkonsiliasi ke faktur dan bukan potongan maupun pembayaran. Biasanya "
+"nol."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_revenue_recognition_line__amount
-msgid "Signed amount moved from the temporary account to the Final Account, copied from the originating customer invoice line's own subtotal."
-msgstr "Jumlah bertanda yang dipindahkan dari akun sementara ke Akun Akhir, disalin dari subtotal baris faktur pelanggan asal."
+msgid ""
+"Signed amount moved from the temporary account to the Final Account, copied "
+"from the originating customer invoice line's own subtotal."
+msgstr ""
+"Jumlah bertanda yang dipindahkan dari akun sementara ke Akun Akhir, disalin "
+"dari subtotal baris faktur pelanggan asal."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student_mutation__source_grade_class_id
-msgid "Snapshot of the enrollment's grade class before mutation, filled automatically when the Enrollment is selected. Kept unchanged after Done as an audit trail of the origin class."
-msgstr "Cuplikan kelas tingkat pendaftaran sebelum mutasi, diisi otomatis saat Pendaftaran dipilih. Tetap tidak berubah setelah Selesai sebagai jejak audit kelas asal."
+msgid ""
+"Snapshot of the enrollment's grade class before mutation, filled "
+"automatically when the Enrollment is selected. Kept unchanged after Done as "
+"an audit trail of the origin class."
+msgstr ""
+"Cuplikan kelas tingkat pendaftaran sebelum mutasi, diisi otomatis saat "
+"Pendaftaran dipilih. Tetap tidak berubah setelah Selesai sebagai jejak audit "
+"kelas asal."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student_mutation__source_homeroom_id
-msgid "Snapshot of the enrollment's homeroom before mutation, filled automatically when the Enrollment is selected. Kept unchanged after Done as an audit trail of the origin homeroom."
-msgstr "Cuplikan wali kelas pendaftaran sebelum mutasi, diisi otomatis saat Pendaftaran dipilih. Tetap tidak berubah setelah Selesai sebagai jejak audit wali kelas asal."
+msgid ""
+"Snapshot of the enrollment's homeroom before mutation, filled automatically "
+"when the Enrollment is selected. Kept unchanged after Done as an audit trail "
+"of the origin homeroom."
+msgstr ""
+"Cuplikan wali kelas pendaftaran sebelum mutasi, diisi otomatis saat "
+"Pendaftaran dipilih. Tetap tidak berubah setelah Selesai sebagai jejak audit "
+"wali kelas asal."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom_teacher_change__old_teacher_id
-msgid "Snapshot of the homeroom teacher of the Homeroom when the document was created. Empty when the Homeroom had no teacher, which makes this document the first assignment."
-msgstr "Cuplikan wali kelas Rombel saat dokumen dibuat. Kosong bila Rombel belum memiliki guru, sehingga dokumen ini menjadi penugasan pertama."
+msgid ""
+"Snapshot of the homeroom teacher of the Homeroom when the document was "
+"created. Empty when the Homeroom had no teacher, which makes this document "
+"the first assignment."
+msgstr ""
+"Cuplikan wali kelas Rombel saat dokumen dibuat. Kosong bila Rombel belum "
+"memiliki guru, sehingga dokumen ini menjadi penugasan pertama."
 
 #. module: ssi_school
 #: model_terms:ir.ui.view,arch_db:ssi_school.school_student_view_form
@@ -4998,7 +5483,9 @@ msgstr "Provinsi lahir siswa, disinkronkan dari kontak."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__birth_state_id
-msgid "State/province of birth of the teacher, synchronized from the employee's home address."
+msgid ""
+"State/province of birth of the teacher, synchronized from the employee's "
+"home address."
 msgstr "Provinsi lahir guru, disinkronkan dari alamat rumah karyawan."
 
 #. module: ssi_school
@@ -5036,8 +5523,12 @@ msgstr ""
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__enrollment_state
-msgid "Status of the owning enrollment, used to control term-level actions such as duplication."
-msgstr "Status pendaftaran pemilik, digunakan untuk mengendalikan tindakan tingkat termin seperti duplikasi."
+msgid ""
+"Status of the owning enrollment, used to control term-level actions such as "
+"duplication."
+msgstr ""
+"Status pendaftaran pemilik, digunakan untuk mengendalikan tindakan tingkat "
+"termin seperti duplikasi."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_student__street
@@ -5058,7 +5549,8 @@ msgstr "Alamat jalan siswa, disinkronkan dari kontak."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_teacher__street
-msgid "Street address of the teacher, synchronized from the employee's home address."
+msgid ""
+"Street address of the teacher, synchronized from the employee's home address."
 msgstr "Alamat jalan guru, disinkronkan dari alamat rumah karyawan."
 
 #. module: ssi_school
@@ -5122,8 +5614,12 @@ msgstr "Siswa"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom__candidate_student_ids
-msgid "Students selected to have a draft enrollment generated under this Homeroom. Fill manually or via the Fill Random action."
-msgstr "Siswa yang dipilih untuk dibuatkan pendaftaran draf di bawah Rombel ini. Isi secara manual atau melalui tindakan Isi Acak."
+msgid ""
+"Students selected to have a draft enrollment generated under this Homeroom. "
+"Fill manually or via the Fill Random action."
+msgstr ""
+"Siswa yang dipilih untuk dibuatkan pendaftaran draf di bawah Rombel ini. Isi "
+"secara manual atau melalui tindakan Isi Acak."
 
 #. module: ssi_school
 #: model:ir.ui.menu,name:ssi_school.menu_subject_configuration
@@ -5133,7 +5629,8 @@ msgstr "Mata Pelajaran & Penilaian"
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_product_summary__uom_quantity
 msgid "Sum of quantities for this product across all payment term details."
-msgstr "Jumlah kuantitas untuk produk ini dari seluruh detail termin pembayaran."
+msgstr ""
+"Jumlah kuantitas untuk produk ini dari seluruh detail termin pembayaran."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_product_summary__amount_tax
@@ -5142,13 +5639,18 @@ msgstr "Jumlah pajak untuk produk ini dari seluruh termin pembayaran."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_product_summary__amount_total
-msgid "Sum of totals (including tax) for this product across all payment terms."
-msgstr "Jumlah total (termasuk pajak) untuk produk ini dari seluruh termin pembayaran."
+msgid ""
+"Sum of totals (including tax) for this product across all payment terms."
+msgstr ""
+"Jumlah total (termasuk pajak) untuk produk ini dari seluruh termin "
+"pembayaran."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_product_summary__amount_untaxed
 msgid "Sum of untaxed subtotals for this product across all payment terms."
-msgstr "Jumlah subtotal sebelum pajak untuk produk ini dari seluruh termin pembayaran."
+msgstr ""
+"Jumlah subtotal sebelum pajak untuk produk ini dari seluruh termin "
+"pembayaran."
 
 #. module: ssi_school
 #: model:ir.model.fields.selection,name:ssi_school.selection__school_student__state__suspended
@@ -5162,8 +5664,12 @@ msgstr "Pendaftaran Tujuan"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom__capacity
-msgid "Target seat capacity for this Homeroom batch. Automatically filled from the selected Grade Class capacity, but can be adjusted."
-msgstr "Target kapasitas kursi untuk batch Rombel ini. Otomatis diisi dari kapasitas Kelas Tingkat yang dipilih, tetapi dapat disesuaikan."
+msgid ""
+"Target seat capacity for this Homeroom batch. Automatically filled from the "
+"selected Grade Class capacity, but can be adjusted."
+msgstr ""
+"Target kapasitas kursi untuk batch Rombel ini. Otomatis diisi dari kapasitas "
+"Kelas Tingkat yang dipilih, tetapi dapat disesuaikan."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_fee_analysis__price_tax
@@ -5264,8 +5770,12 @@ msgstr "Templat"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_revenue_recognition_line__debit_account_id
-msgid "Temporary account already used on the originating customer invoice line, debited by this Recognition Line."
-msgstr "Akun sementara yang sudah digunakan pada baris faktur pelanggan asal, didebet oleh baris Pengakuan ini."
+msgid ""
+"Temporary account already used on the originating customer invoice line, "
+"debited by this Recognition Line."
+msgstr ""
+"Akun sementara yang sudah digunakan pada baris faktur pelanggan asal, "
+"didebet oleh baris Pengakuan ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_fee_analysis__term_name
@@ -5293,8 +5803,12 @@ msgstr "Termin"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom_teacher_history__change_id
-msgid "The Homeroom Teacher Change document that started this period. Empty for the row created when the Homeroom was opened."
-msgstr "Dokumen Penggantian Wali Kelas yang memulai periode ini. Kosong untuk baris yang dibuat saat Rombel dibuka."
+msgid ""
+"The Homeroom Teacher Change document that started this period. Empty for the "
+"row created when the Homeroom was opened."
+msgstr ""
+"Dokumen Penggantian Wali Kelas yang memulai periode ini. Kosong untuk baris "
+"yang dibuat saat Rombel dibuka."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom__teacher_change_ids
@@ -5303,7 +5817,8 @@ msgstr "Dokumen Penggantian Wali Kelas dari Rombel ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__homeroom_id
-msgid "The Homeroom batch this enrollment was generated from or linked to, if any."
+msgid ""
+"The Homeroom batch this enrollment was generated from or linked to, if any."
 msgstr "Batch Rombel tempat pendaftaran ini dibuat atau ditautkan, jika ada."
 
 #. module: ssi_school
@@ -5313,13 +5828,21 @@ msgstr "Rombel tempat baris riwayat ini berada."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom__academic_term_id
-msgid "The academic term for this Homeroom batch. Must belong to the selected Academic Year."
-msgstr "Periode Akademik untuk batch Rombel ini. Harus termasuk dalam Tahun Ajaran yang dipilih."
+msgid ""
+"The academic term for this Homeroom batch. Must belong to the selected "
+"Academic Year."
+msgstr ""
+"Periode Akademik untuk batch Rombel ini. Harus termasuk dalam Tahun Ajaran "
+"yang dipilih."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__academic_term_id
-msgid "The academic term in which the student is enrolled. Must belong to the selected academic year."
-msgstr "Periode Akademik tempat siswa terdaftar. Harus termasuk dalam tahun ajaran yang dipilih."
+msgid ""
+"The academic term in which the student is enrolled. Must belong to the "
+"selected academic year."
+msgstr ""
+"Periode Akademik tempat siswa terdaftar. Harus termasuk dalam tahun ajaran "
+"yang dipilih."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom_teacher_change__academic_term_id
@@ -5338,8 +5861,12 @@ msgstr "Periode Akademik tempat siswa terdaftar."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template__academic_term_id
-msgid "The academic term this template is based on. Leave empty if applicable to all terms."
-msgstr "Periode Akademik yang menjadi dasar templat ini. Kosongkan jika berlaku untuk semua periode."
+msgid ""
+"The academic term this template is based on. Leave empty if applicable to "
+"all terms."
+msgstr ""
+"Periode Akademik yang menjadi dasar templat ini. Kosongkan jika berlaku "
+"untuk semua periode."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom_teacher_change__academic_year_id
@@ -5373,8 +5900,12 @@ msgstr "Tahun ajaran yang menjadi dasar pendaftaran ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__receivable_journal_id
-msgid "The accounting journal used to record receivables for this enrollment payment."
-msgstr "Jurnal akuntansi yang digunakan untuk mencatat piutang pembayaran pendaftaran ini."
+msgid ""
+"The accounting journal used to record receivables for this enrollment "
+"payment."
+msgstr ""
+"Jurnal akuntansi yang digunakan untuk mencatat piutang pembayaran "
+"pendaftaran ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_fee_analysis__currency_id
@@ -5404,8 +5935,12 @@ msgstr "Tingkat kelas untuk batch Rombel ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_grade_class__grade_id
-msgid "The class level for this homeroom, e.g. Grade 1 or Grade 2. Will be reset if the school is changed."
-msgstr "Tingkat kelas untuk wali kelas ini, misalnya Tingkat 1 atau Tingkat 2. Akan diatur ulang jika sekolah diubah."
+msgid ""
+"The class level for this homeroom, e.g. Grade 1 or Grade 2. Will be reset if "
+"the school is changed."
+msgstr ""
+"Tingkat kelas untuk wali kelas ini, misalnya Tingkat 1 atau Tingkat 2. Akan "
+"diatur ulang jika sekolah diubah."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_fee_analysis__grade_id
@@ -5444,13 +5979,18 @@ msgstr "Pendaftaran aktif (status terbuka) saat ini dari siswa ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term_detail__customer_invoice_line_id
-msgid "The customer invoice line linked to this detail, automatically populated when the customer invoice is generated."
-msgstr "Baris faktur pelanggan yang terhubung dengan detail ini, diisi otomatis saat faktur pelanggan dibuat."
+msgid ""
+"The customer invoice line linked to this detail, automatically populated "
+"when the customer invoice is generated."
+msgstr ""
+"Baris faktur pelanggan yang terhubung dengan detail ini, diisi otomatis saat "
+"faktur pelanggan dibuat."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_fee_analysis__customer_invoice_id
 msgid "The customer invoice linked to the payment term, if generated."
-msgstr "Faktur pelanggan yang terhubung dengan termin pembayaran, jika sudah dibuat."
+msgstr ""
+"Faktur pelanggan yang terhubung dengan termin pembayaran, jika sudah dibuat."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__customer_invoice_id
@@ -5459,8 +5999,12 @@ msgstr "Faktur pelanggan yang terhubung dengan periode pembayaran ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__customer_invoice_type_id
-msgid "The customer invoice type used for every customer invoice generated from the payment terms of this enrollment."
-msgstr "Jenis faktur pelanggan yang digunakan untuk setiap faktur pelanggan yang dibuat dari termin pembayaran pendaftaran ini."
+msgid ""
+"The customer invoice type used for every customer invoice generated from the "
+"payment terms of this enrollment."
+msgstr ""
+"Jenis faktur pelanggan yang digunakan untuk setiap faktur pelanggan yang "
+"dibuat dari termin pembayaran pendaftaran ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom__date
@@ -5499,14 +6043,19 @@ msgstr "Jenis jenjang pendidikan tempat tingkat ini termasuk."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school__grade_type_id
-msgid "The education level type used by this school, e.g. Elementary, Junior High, or Senior High School."
-msgstr "Jenis jenjang pendidikan yang digunakan sekolah ini, misalnya SD, SMP, atau SMA."
+msgid ""
+"The education level type used by this school, e.g. Elementary, Junior High, "
+"or Senior High School."
+msgstr ""
+"Jenis jenjang pendidikan yang digunakan sekolah ini, misalnya SD, SMP, atau "
+"SMA."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__grade_type_id
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template__grade_type_id
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom__grade_type_id
-msgid "The education level type, automatically populated from the selected school."
+msgid ""
+"The education level type, automatically populated from the selected school."
 msgstr "Jenis jenjang pendidikan, diisi otomatis dari sekolah yang dipilih."
 
 #. module: ssi_school
@@ -5547,7 +6096,8 @@ msgstr "Pendaftaran tempat baris Pengakuan ini termasuk."
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_wizard_copy_payment_term__source_enrollment_id
 msgid "The enrollment whose payment terms (and detail lines) will be copied."
-msgstr "Pendaftaran yang termin pembayarannya (dan baris detailnya) akan disalin."
+msgstr ""
+"Pendaftaran yang termin pembayarannya (dan baris detailnya) akan disalin."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_academic_term__date_start
@@ -5556,8 +6106,12 @@ msgstr "Tanggal pertama periode ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom_teacher_change__date_effective
-msgid "The first day the new teacher serves as homeroom teacher. It cannot be after today and cannot be before the start of the academic term of the Homeroom."
-msgstr "Hari pertama guru baru bertugas sebagai wali kelas. Tidak boleh setelah hari ini dan tidak boleh sebelum awal periode akademik Rombel."
+msgid ""
+"The first day the new teacher serves as homeroom teacher. It cannot be after "
+"today and cannot be before the start of the academic term of the Homeroom."
+msgstr ""
+"Hari pertama guru baru bertugas sebagai wali kelas. Tidak boleh setelah hari "
+"ini dan tidak boleh sebelum awal periode akademik Rombel."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom_teacher_history__date_start
@@ -5576,8 +6130,12 @@ msgstr "Kelas tingkat Rombel."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student_mutation__destination_grade_class_id
-msgid "The grade class the student will be moved into. Must belong to the same grade and school as the current enrollment."
-msgstr "Kelas tingkat tempat siswa akan dipindahkan. Harus termasuk tingkat dan sekolah yang sama dengan pendaftaran saat ini."
+msgid ""
+"The grade class the student will be moved into. Must belong to the same "
+"grade and school as the current enrollment."
+msgstr ""
+"Kelas tingkat tempat siswa akan dipindahkan. Harus termasuk tingkat dan "
+"sekolah yang sama dengan pendaftaran saat ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom_teacher_change__grade_id
@@ -5586,8 +6144,12 @@ msgstr "Tingkat Rombel."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student_mutation__grade_id
-msgid "The grade of the enrollment being mutated. Mutation only moves the student between grade classes within this same grade."
-msgstr "Tingkat dari pendaftaran yang dimutasi. Mutasi hanya memindahkan siswa antar kelas tingkat dalam tingkat yang sama."
+msgid ""
+"The grade of the enrollment being mutated. Mutation only moves the student "
+"between grade classes within this same grade."
+msgstr ""
+"Tingkat dari pendaftaran yang dimutasi. Mutasi hanya memindahkan siswa antar "
+"kelas tingkat dalam tingkat yang sama."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_grade_class__grade_type_id
@@ -5596,28 +6158,39 @@ msgstr "Jenis tingkat dari sekolah yang dipilih, diisi otomatis."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student__current_grade_type_id
-msgid "The grade type of the student's current grade, derived from the active grade."
-msgstr "Jenis tingkat dari tingkat siswa saat ini, diturunkan dari tingkat aktif."
+msgid ""
+"The grade type of the student's current grade, derived from the active grade."
+msgstr ""
+"Jenis tingkat dari tingkat siswa saat ini, diturunkan dari tingkat aktif."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom__teacher_id
 msgid "The homeroom teacher responsible for this batch, if assigned."
-msgstr "Guru wali kelas yang bertanggung jawab atas batch ini, jika ditugaskan."
+msgstr ""
+"Guru wali kelas yang bertanggung jawab atas batch ini, jika ditugaskan."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template_term_detail__account_id
-msgid "The income account for recording this billing line. Automatically populated from the product's income account."
-msgstr "Akun pendapatan untuk mencatat baris penagihan ini. Diisi otomatis dari akun pendapatan produk."
+msgid ""
+"The income account for recording this billing line. Automatically populated "
+"from the product's income account."
+msgstr ""
+"Akun pendapatan untuk mencatat baris penagihan ini. Diisi otomatis dari akun "
+"pendapatan produk."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student__initial_grade_type_id
-msgid "The initial grade type from the school, automatically populated from school data."
+msgid ""
+"The initial grade type from the school, automatically populated from school "
+"data."
 msgstr "Jenis tingkat awal dari sekolah, diisi otomatis dari data sekolah."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_revenue_recognition_line__payment_term_detail_id
 msgid "The invoiced payment term detail this Recognition Line releases."
-msgstr "Detail termin pembayaran yang difaktur yang dilepaskan oleh baris Pengakuan ini."
+msgstr ""
+"Detail termin pembayaran yang difaktur yang dilepaskan oleh baris Pengakuan "
+"ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_academic_term__date_end
@@ -5626,8 +6199,12 @@ msgstr "Tanggal terakhir periode ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom_teacher_history__date_end
-msgid "The last day the teacher served as homeroom teacher. Empty while the teacher is still the current homeroom teacher."
-msgstr "Hari terakhir guru bertugas sebagai wali kelas. Kosong selama guru masih menjadi wali kelas saat ini."
+msgid ""
+"The last day the teacher served as homeroom teacher. Empty while the teacher "
+"is still the current homeroom teacher."
+msgstr ""
+"Hari terakhir guru bertugas sebagai wali kelas. Kosong selama guru masih "
+"menjadi wali kelas saat ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_academic_year__last_term_id
@@ -5636,13 +6213,21 @@ msgstr "Periode terakhir tahun ajaran, dihitung otomatis."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student__next_grade_id
-msgid "The next grade for the student, automatically computed based on grade ordering and last enrollment result."
-msgstr "Tingkat berikutnya untuk siswa, dihitung otomatis berdasarkan urutan tingkat dan hasil pendaftaran terakhir."
+msgid ""
+"The next grade for the student, automatically computed based on grade "
+"ordering and last enrollment result."
+msgstr ""
+"Tingkat berikutnya untuk siswa, dihitung otomatis berdasarkan urutan tingkat "
+"dan hasil pendaftaran terakhir."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_grade__next_grade_id
-msgid "The next grade in the ordering sequence, automatically computed and updated by the system."
-msgstr "Tingkat berikutnya dalam urutan, dihitung dan diperbarui otomatis oleh sistem."
+msgid ""
+"The next grade in the ordering sequence, automatically computed and updated "
+"by the system."
+msgstr ""
+"Tingkat berikutnya dalam urutan, dihitung dan diperbarui otomatis oleh "
+"sistem."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom__teacher_change_count
@@ -5651,8 +6236,13 @@ msgstr "Jumlah dokumen Penggantian Wali Kelas."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student_mutation__destination_homeroom_id
-msgid "The open Homeroom batch for the destination class, if any. Automatically searched when the Destination Grade Class is selected, but may be left empty if no batch exists."
-msgstr "Batch Rombel yang terbuka untuk kelas tujuan, jika ada. Dicari otomatis saat Kelas Tingkat Tujuan dipilih, tetapi dapat dikosongkan jika tidak ada batch."
+msgid ""
+"The open Homeroom batch for the destination class, if any. Automatically "
+"searched when the Destination Grade Class is selected, but may be left empty "
+"if no batch exists."
+msgstr ""
+"Batch Rombel yang terbuka untuk kelas tujuan, jika ada. Dicari otomatis saat "
+"Kelas Tingkat Tujuan dipilih, tetapi dapat dikosongkan jika tidak ada batch."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template_term__template_id
@@ -5661,18 +6251,23 @@ msgstr "Templat induk yang memiliki periode pembayaran ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__payment_term_ids
-msgid "The payment billing terms that must be settled by the student for this enrollment."
-msgstr "Termin penagihan pembayaran yang harus dilunasi siswa untuk pendaftaran ini."
+msgid ""
+"The payment billing terms that must be settled by the student for this "
+"enrollment."
+msgstr ""
+"Termin penagihan pembayaran yang harus dilunasi siswa untuk pendaftaran ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_fee_analysis__payment_template_id
 msgid "The payment template used to auto-populate billing, if any."
-msgstr "Templat pembayaran yang digunakan untuk mengisi penagihan otomatis, jika ada."
+msgstr ""
+"Templat pembayaran yang digunakan untuk mengisi penagihan otomatis, jika ada."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_fee_analysis__detail_id
 msgid "The payment term detail (fee line) this analysis row represents."
-msgstr "Detail termin pembayaran (baris biaya) yang diwakili oleh baris analisis ini."
+msgstr ""
+"Detail termin pembayaran (baris biaya) yang diwakili oleh baris analisis ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_fee_analysis__term_id
@@ -5686,23 +6281,36 @@ msgstr "Termin pembayaran yang baris detailnya akan disalin ke termin baru."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom__teacher_history_ids
-msgid "The periods in which each teacher served as homeroom teacher of this Homeroom, written by code only."
-msgstr "Periode tiap guru bertugas sebagai wali kelas Rombel ini, hanya ditulis oleh kode."
+msgid ""
+"The periods in which each teacher served as homeroom teacher of this "
+"Homeroom, written by code only."
+msgstr ""
+"Periode tiap guru bertugas sebagai wali kelas Rombel ini, hanya ditulis oleh "
+"kode."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom__grade_class_id
-msgid "The physical homeroom classroom this batch is enrolled into. Must belong to the selected Grade and School."
-msgstr "Ruang kelas wali kelas fisik tempat batch ini didaftarkan. Harus termasuk Tingkat dan Sekolah yang dipilih."
+msgid ""
+"The physical homeroom classroom this batch is enrolled into. Must belong to "
+"the selected Grade and School."
+msgstr ""
+"Ruang kelas wali kelas fisik tempat batch ini didaftarkan. Harus termasuk "
+"Tingkat dan Sekolah yang dipilih."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_grade__previous_grade_id
-msgid "The previous grade in the ordering sequence, automatically computed and updated by the system."
-msgstr "Tingkat sebelumnya dalam urutan, dihitung dan diperbarui otomatis oleh sistem."
+msgid ""
+"The previous grade in the ordering sequence, automatically computed and "
+"updated by the system."
+msgstr ""
+"Tingkat sebelumnya dalam urutan, dihitung dan diperbarui otomatis oleh "
+"sistem."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__pricelist_id
 msgid "The pricelist used to calculate enrollment billing amounts."
-msgstr "Daftar harga yang digunakan untuk menghitung jumlah penagihan pendaftaran."
+msgstr ""
+"Daftar harga yang digunakan untuk menghitung jumlah penagihan pendaftaran."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__pricelist_id
@@ -5734,13 +6342,21 @@ msgstr "Akun piutang yang digunakan untuk mencatat penagihan pendaftaran."
 #: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_payment_term_view_form_embedded
 #: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_payment_term_view_tree
 #: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
-msgid "The reconciliation of this invoice will be undone and the invoice will be deleted. Continue?"
-msgstr "Rekonsiliasi faktur ini akan dibatalkan dan fakturnya akan dihapus. Lanjutkan?"
+msgid ""
+"The reconciliation of this invoice will be undone and the invoice will be "
+"deleted. Continue?"
+msgstr ""
+"Rekonsiliasi faktur ini akan dibatalkan dan fakturnya akan dihapus. "
+"Lanjutkan?"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom_teacher_change__homeroom_id
-msgid "The running Homeroom (state open) whose homeroom teacher will be replaced. A Homeroom without a teacher is allowed."
-msgstr "Rombel yang sedang berjalan (status terbuka) yang wali kelasnya akan diganti. Rombel tanpa guru diperbolehkan."
+msgid ""
+"The running Homeroom (state open) whose homeroom teacher will be replaced. A "
+"Homeroom without a teacher is allowed."
+msgstr ""
+"Rombel yang sedang berjalan (status terbuka) yang wali kelasnya akan "
+"diganti. Rombel tanpa guru diperbolehkan."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom_teacher_change__school_id
@@ -5759,8 +6375,11 @@ msgstr "Sekolah tempat batch Rombel ini termasuk."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template__school_id
-msgid "The school using this template. Leave empty if applicable to all schools."
-msgstr "Sekolah yang menggunakan templat ini. Kosongkan jika berlaku untuk semua sekolah."
+msgid ""
+"The school using this template. Leave empty if applicable to all schools."
+msgstr ""
+"Sekolah yang menggunakan templat ini. Kosongkan jika berlaku untuk semua "
+"sekolah."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_grade_class__school_id
@@ -5774,8 +6393,12 @@ msgstr "Sekolah tempat siswa ini terdaftar."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template__grade_id
-msgid "The specific grade level targeted by this template. Will be reset if the school is changed."
-msgstr "Tingkat spesifik yang menjadi sasaran templat ini. Akan diatur ulang jika sekolah diubah."
+msgid ""
+"The specific grade level targeted by this template. Will be reset if the "
+"school is changed."
+msgstr ""
+"Tingkat spesifik yang menjadi sasaran templat ini. Akan diatur ulang jika "
+"sekolah diubah."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__grade_class_id
@@ -5810,27 +6433,39 @@ msgstr "Hasil akademik siswa pada akhir periode pendaftaran."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__academic_year_result
-msgid "The student's academic result at the end of the enrollment period: Passed, Failed, Drop Out, or Graduate."
-msgstr "Hasil akademik siswa pada akhir periode pendaftaran: Lulus, Gagal, Putus Sekolah, atau Tamat."
+msgid ""
+"The student's academic result at the end of the enrollment period: Passed, "
+"Failed, Drop Out, or Graduate."
+msgstr ""
+"Hasil akademik siswa pada akhir periode pendaftaran: Lulus, Gagal, Putus "
+"Sekolah, atau Tamat."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student__grade_class_id
-msgid "The student's active homeroom class, derived from the active enrollment."
+msgid ""
+"The student's active homeroom class, derived from the active enrollment."
 msgstr "Kelas wali kelas aktif siswa, diturunkan dari pendaftaran aktif."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student__initial_grade_id
-msgid "The student's class when first entering school before having any enrollment history."
-msgstr "Kelas siswa saat pertama kali masuk sekolah sebelum memiliki riwayat pendaftaran."
+msgid ""
+"The student's class when first entering school before having any enrollment "
+"history."
+msgstr ""
+"Kelas siswa saat pertama kali masuk sekolah sebelum memiliki riwayat "
+"pendaftaran."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__partner_id
-msgid "The student's contact partner, automatically populated from the enrollment."
+msgid ""
+"The student's contact partner, automatically populated from the enrollment."
 msgstr "Mitra kontak siswa, diisi otomatis dari pendaftaran."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__partner_id
-msgid "The student's contact partner, automatically populated from the student record."
+msgid ""
+"The student's contact partner, automatically populated from the student "
+"record."
 msgstr "Mitra kontak siswa, diisi otomatis dari catatan siswa."
 
 #. module: ssi_school
@@ -5840,23 +6475,38 @@ msgstr "Mitra kontak siswa, diambil dari pendaftaran."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student__current_grade_id
-msgid "The student's current grade, automatically computed based on completed (done) enrollment history."
-msgstr "Tingkat siswa saat ini, dihitung otomatis berdasarkan riwayat pendaftaran yang sudah selesai."
+msgid ""
+"The student's current grade, automatically computed based on completed "
+"(done) enrollment history."
+msgstr ""
+"Tingkat siswa saat ini, dihitung otomatis berdasarkan riwayat pendaftaran "
+"yang sudah selesai."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student_mutation__allowed_enrollment_ids
-msgid "The student's enrollment(s) currently in open state, eligible to be selected as the enrollment to mutate."
-msgstr "Pendaftaran siswa yang saat ini berstatus terbuka dan memenuhi syarat untuk dipilih sebagai pendaftaran yang dimutasi."
+msgid ""
+"The student's enrollment(s) currently in open state, eligible to be selected "
+"as the enrollment to mutate."
+msgstr ""
+"Pendaftaran siswa yang saat ini berstatus terbuka dan memenuhi syarat untuk "
+"dipilih sebagai pendaftaran yang dimutasi."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_student_mutation__enrollment_id
-msgid "The student's open enrollment whose grade class and homeroom will be changed by this mutation."
-msgstr "Pendaftaran terbuka siswa yang kelas tingkat dan wali kelasnya akan diubah oleh mutasi ini."
+msgid ""
+"The student's open enrollment whose grade class and homeroom will be changed "
+"by this mutation."
+msgstr ""
+"Pendaftaran terbuka siswa yang kelas tingkat dan wali kelasnya akan diubah "
+"oleh mutasi ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__promote_to_grade_id
-msgid "The target grade for promotion if the student passes at the end of the academic year."
-msgstr "Tingkat tujuan untuk kenaikan kelas jika siswa lulus pada akhir tahun ajaran."
+msgid ""
+"The target grade for promotion if the student passes at the end of the "
+"academic year."
+msgstr ""
+"Tingkat tujuan untuk kenaikan kelas jika siswa lulus pada akhir tahun ajaran."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom_teacher_change__new_teacher_id
@@ -5875,8 +6525,14 @@ msgstr "Periode pembayaran templat yang memiliki baris biaya ini."
 
 #. module: ssi_school
 #: model_terms:ir.ui.view,arch_db:ssi_school.school_homeroom_view_form
-msgid "This will enqueue a job per candidate student to create draft enrollments, and remove any draft enrollment whose student is no longer a candidate. Continue?"
-msgstr "Tindakan ini akan memasukkan satu pekerjaan per calon siswa ke antrean untuk membuat pendaftaran draf, dan menghapus pendaftaran draf yang siswanya sudah tidak lagi menjadi calon. Lanjutkan?"
+msgid ""
+"This will enqueue a job per candidate student to create draft enrollments, "
+"and remove any draft enrollment whose student is no longer a candidate. "
+"Continue?"
+msgstr ""
+"Tindakan ini akan memasukkan satu pekerjaan per calon siswa ke antrean untuk "
+"membuat pendaftaran draf, dan menghapus pendaftaran draf yang siswanya sudah "
+"tidak lagi menjadi calon. Lanjutkan?"
 
 #. module: ssi_school
 #: model_terms:ir.ui.view,arch_db:ssi_school.school_enrollment_view_form
@@ -5900,8 +6556,11 @@ msgstr "Total Potongan"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_deduction_pending
-msgid "Total Deduction minus Deducted: the deduction that has not been deducted from the invoices yet."
-msgstr "Total Potongan dikurangi Dipotong: potongan yang belum dipotong dari faktur."
+msgid ""
+"Total Deduction minus Deducted: the deduction that has not been deducted "
+"from the invoices yet."
+msgstr ""
+"Total Potongan dikurangi Dipotong: potongan yang belum dipotong dari faktur."
 
 #. module: ssi_school
 #: model:ir.model.fields,field_description:ssi_school.field_school_enrollment_product_summary__uom_quantity
@@ -5915,28 +6574,44 @@ msgstr "Jumlah total (termasuk pajak) pada baris biaya."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_untaxed
-msgid "Total billing amount before tax, automatically computed from the detail lines."
+msgid ""
+"Total billing amount before tax, automatically computed from the detail "
+"lines."
 msgstr "Jumlah penagihan sebelum pajak, dihitung otomatis dari baris detail."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_total
-msgid "Total billing amount including tax, automatically computed from the detail lines."
+msgid ""
+"Total billing amount including tax, automatically computed from the detail "
+"lines."
 msgstr "Jumlah penagihan termasuk pajak, dihitung otomatis dari baris detail."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_total
-msgid "Total billing amount of the payment terms that are neither cancelled nor voided."
-msgstr "Jumlah penagihan dari termin pembayaran yang tidak dibatalkan maupun dialihkan."
+msgid ""
+"Total billing amount of the payment terms that are neither cancelled nor "
+"voided."
+msgstr ""
+"Jumlah penagihan dari termin pembayaran yang tidak dibatalkan maupun "
+"dialihkan."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_deduction
-msgid "Total effective deduction of this enrollment, both already and not yet deducted from the invoices. Filled by the extension modules through the ``_get_amount_deduction`` hook."
-msgstr "Total potongan efektif pendaftaran ini, baik yang sudah maupun belum dipotong dari faktur. Diisi oleh modul ekstensi melalui hook ``_get_amount_deduction``."
+msgid ""
+"Total effective deduction of this enrollment, both already and not yet "
+"deducted from the invoices. Filled by the extension modules through the "
+"``_get_amount_deduction`` hook."
+msgstr ""
+"Total potongan efektif pendaftaran ini, baik yang sudah maupun belum "
+"dipotong dari faktur. Diisi oleh modul ekstensi melalui hook "
+"``_get_amount_deduction``."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__amount_net
-msgid "Total minus Total Deduction: the amount the student is expected to bear."
-msgstr "Total dikurangi Total Potongan: jumlah yang diharapkan ditanggung siswa."
+msgid ""
+"Total minus Total Deduction: the amount the student is expected to bear."
+msgstr ""
+"Total dikurangi Total Potongan: jumlah yang diharapkan ditanggung siswa."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__amount_tax
@@ -5955,16 +6630,19 @@ msgid ""
 "* Leave '/' to automatically generate number\n"
 "* Change '/' into any number/identifier to manually assign number.\n"
 "  Manual number assignment can be done in 'Draft' state\n"
-"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign "
+"number.\n"
 "* Transaction with number other than '/' can not be deleted."
 msgstr ""
 "Nomor transaksi/dokumen\n"
 "\n"
 "* Pengenal unik transaksi\n"
 "* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
-"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara "
+"manual.\n"
 "  Penetapan nomor manual dapat dilakukan dalam status 'Draf'\n"
-"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' yang dapat menetapkan nomor secara manual.\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' "
+"yang dapat menetapkan nomor secara manual.\n"
 "* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_school
@@ -6037,7 +6715,9 @@ msgstr "Harga Satuan"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template_term_detail__uom_id
-msgid "Unit of measure for the billing quantity. Automatically populated from the product's unit."
+msgid ""
+"Unit of measure for the billing quantity. Automatically populated from the "
+"product's unit."
 msgstr "Satuan ukur untuk jumlah penagihan. Diisi otomatis dari satuan produk."
 
 #. module: ssi_school
@@ -6145,13 +6825,23 @@ msgstr "Penggunaan"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term_detail__final_usage_id
-msgid "Usage used to auto-fill Final Account from the product's account configuration."
-msgstr "Penggunaan yang digunakan untuk mengisi Akun Akhir otomatis dari konfigurasi akun produk."
+msgid ""
+"Usage used to auto-fill Final Account from the product's account "
+"configuration."
+msgstr ""
+"Penggunaan yang digunakan untuk mengisi Akun Akhir otomatis dari konfigurasi "
+"akun produk."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_template_term_detail__final_usage_id
-msgid "Usage used to auto-fill Final Account from the product's account configuration. Copied into the actual payment term detail when the enrollment's payment is computed from this template."
-msgstr "Penggunaan yang digunakan untuk mengisi Akun Akhir otomatis dari konfigurasi akun produk. Disalin ke detail termin pembayaran sebenarnya saat pembayaran pendaftaran dihitung dari templat ini."
+msgid ""
+"Usage used to auto-fill Final Account from the product's account "
+"configuration. Copied into the actual payment term detail when the "
+"enrollment's payment is computed from this template."
+msgstr ""
+"Penggunaan yang digunakan untuk mengisi Akun Akhir otomatis dari konfigurasi "
+"akun produk. Disalin ke detail termin pembayaran sebenarnya saat pembayaran "
+"pendaftaran dihitung dari templat ini."
 
 #. module: ssi_school
 #: model:res.groups,name:ssi_school.school_enrollment_user_group
@@ -6191,7 +6881,8 @@ msgid ""
 msgstr ""
 "Pengguna yang bertanggung jawab memeriksa dokumen\n"
 "\n"
-"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan "
+"penyetuju"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment__active_approver_user_ids
@@ -6317,8 +7008,12 @@ msgstr "Riwayat komunikasi situs web"
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_enrollment_payment_term__force_delete_term_ok
-msgid "Whether the owning enrollment currently allows force deleting the customer invoice of this payment term."
-msgstr "Apakah pendaftaran pemilik saat ini mengizinkan penghapusan paksa faktur pelanggan pada termin pembayaran ini."
+msgid ""
+"Whether the owning enrollment currently allows force deleting the customer "
+"invoice of this payment term."
+msgstr ""
+"Apakah pendaftaran pemilik saat ini mengizinkan penghapusan paksa faktur "
+"pelanggan pada termin pembayaran ini."
 
 #. module: ssi_school
 #: model:ir.model.fields,help:ssi_school.field_school_homeroom_teacher_change__reason_id
@@ -6345,7 +7040,8 @@ msgstr ""
 "Status alur kerja dokumen\n"
 "\n"
 "* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
-"* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul mixin\n"
+"* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul "
+"mixin\n"
 "  turunan (seperti mixin konfirmasi/selesai/batal) melalui 'selection_add'."
 
 #. module: ssi_school
