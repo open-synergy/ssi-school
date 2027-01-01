@@ -1,6 +1,6 @@
 # Print School Academic Term
 
-> **Module:** ssi_school\
+> **Module:** `ssi_school`\
 > **Model:** `school_academic_term`\
 > **Menu:** School > Configuration > Period > Academic Terms\
 > **Actor:** user in group `Academic Term`\

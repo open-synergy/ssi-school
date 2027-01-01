@@ -1,9 +1,9 @@
 # Confirm Enrollment
 
-> **Module:** ssi*school\
+> **Module:** `ssi_school`\
 > **Model:** `school_enrollment`\
 > **Menu:** School > Student Activities > Enrollments\
-> **Actor:** user in group \_Enrollment — User*\
+> **Actor:** user in group `Enrollment — User`\
 > **State:** `draft` → `confirm`\
 > **Requires:** `01-create`
 

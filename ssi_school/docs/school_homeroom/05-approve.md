@@ -1,6 +1,6 @@
 # Approve Homeroom
 
-> **Module:** ssi_school\
+> **Module:** `ssi_school`\
 > **Model:** `school_homeroom`\
 > **Menu:** School > Student Activities > Homerooms\
 > **Actor:** approver on the pending approval level\

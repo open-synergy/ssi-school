@@ -1,9 +1,9 @@
 # Reset Document Number — Student Class Mutation
 
-> **Module:** ssi*school\
+> **Module:** `ssi_school`\
 > **Model:** `school_student_mutation`\
 > **Menu:** School > Student Activities > Student Class Mutations\
-> **Actor:** user in group \_Student Class Mutation — Validator*\
+> **Actor:** user in group `Student Class Mutation — Validator`\
 > **Requires:** `01-create`
 
 ## Pre-Condition

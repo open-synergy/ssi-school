@@ -1,6 +1,6 @@
 # Activate Teacher
 
-> **Module:** ssi_school\
+> **Module:** `ssi_school`\
 > **Model:** `school_teacher`\
 > **Menu:** School > Teachers\
 > **Actor:** user in group `Teacher`\
@@ -18,7 +18,6 @@
 2. Enable the **Archived** filter in the search bar.
 3. Select one or more records to reactivate (check the checkbox).
 4. Click **Action** > **Unarchive**.
-5. Click **OK** to confirm.
 
 ## Post-Condition
 

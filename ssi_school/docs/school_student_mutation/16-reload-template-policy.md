@@ -1,9 +1,9 @@
 # Reload Template Policy — Student Class Mutation
 
-> **Module:** ssi*school\
+> **Module:** `ssi_school`\
 > **Model:** `school_student_mutation`\
 > **Menu:** School > Student Activities > Student Class Mutations\
-> **Actor:** administrator in group \_Settings / Technical Settings*\
+> **Actor:** administrator in group `Settings / Technical Settings`\
 > **Requires:** `01-create`
 
 ## Pre-Condition

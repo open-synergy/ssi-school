@@ -1,9 +1,9 @@
 # Finish Homeroom
 
-> **Module:** ssi*school\
+> **Module:** `ssi_school`\
 > **Model:** `school_homeroom`\
 > **Menu:** School > Student Activities > Homerooms\
-> **Actor:** user in group \_Homeroom — User*\
+> **Actor:** user in group `Homeroom — User`\
 > **State:** `open` → `done`\
 > **Requires:** `05-approve`
 

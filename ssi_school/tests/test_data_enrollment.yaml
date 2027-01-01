@@ -222,6 +222,14 @@ scenarios:
           currency_id: "EVAL: env.company.currency_id.id"
           receivable_journal_id: "EVAL: registry['receivable_journal'].id"
 
+      - step: "Assert open_ok is readable and false on a draft document"
+        action: "assert"
+        target: "enrollment"
+        asserts:
+          open_ok:
+            type: "value"
+            operator: "is_falsy"
+
       - step: "Assert enrollment created in draft"
         action: "assert"
         target: "enrollment"

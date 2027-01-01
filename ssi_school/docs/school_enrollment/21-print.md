@@ -1,9 +1,9 @@
 # Print Enrollment
 
-> **Module:** ssi*school\
+> **Module:** `ssi_school`\
 > **Model:** `school_enrollment`\
 > **Menu:** School > Student Activities > Enrollments\
-> **Actor:** user in group \_Enrollment — Viewer*\
+> **Actor:** user in group `Enrollment — Viewer`\
 > **Requires:** `01-create`
 
 ## Pre-Condition

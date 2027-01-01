@@ -1,9 +1,9 @@
 # Cancel Homeroom
 
-> **Module:** ssi*school\
+> **Module:** `ssi_school`\
 > **Model:** `school_homeroom`\
 > **Menu:** School > Student Activities > Homerooms\
-> **Actor:** user in group \_Homeroom — Validator*\
+> **Actor:** user in group `Homeroom — Validator`\
 > **State:** `draft` | `confirm` | `reject` → `cancel`\
 > **Requires:** `01-create`
 

@@ -419,13 +419,15 @@ Solution: Follow the allowed student state transition sequence
             ]
             count_duplicate = self.search_count(criteria)
             if count_duplicate > 0:
-                error_message = _(
-                    """
+                error_message = (
+                    _(
+                        """
 Context: Create or update student
 Database ID: %s
 Problem: Duplicate code '%s' in school '%s'
 Solution: Change the student code to be unique within the school
 """
+                    )
                     % (record.id, record.code, record.school_id.name)
                 )
                 raise UserError(error_message)

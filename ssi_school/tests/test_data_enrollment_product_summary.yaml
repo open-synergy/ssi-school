@@ -178,6 +178,14 @@ scenarios:
             type: "value"
             expected: 1000000.0
 
+      - step: "Assert the display name is the product name"
+        action: "assert"
+        target: "summary"
+        asserts:
+          display_name:
+            type: "value"
+            expected: "EVAL: registry['summary'].product_id.display_name"
+
   - name: "Product Summary - dua term produk sama diaggregate jadi satu summary"
     steps:
       - step: "Setup - get account type ref"

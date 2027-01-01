@@ -1,9 +1,9 @@
 # Finish Enrollment
 
-> **Module:** ssi*school\
+> **Module:** `ssi_school`\
 > **Model:** `school_enrollment`\
 > **Menu:** School > Student Activities > Enrollments\
-> **Actor:** user in group \_Enrollment — User*\
+> **Actor:** user in group `Enrollment — User`\
 > **State:** `open` → `done`\
 > **Requires:** `05-approve`
 

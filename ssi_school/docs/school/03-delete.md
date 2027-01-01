@@ -1,6 +1,6 @@
 # Delete School
 
-> **Module:** ssi_school\
+> **Module:** `ssi_school`\
 > **Model:** `school`\
 > **Menu:** School > Configuration > Grade > Schools\
 > **Actor:** user in group `School`\

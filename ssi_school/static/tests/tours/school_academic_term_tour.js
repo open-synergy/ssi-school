@@ -121,6 +121,7 @@ odoo.define("ssi_school.school_academic_term_tour", function (require) {
                 {
                     content: "Click Generate Code",
                     trigger: ".o_statusbar_buttons button[name='action_generate_code']",
+                    extra_trigger: ".o_form_view",
                 },
                 {
                     // Gerbang: action_generate_code auto-save + tulis +
@@ -209,6 +210,7 @@ odoo.define("ssi_school.school_academic_term_tour", function (require) {
                 {
                     content: "Click Generate Code",
                     trigger: ".o_statusbar_buttons button[name='action_generate_code']",
+                    extra_trigger: ".o_form_view",
                 },
                 {
                     // Gerbang -- lihat catatan gerbang di tour create di atas.
@@ -424,19 +426,8 @@ odoo.define("ssi_school.school_academic_term_tour", function (require) {
                     },
                 },
 
-                // ── Flow 5 (IK text) — "Click OK to confirm." Verified
-                // against Odoo 14.0 core
-                // (web/static/src/js/views/list/list_controller.js
-                // _getActionMenuItems): only the "Archive" action wraps
-                // its callback in Dialog.confirm(...); "Unarchive" calls
-                // _toggleArchiveState(false) directly with NO confirmation
-                // dialog. There is therefore no dialog step to add here --
-                // this is a known inaccuracy in the IK text (same pattern
-                // already documented in ssi_customer_invoice's
-                // customer_invoice_type_tour.js and
-                // ssi_customer_invoice_export's
-                // customer_invoice_export_type_tour.js), out of scope for
-                // this tour-only change.
+                // ── Flow 4 (cont.) -- "Unarchive" opens no confirmation
+                // dialog, so the IK has no OK step.
                 //
                 // Gerbang wajib (patterns.md §P): tanpa ini, langkah
                 // berikutnya (buka Filters lalu matikan facet Archived)

@@ -18,6 +18,7 @@ class SchoolHomeroomTeacherHistory(models.Model):
     _name = "school_homeroom_teacher_history"
     _description = "Homeroom Teacher History"
     _order = "homeroom_id, date_start, id"
+    _rec_name = "teacher_id"
 
     homeroom_id = fields.Many2one(
         string="Homeroom",

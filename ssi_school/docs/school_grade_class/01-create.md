@@ -1,6 +1,6 @@
 # Create Grade Class
 
-> **Module:** ssi_school\
+> **Module:** `ssi_school`\
 > **Model:** `school_grade_class`\
 > **Menu:** School > Configuration > Grade > Grade Classes\
 > **Actor:** user in group `Grade Class`\

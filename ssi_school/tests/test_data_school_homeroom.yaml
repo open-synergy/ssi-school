@@ -77,6 +77,14 @@ scenarios:
           grade_class_id: "EVAL: registry['grade_class'].id"
           capacity: 30
 
+      - step: "Assert open_ok is readable and false on a draft document"
+        action: "assert"
+        target: "homeroom"
+        asserts:
+          open_ok:
+            type: "value"
+            operator: "is_falsy"
+
       - step: "Assert homeroom created in draft"
         action: "assert"
         target: "homeroom"

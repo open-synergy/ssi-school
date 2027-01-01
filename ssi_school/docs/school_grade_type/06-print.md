@@ -1,6 +1,6 @@
 # Print Grade Type
 
-> **Module:** ssi_school\
+> **Module:** `ssi_school`\
 > **Model:** `school_grade_type`\
 > **Menu:** School > Configuration > Grade > Grade Types\
 > **Actor:** user in group `Grade Type`\

@@ -104,7 +104,6 @@
             <xpath expr="//group[@name='header_right']" position="inside">
                 <field name="date" />
                 <field name="capacity" />
-                <field name="enrolled_count" />
                 <field name="seat_available" />
             </xpath>
             <xpath expr="//page[1]" position="before">
@@ -135,6 +134,9 @@
                     </div>
                 </page>
                 <page name="enrollment" string="Enrollments">
+                    <group name="enrollment_count" colspan="4" col="2">
+                        <field name="enrolled_count" readonly="1" />
+                    </group>
                     <field name="enrollment_ids" nolabel="1" colspan="4">
                         <tree create="false" edit="false" delete="false">
                             <field name="name" />

@@ -1,16 +1,17 @@
 # Fill Random — Homeroom
 
-> **Module:** ssi*school\
+> **Module:** `ssi_school`\
 > **Model:** `school_homeroom`\
 > **Menu:** School > Student Activities > Homerooms\
-> **Actor:** user in group \_Homeroom — User*\
+> **Actor:** user in group `Homeroom — User`\
 > **Requires:** `01-create`
 
 ## Pre-Condition
 
 - **Record:** Status is **Draft** or **On Progress**.
-- **Record:** Remaining seats are available (**Capacity** minus current **Candidate
-  Students** and **Enrolled Count** is greater than zero).
+- **Record:** Remaining seats are available (**Capacity** minus the number of distinct
+  students listed in **Candidate Students** or already enrolled under this batch is
+  greater than zero).
 - **Record:** At least one eligible student (matching the selected Grade/Term) is not
   already a Candidate or already enrolled under this batch.
 - **Config:** An active `policy.template` for this model grants `fill_random_ok` for

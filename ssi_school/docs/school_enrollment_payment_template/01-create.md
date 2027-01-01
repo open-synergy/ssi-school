@@ -1,6 +1,6 @@
 # Create Enrollment Payment Template
 
-> **Module:** ssi_school\
+> **Module:** `ssi_school`\
 > **Model:** `school_enrollment_payment_template`\
 > **Menu:** School > Configuration > Enrollment > Payment Templates\
 > **Actor:** user in group `Enrollment Payment Template`\
@@ -31,14 +31,23 @@
 4. On the **Payment Terms** tab, add one or more payment periods. Repeat as many times
    as needed:
    - Click **Add a line**.
-   - Fill in **Name**, **Sequence**, **Invoice Due Duration**, and **Due Date
-     Duration**.
+   - Fill in each term with:
+     - **Name**: Name of the payment period.
+     - **Sequence**: Order of the period.
+     - **Invoice Due Duration**: Duration that determines the invoice date.
+     - **Due Date Duration**: Duration that determines the due date.
    - On the **Detail** tab of the term, add one or more fee lines. Repeat as many times
      as needed:
      - Click **Add a line**.
-     - Fill in **Product**, **Name**, **Account**, **Quantity**, **Unit of Measure**,
-       **Price**, and **Taxes**. The **Product** selection is restricted to the products
-       allowed by the **Product Configuration** tab below.
+     - Fill in each fee line with:
+       - **Product**: Restricted to the products allowed by the **Product
+         Configuration** tab below.
+       - **Name**: Description of the fee.
+       - **Account**: Account used on the invoice line.
+       - **Quantity**: Number of units charged.
+       - **Unit of Measure**: Unit of the quantity.
+       - **Price**: Unit price.
+       - **Taxes**: Taxes applied to the fee.
 5. On the **Product Configuration** tab:
    - **Product Selection Method**: Automatically defaulted to **Domain**. Change to
      **Manual** or **Python Code** if needed.

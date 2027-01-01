@@ -264,10 +264,50 @@
                             <field name="enrollment_state" invisible="1" />
                             <field name="force_delete_term_ok" invisible="1" />
                             <field name="locked" invisible="1" />
-                            <field name="amount_untaxed" />
-                            <field name="amount_tax" />
-                            <field name="amount_total" />
-                            <field name="amount_unrealized" />
+                            <field
+                                    name="amount_untaxed"
+                                    sum="Total Untaxed"
+                                    optional="hide"
+                                />
+                            <field name="amount_tax" sum="Total Tax" optional="hide" />
+                            <field name="amount_total" sum="Total" />
+                            <field name="amount_deduction" sum="Total Deduction" />
+                            <field name="amount_net" sum="Total Net" />
+                            <field
+                                    name="amount_paid"
+                                    sum="Total Settled"
+                                    optional="hide"
+                                />
+                            <field
+                                    name="amount_residual"
+                                    sum="Total Residual"
+                                    optional="hide"
+                                />
+                            <field
+                                    name="amount_unrealized"
+                                    sum="Total Unrealized"
+                                    optional="hide"
+                                />
+                            <field
+                                    name="amount_deducted"
+                                    sum="Total Deducted"
+                                    optional="hide"
+                                />
+                            <field
+                                    name="amount_deduction_pending"
+                                    sum="Total Deduction Pending"
+                                    optional="hide"
+                                />
+                            <field
+                                    name="amount_payment"
+                                    sum="Total Payments Received"
+                                />
+                            <field
+                                    name="amount_other_credit"
+                                    sum="Total Other Credits"
+                                    optional="hide"
+                                />
+                            <field name="amount_outstanding" sum="Total Outstanding" />
                             <field name="customer_invoice_id" />
                             <field name="state" />
                             <button

@@ -1,6 +1,6 @@
 # Edit Grade
 
-> **Module:** ssi_school\
+> **Module:** `ssi_school`\
 > **Model:** `school_grade`\
 > **Menu:** School > Configuration > Grade > Grades\
 > **Actor:** user in group `Grade`\

@@ -266,6 +266,14 @@ scenarios:
         save_as: "chk2"
         expect_count: 1
 
+      - step: "Assert the display name is the teacher name"
+        action: "assert"
+        target: "chk2"
+        asserts:
+          display_name:
+            type: "value"
+            expected: "EVAL: registry['chk2'].teacher_id.display_name"
+
       - step: "Homeroom B without teacher has no history row"
         action: "search"
         model: "school_homeroom_teacher_history"
